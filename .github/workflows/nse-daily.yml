@@ -1,0 +1,61 @@
+name: NSE daily data
+
+on:
+  schedule:
+    # Weekdays 19:00 IST and a catch-up at 20:15 IST (NSE publishes bhavcopies roughly 18:00–19:30 IST).
+    - cron: "30 13 * * 1-5"
+    - cron: "45 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Ignore saved history and backfill again"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-daily
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Restore saved history from the data branch
+        run: |
+          mkdir -p data
+          if git fetch --depth 1 origin data 2>/dev/null; then
+            git show origin/data:market.json.gz > data/market.json.gz || true
+          fi
+          ls -la data
+
+      - name: Download NSE files and build market.json
+        run: |
+          if [ "${{ github.event.inputs.rebuild }}" = "true" ]; then
+            python scripts/fetch_nse.py --out data --rebuild
+          else
+            python scripts/fetch_nse.py --out data
+          fi
+
+      - name: Publish to the data branch
+        run: |
+          mkdir -p /tmp/pub && cp data/market.json data/market.json.gz data/status.json /tmp/pub/
+          cd /tmp/pub
+          git init -q -b data
+          git config user.name "dalaldesk-bot"
+          git config user.email "dalaldesk-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "NSE data as of $(python3 -c 'import json;print(json.load(open("status.json"))["asOf"])')"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          cat status.json
