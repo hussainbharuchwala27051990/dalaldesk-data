@@ -1,0 +1,45 @@
+name: Phone app site
+
+# Builds the installable DalalDesk app (GitHub Pages) from the app/ folder plus the latest data.
+on:
+  workflow_run:
+    workflows: ["NSE daily data", "Morning global cues"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["app/**", "site-data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/data
+          cp -r app/. _site/
+          git fetch --depth 1 origin data morning 2>/dev/null || git fetch --depth 1 origin data || true
+          for f in market.json track.json status.json; do git show origin/data:$f > _site/data/$f 2>/dev/null || rm -f _site/data/$f; done
+          git show origin/morning:global.json > _site/data/global.json 2>/dev/null || rm -f _site/data/global.json
+          cp site-data/*.json _site/data/ 2>/dev/null || true
+          echo "{\"built\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > _site/data/build.json
+          ls -la _site _site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

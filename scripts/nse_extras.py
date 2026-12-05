@@ -88,27 +88,35 @@ class NseApi:
     def __init__(self):
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
-        self.ok = False
-        try:
-            r = self.s.get(API_BASE + "/", timeout=25)
-            self.ok = r.status_code == 200
-        except requests.RequestException as e:
-            log("  NSE website not reachable:", e)
+        self.ok = False      # becomes True once any API call returns data
+        self.fails = 0
+        for attempt in range(3):   # the home page sets the cookies the API needs; it sometimes refuses the first visit
+            try:
+                r = self.s.get(API_BASE + "/", timeout=25,
+                               headers={"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"})
+                log("  NSE website visit: HTTP", r.status_code)
+                if r.status_code == 200:
+                    break
+            except requests.RequestException as e:
+                log("  NSE website visit failed:", e)
+            time.sleep(3 + attempt * 4)
 
     def get(self, path):
-        if not self.ok:
-            return None
+        if self.fails >= 3 and not self.ok:
+            return None          # the API is clearly refusing us today; stop asking
         for attempt in range(3):
             try:
                 r = self.s.get(API_BASE + path, timeout=30,
                                headers={"Referer": API_BASE + "/", "Accept": "application/json,text/plain,*/*"})
                 if r.status_code == 200 and r.text.strip()[:1] in "[{":
                     time.sleep(0.6)
+                    self.ok = True
                     return r.json()
                 log("  NSE API", path, "HTTP", r.status_code)
             except (requests.RequestException, ValueError) as e:
                 log("  NSE API", path, "error", e)
             time.sleep(2 + attempt * 3)
+        self.fails += 1
         return None
 
 
@@ -197,24 +205,22 @@ def build(nse, state, as_of, fo_dates, fno_symbols, repo_root):
 
     api = NseApi()
     flows = {r[0]: r for r in (state.get("flows") or [])}
-    if api.ok:
-        f = fii_dii(api)
-        if f:
-            flows[f[0]] = f
-        try:
-            extra["events"] = {"asOf": as_of, "bySymbol": corporate_events(api, set(fno_symbols), as_of)}
-        except Exception as e:      # never let a format change break the daily data
-            log("  corporate events failed:", e)
-            extra["events"] = state.get("events")
-        try:
-            extra["holidays"] = holidays(api, as_of)
-        except Exception as e:
-            log("  holidays failed:", e)
-            extra["holidays"] = state.get("holidays")
-    else:
-        log("  NSE API unavailable today; keeping yesterday's events and flows")
+    f = fii_dii(api)
+    if f:
+        flows[f[0]] = f
+    try:
+        ev = corporate_events(api, set(fno_symbols), as_of)
+        extra["events"] = {"asOf": as_of, "bySymbol": ev} if (ev or api.ok) else state.get("events")
+    except Exception as e:      # never let a format change break the daily data
+        log("  corporate events failed:", e)
         extra["events"] = state.get("events")
+    try:
+        extra["holidays"] = holidays(api, as_of) or state.get("holidays")
+    except Exception as e:
+        log("  holidays failed:", e)
         extra["holidays"] = state.get("holidays")
+    if not api.ok:
+        log("  NSE API refused every request today; kept the last saved events and holidays")
     extra["flows"] = [flows[d] for d in sorted(flows)][-120:]
     extra["macro"] = macro_events(repo_root, as_of)
     n_ev = sum(len(v) for v in (extra.get("events") or {}).get("bySymbol", {}).values()) if extra.get("events") else 0

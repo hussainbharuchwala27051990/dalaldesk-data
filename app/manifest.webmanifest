@@ -1,0 +1,15 @@
+{
+  "name": "DalalDesk — trading desk for Indian markets",
+  "short_name": "DalalDesk",
+  "description": "Daily NSE futures and options ideas, signals, track record and trade journal.",
+  "start_url": "./index.html#desk",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1525",
+  "theme_color": "#0E1525",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

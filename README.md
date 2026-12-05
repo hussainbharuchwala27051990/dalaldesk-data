@@ -3,14 +3,26 @@
 This repo feeds the DalalDesk trading page with fresh NSE data every weekday evening, with no uploads.
 
 ```
-19:00 IST  GitHub Action downloads NSE cash + F&O bhavcopy, index closes, ban list
-           → builds market.json (prices, futures open interest, option summaries)
-           → saves it to the `data` branch
+07:45 IST  Morning Action: overnight global markets → `morning` branch
+08:30 IST  Claude's morning check: global cues + which ideas are still valid → DalalDesk
+19:00 IST  Evening Action: NSE cash + F&O bhavcopy, index closes, ban list, participant-wise OI,
+           FII/DII flows, results and ex-dates, holidays → market.json; scores every past idea → track.json
 20:15 IST  Catch-up run in case NSE published late
-20:37 IST  Claude's scheduled task reads market.json, runs scripts/analyze.js,
-           writes the evening F&O plan with the master prompt, and publishes
-           both into the DalalDesk page
+20:37 IST  Claude's evening plan (₹5 Cr capital, 2% risk) → DalalDesk and the phone app
+Saturday   Claude's weekly review of the track record and your journal
+Any change The phone app site (GitHub Pages) rebuilds from app/ and the latest data
 ```
+
+## The phone app
+
+`app/` is DalalDesk as an installable web app, published with GitHub Pages at
+`https://hussainbharuchwala27051990.github.io/dalaldesk-data/`. Open it on your phone and choose
+**Add to Home screen** (Chrome on Android) or **Share → Add to Home Screen** (Safari on iPhone).
+It works offline with the last downloaded data. The AI buttons only work inside Claude.
+Note: a GitHub Pages site on a public repository is public — it shows public market data and the
+evening plan only; your trade journal stays on your device or in Claude.
+
+To switch it on once: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## One-time setup (about 10 minutes)
 
