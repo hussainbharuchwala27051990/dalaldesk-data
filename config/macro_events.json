@@ -1,0 +1,15 @@
+{
+  "_note": "Scheduled market-moving events. Edit freely; dates are YYYY-MM-DD. Sources: RBI press release on the 2026-27 MPC schedule; Federal Reserve FOMC calendar (2027 schedule revised 12 Nov 2026). US Fed decisions come after Indian market hours, so the Indian market reacts the next morning.",
+  "events": [
+    {"date": "2026-12-09", "type": "US Fed decision", "desc": "FOMC meeting 8–9 Dec, with economic projections; Indian market reacts on 10 Dec"},
+    {"date": "2027-01-27", "type": "US Fed decision", "desc": "FOMC meeting 26–27 Jan"},
+    {"date": "2027-02-01", "type": "Union Budget", "desc": "Union Budget is customarily presented on 1 Feb — confirm the date when announced"},
+    {"date": "2027-02-05", "type": "RBI policy decision", "desc": "MPC meeting 3–5 Feb; decision on the last day"},
+    {"date": "2027-03-17", "type": "US Fed decision", "desc": "FOMC meeting 16–17 Mar"},
+    {"date": "2027-04-28", "type": "US Fed decision", "desc": "FOMC meeting 27–28 Apr"},
+    {"date": "2027-06-09", "type": "US Fed decision", "desc": "FOMC meeting 8–9 Jun"},
+    {"date": "2027-07-28", "type": "US Fed decision", "desc": "FOMC meeting 27–28 Jul"},
+    {"date": "2027-09-15", "type": "US Fed decision", "desc": "FOMC meeting 14–15 Sep"},
+    {"date": "2027-11-17", "type": "US Fed decision", "desc": "FOMC meeting 16–17 Nov (the 26–27 Oct meeting is strategy-only, no rate decision)"}
+  ]
+}

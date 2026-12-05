@@ -32,11 +32,16 @@ jobs:
 
       - run: pip install requests
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Restore saved history from the data branch
         run: |
           mkdir -p data
           if git fetch --depth 1 origin data 2>/dev/null; then
             git show origin/data:market.json.gz > data/market.json.gz || true
+            git show origin/data:track.json > data/track.json || rm -f data/track.json
           fi
           ls -la data
 
@@ -48,9 +53,12 @@ jobs:
             python scripts/fetch_nse.py --out data
           fi
 
+      - name: Update the track record of ideas
+        run: node scripts/track.js data --capital 50000000 --risk 2
+
       - name: Publish to the data branch
         run: |
-          mkdir -p /tmp/pub && cp data/market.json data/market.json.gz data/status.json /tmp/pub/
+          mkdir -p /tmp/pub && cp data/market.json data/market.json.gz data/status.json data/track.json /tmp/pub/
           cd /tmp/pub
           git init -q -b data
           git config user.name "dalaldesk-bot"

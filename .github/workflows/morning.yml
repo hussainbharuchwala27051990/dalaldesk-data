@@ -1,0 +1,29 @@
+name: Morning global cues
+
+on:
+  schedule:
+    - cron: "15 2 * * 1-5"     # 07:45 IST, before the Indian market opens
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python scripts/global_cues.py --out /tmp/morning
+      - name: Publish to the morning branch
+        run: |
+          cd /tmp/morning
+          git init -q -b morning
+          git config user.name "dalaldesk-bot"
+          git config user.email "dalaldesk-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Global cues $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" morning

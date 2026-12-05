@@ -93,8 +93,9 @@ I.boll=(c,n=20,k=2)=>{const m=I.sma(c,n),u=[],l=[],w=[];for(let i=0;i<c.length;i
 I.supertrend=(b,n=10,mult=3)=>{const at=I.atr(b,n),line=Array(b.length).fill(null),dir=Array(b.length).fill(null);let fu=null,fl=null,d=1;for(let i=0;i<b.length;i++){if(at[i]==null)continue;const hl2=(b[i].h+b[i].l)/2,bu=hl2+mult*at[i],bl=hl2-mult*at[i];const pc=i>0?b[i-1].c:b[i].c;fu=(fu==null||bu<fu||pc>fu)?bu:fu;fl=(fl==null||bl>fl||pc<fl)?bl:fl;if(d===1&&b[i].c<fl)d=-1;else if(d===-1&&b[i].c>fu)d=1;dir[i]=d;line[i]=d===1?fl:fu;}return{line,dir};};
 I.adx=(b,n=14)=>{const pdm=[0],ndm=[0];for(let i=1;i<b.length;i++){const up=b[i].h-b[i-1].h,dn=b[i-1].l-b[i].l;pdm.push(up>dn&&up>0?up:0);ndm.push(dn>up&&dn>0?dn:0);}const tr=I.wilder(I.tr(b),n),p=I.wilder(pdm,n),m=I.wilder(ndm,n);const pdi=[],ndi=[],dx=[];for(let i=0;i<b.length;i++){if(tr[i]==null||!tr[i]){pdi.push(null);ndi.push(null);dx.push(null);continue;}const a=100*p[i]/tr[i],c=100*m[i]/tr[i];pdi.push(a);ndi.push(c);dx.push(a+c?100*Math.abs(a-c)/(a+c):0);}const first=dx.findIndex(x=>x!=null);const adx=Array(b.length).fill(null);if(first>=0){const sub=I.wilder(dx.slice(first),n);sub.forEach((x,k)=>adx[first+k]=x);}return{adx,pdi,ndi};};
 I.obv=b=>{const o=[0];for(let i=1;i<b.length;i++)o.push(o[i-1]+(b[i].c>b[i-1].c?b[i].v:b[i].c<b[i-1].c?-b[i].v:0));return o;};
-I.hh=(a,n)=>a.map((_,i)=>i<n?null:Math.max(...a.slice(i-n,i))); // prior n bars, excluding current
-I.ll=(a,n)=>a.map((_,i)=>i<n?null:Math.min(...a.slice(i-n,i)));
+// highest/lowest of the prior n bars (excluding the current one), O(length) with a monotonic deque
+I.hh=(a,n)=>{const o=Array(a.length).fill(null),q=[];for(let i=0;i<a.length;i++){if(i>=n)o[i]=a[q[0]];while(q.length&&a[q[q.length-1]]<=a[i])q.pop();q.push(i);while(q.length&&q[0]<=i-n)q.shift();}return o;};
+I.ll=(a,n)=>{const o=Array(a.length).fill(null),q=[];for(let i=0;i<a.length;i++){if(i>=n)o[i]=a[q[0]];while(q.length&&a[q[q.length-1]]>=a[i])q.pop();q.push(i);while(q.length&&q[0]<=i-n)q.shift();}return o;};
 
 E.computeInd = function(bars){
   const c=bars.map(b=>b.c),h=bars.map(b=>b.h),l=bars.map(b=>b.l),v=bars.map(b=>b.v);
@@ -286,7 +287,7 @@ E.fromMarket=function(m){
     const isIdx=s.kind!=='stock';
     data[k]={sym:k,name:k.startsWith('SECT:')?'Nifty '+k.slice(5):k,sector:'',kind:s.kind,bars,fut:s.fut||[],opt:s.opt||null,ivHist:s.ivHist||[],demo:false,isIndex:isIdx};
   }
-  return {data,indexSym:data[m.benchmark||'NIFTY']?(m.benchmark||'NIFTY'):null,futMeta:m.futMeta||{},chains:m.chains||{},ban:m.ban||[],asOf:m.asOf,generated:m.generated,source:m.source};
+  return {data,indexSym:data[m.benchmark||'NIFTY']?(m.benchmark||'NIFTY'):null,futMeta:m.futMeta||{},chains:m.chains||{},ban:m.ban||[],events:m.events||null,flows:m.flows||null,participantOI:m.participantOI||null,holidays:m.holidays||null,macro:m.macro||null,asOf:m.asOf,generated:m.generated,source:m.source};
 };
 
 // ---------- realised volatility ----------
@@ -324,11 +325,21 @@ E.oiTable=function(data,ctx){
 };
 
 // ---------- futures trade ideas (long AND short) ----------
+// Stricter rules: fresh OI build-up, not overbought/oversold, relative strength, regime, liquidity, no results day ahead.
+E.IDEA_RULES={minScore:45,maxIdeas:5,rsiMaxLong:72,rsiMinShort:28,minTurnoverCr:150,eventDays:7,maxMarginPct:25,liqPct:1};
+E.ENGINE_VERSION='2026-12-05.2';
+const fmtL=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+function upcomingEvent(events,sym,asOf,days){
+  const ev=events&&events.bySymbol&&events.bySymbol[sym]; if(!ev) return null;
+  return ev.filter(e=>e.date>asOf&&dayDiff(asOf,e.date)<=days).sort((x,y)=>x.date<y.date?-1:1)[0]||null;
+}
 E.futuresIdeas=function(data,ctx){
-  const o=Object.assign({capital:500000,riskPct:1,maxIdeas:8,minScore:35},ctx);
+  const R0=Object.assign({},E.IDEA_RULES,ctx&&ctx.rules);
+  const o=Object.assign({capital:500000,riskPct:1,maxMarginPct:R0.maxMarginPct},ctx);
   const br=E.breadth(data,o.indexSym); const reg=br.regime;
-  const regDir=reg?(/up/i.test(reg.label)?1:/down/i.test(reg.label)?-1:0):0;
-  const ideas=[], skipped=[];
+  const regDir=reg?(/^Trending up/i.test(reg.label)?1:/^Trending down/i.test(reg.label)?-1:0):0;
+  const budget=o.capital*o.riskPct/100;
+  const ideas=[], watch=[], skipped=[];
   for(const sym of Object.keys(data)){
     const s=data[sym]; if(!s.fut||s.fut.length<3||s.bars.length<60||!(s.kind==='stock'||s.kind==='index')) continue;
     const meta=(o.futMeta||{})[sym]||{}; const fi=E.futInfo(s,meta); if(!fi) continue;
@@ -338,41 +349,159 @@ E.futuresIdeas=function(data,ctx){
     else if(fi.priceChg5Pct>0&&fi.oiChg5Pct<-5) oiPts+=3; else if(fi.priceChg5Pct<0&&fi.oiChg5Pct<-5) oiPts-=3;
     oiPts=clamp(oiPts,-20,20);
     const fscore=Math.round(clamp(sc.score*0.8+oiPts,-100,100));
-    const dir=fscore>=o.minScore&&sc.parts.trend>0&&(fi.buildup==='LB'||fi.buildup==='SC')?1:fscore<=-o.minScore&&sc.parts.trend<0&&(fi.buildup==='SB'||fi.buildup==='LU')?-1:0;
+    const dir=fscore>=R0.minScore&&sc.parts.trend>0?1:fscore<=-R0.minScore&&sc.parts.trend<0?-1:0;
     if(!dir) continue;
-    if((o.ban||[]).includes(sym)){ skipped.push({sym,reason:'In F&O ban period: no fresh positions allowed'}); continue; }
+    const bias=dir>0?'Long':'Short';
+    // --- quality gates (each failure goes to the watchlist with a reason)
+    const fails=[];
+    const freshOI=dir>0?(fi.buildup==='LB'||(fi.buildup==='SC'&&fi.oiChg5Pct>3)):(fi.buildup==='SB'||(fi.buildup==='LU'&&fi.oiChg5Pct>3));
+    if(!freshOI) fails.push('No fresh '+(dir>0?'long':'short')+' build-up ('+E.BUILDUP[fi.buildup].toLowerCase()+' today)');
+    const rsi=sc.snap.rsi;
+    if(dir>0&&rsi>R0.rsiMaxLong) fails.push('RSI '+Math.round(rsi)+' overbought — wait for a pullback');
+    if(dir<0&&rsi<R0.rsiMinShort) fails.push('RSI '+Math.round(rsi)+' oversold — bounce risk');
+    if(s.kind==='stock'&&sc.snap.rs3m!=null&&(dir>0?sc.snap.rs3m<=0:sc.snap.rs3m>=0)) fails.push('Relative strength vs NIFTY is '+(dir>0?'weak':'strong')+' ('+(sc.snap.rs3m>0?'+':'')+sc.snap.rs3m+'% in 3 months)');
+    if(s.kind==='stock'&&regDir!==0&&regDir!==dir) fails.push('Against the market regime ('+reg.label+')');
+    const lot=meta.lot||fi.lot||null;
+    const turnoverCr=lot?fi.avgVolume*lot*fi.close/1e7:null;
+    if(turnoverCr!=null&&turnoverCr<R0.minTurnoverCr) fails.push('Thin futures market (avg ₹'+Math.round(turnoverCr)+' Cr a day)');
+    const ev=upcomingEvent(o.events,sym,fi.date,R0.eventDays);
+    if(ev) fails.push(ev.type+' on '+ev.date+' — don’t hold futures through it');
+    const banned=(o.ban||[]).includes(sym);
+    if(banned){ skipped.push({sym,bias,reason:'In F&O ban period: no fresh positions allowed'}); continue; }
+    // --- levels
     const idx=s.ind||(s.ind=E.computeInd(s.bars)); const i=s.bars.length-1; const atrS=idx.atr[i]; if(!atrS) continue;
     const ratio=fi.close/(fi.spot||fi.close); const atr=atrS*ratio;
     const lv=sc.levels; const basisPts=fi.close-(fi.spot||fi.close);
     let entry,stop,trigger;
     if(dir>0){ entry=tick(Math.max(fi.high,fi.close)*1.0005); const swing=lv.support[0]!=null?lv.support[0]+basisPts:entry-2*atr; stop=tick(Math.max(entry-2.5*atr,Math.min(entry-1.0*atr,swing*0.997))); trigger='Buy above ₹'+entry.toFixed(2)+' (above the last session’s futures high)'; }
     else { entry=tick(Math.min(fi.low,fi.close)*0.9995); const swing=lv.resistance[0]!=null?lv.resistance[0]+basisPts:entry+2*atr; stop=tick(Math.min(entry+2.5*atr,Math.max(entry+1.0*atr,swing*1.003))); trigger='Sell below ₹'+entry.toFixed(2)+' (below the last session’s futures low)'; }
-    const R=Math.abs(entry-stop); const t1=tick(entry+dir*2*R), t2=tick(entry+dir*3*R);
-    const lot=meta.lot||fi.lot||null; const riskLot=lot?R*lot:null; const budget=o.capital*o.riskPct/100;
-    const lots=riskLot?Math.floor(budget/riskLot):0;
-    const regimeAligned=regDir===0||regDir===dir;
-    const conf=Math.abs(fscore)>=60&&regimeAligned&&sc.snap.adx>=20?'High':Math.abs(fscore)>=45&&regimeAligned?'Medium':'Low';
+    const Rp=Math.abs(entry-stop); const t1=tick(entry+dir*2*Rp), t2=tick(entry+dir*3*Rp);
+    // --- sizing: the smallest of risk, margin and liquidity limits
+    const riskLot=lot?Rp*lot:null; const marginLot=lot?entry*lot*(s.kind==='index'?0.12:0.2):null;
+    const caps={};
+    if(riskLot) caps.risk=Math.floor(budget/riskLot);
+    if(marginLot) caps.margin=Math.floor(o.capital*o.maxMarginPct/100/marginLot);
+    if(fi.avgVolume) caps.liquidity=Math.floor(fi.avgVolume*R0.liqPct/100);
+    const capKeys=Object.keys(caps); const lots=capKeys.length?Math.max(0,Math.min(...capKeys.map(k=>caps[k]))):0;
+    const boundBy=capKeys.length?capKeys.reduce((a,k)=>caps[k]<caps[a]?k:a,capKeys[0]):null;
+    const conf=Math.abs(fscore)>=60&&sc.snap.adx>=20?'High':'Medium';
     const why=[];
     why.push(E.BUILDUP[fi.buildup]+' today (price '+(fi.priceChgPct>0?'+':'')+fi.priceChgPct+'%, OI '+(fi.oiChgPct>0?'+':'')+fi.oiChgPct+'%)');
     why.push('5-day: price '+(fi.priceChg5Pct>0?'+':'')+fi.priceChg5Pct+'%, OI '+(fi.oiChg5Pct>0?'+':'')+fi.oiChg5Pct+'%');
-    why.push('Technical score '+sc.score+' ('+sc.label+'), ADX '+(sc.snap.adx==null?'—':Math.round(sc.snap.adx))+', RSI '+(sc.snap.rsi==null?'—':Math.round(sc.snap.rsi)));
-    sc.notes.slice(0,2).forEach(n=>why.push(n));
+    why.push('Technical score '+sc.score+' ('+sc.label+'), ADX '+(sc.snap.adx==null?'—':Math.round(sc.snap.adx))+', RSI '+(rsi==null?'—':Math.round(rsi)));
+    if(s.kind==='stock'&&sc.snap.rs3m!=null) why.push('Relative strength vs NIFTY: '+(sc.snap.rs3m>0?'+':'')+sc.snap.rs3m+'% over 3 months');
+    if(turnoverCr!=null) why.push('Futures turnover ~₹'+Math.round(turnoverCr).toLocaleString('en-IN')+' Cr a day');
     const risks=[];
-    if(!regimeAligned) risks.push('Against the index regime ('+reg.label+')');
     if(fi.dte<=3) risks.push('Near-month expires in '+fi.dte+' day'+(fi.dte===1?'':'s')+(fi.nextExpiry||meta.nextExpiry?' — trade the '+(fi.nextExpiry||meta.nextExpiry)+' contract':''));
-    if(lots<1&&riskLot) risks.push('One lot risks ₹'+Math.round(riskLot).toLocaleString('en-IN')+', above your ₹'+Math.round(budget).toLocaleString('en-IN')+' budget — skip or use an options spread');
-    if(dir>0&&sc.snap.rsi>72) risks.push('RSI overbought — wait for a pullback entry');
-    if(dir<0&&sc.snap.rsi<28) risks.push('RSI oversold — short-covering bounce risk');
+    if(lots<1&&riskLot) risks.push('One lot risks '+fmtL(riskLot)+', above your '+fmtL(budget)+' budget — skip or use an options spread');
+    else if(boundBy&&boundBy!=='risk') risks.push('Size limited by '+(boundBy==='margin'?'margin ('+o.maxMarginPct+'% of capital per trade)':'liquidity ('+R0.liqPct+'% of average futures volume)')+', not by your risk budget');
     if(fi.avgVolume&&fi.volume<fi.avgVolume*0.5) risks.push('Thin futures volume today');
-    ideas.push({sym,kind:s.kind,bias:dir>0?'Long':'Short',futScore:fscore,techScore:sc.score,confidence:conf,regimeAligned,
+    const rec={sym,kind:s.kind,bias,futScore:fscore,techScore:sc.score,confidence:conf,
       contract:(fi.dte<=3&&(fi.nextExpiry||meta.nextExpiry))?(fi.nextExpiry||meta.nextExpiry):fi.expiry,dte:fi.dte,trigger,entry,stop,t1,t2,rr:2,
-      lot,lots,riskPerLot:riskLot&&r2(riskLot),riskTotal:riskLot&&lots?r2(riskLot*lots):0,notionalPerLot:lot?Math.round(entry*lot):null,
-      marginEstPerLot:lot?Math.round(entry*lot*(s.kind==='index'?0.12:0.2)):null,
-      buildup:fi.buildup,oiChgPct:fi.oiChgPct,oiChg5Pct:fi.oiChg5Pct,basisPct:fi.basisPct,rolloverPct:fi.rolloverPct,why,risks,futClose:fi.close,asOf:fi.date});
+      lot,lots,lotCaps:caps,boundBy,riskPerLot:riskLot&&r2(riskLot),riskTotal:riskLot&&lots?r2(riskLot*lots):0,notionalPerLot:lot?Math.round(entry*lot):null,
+      marginEstPerLot:marginLot?Math.round(marginLot):null,marginTotal:marginLot&&lots?Math.round(marginLot*lots):0,turnoverCr:turnoverCr&&Math.round(turnoverCr),
+      buildup:fi.buildup,oiChgPct:fi.oiChgPct,oiChg5Pct:fi.oiChg5Pct,basisPct:fi.basisPct,basisPts:r2(basisPts),rolloverPct:fi.rolloverPct,rsi:rsi&&r2(rsi),rs3m:sc.snap.rs3m,
+      why,risks,futClose:fi.close,spotClose:fi.spot,asOf:fi.date,event:ev||null};
+    if(fails.length){ rec.waitingFor=fails; watch.push(rec); } else ideas.push(rec);
   }
-  const rank={High:3,Medium:2,Low:1};
-  ideas.sort((a,b)=>(rank[b.confidence]-rank[a.confidence])||(Math.abs(b.futScore)-Math.abs(a.futScore)));
-  return {regime:reg&&reg.label,breadth:{pctAbove50:br.pctAbove50,pctAbove200:br.pctAbove200,advances:br.advances,declines:br.declines,count:br.count},ideas:ideas.slice(0,o.maxIdeas),more:Math.max(0,ideas.length-o.maxIdeas),skipped};
+  const rank={High:2,Medium:1};
+  const order=(a,b)=>(rank[b.confidence]-rank[a.confidence])||(Math.abs(b.futScore)-Math.abs(a.futScore));
+  ideas.sort(order); watch.sort((a,b)=>a.waitingFor.length-b.waitingFor.length||Math.abs(b.futScore)-Math.abs(a.futScore));
+  return {regime:reg&&reg.label,breadth:{pctAbove50:br.pctAbove50,pctAbove200:br.pctAbove200,advances:br.advances,declines:br.declines,count:br.count},
+    rules:R0,budget,ideas:ideas.slice(0,R0.maxIdeas),more:Math.max(0,ideas.length-R0.maxIdeas),watchlist:watch.slice(0,6),watchCount:watch.length,skipped};
+};
+
+// ---------- track record: every idea, scored on what happened next ----------
+// Levels are converted to the cash price using the basis at the time of the idea, so contract rolls do not distort results.
+E.TRACK={triggerDays:3,maxHoldDays:10};
+E.ideaRecord=function(x,live){
+  const b=x.basisPts||0;
+  return {id:x.asOf+':'+x.sym+':'+x.bias,date:x.asOf,sym:x.sym,kind:x.kind,bias:x.bias,confidence:x.confidence,futScore:x.futScore,buildup:x.buildup,
+    contract:x.contract,entry:x.entry,stop:x.stop,t1:x.t1,lot:x.lot,lots:x.lots,riskPerLot:x.riskPerLot,
+    sEntry:r2(x.entry-b),sStop:r2(x.stop-b),sT1:r2(x.t1-b),live:!!live,status:'Pending',engine:E.ENGINE_VERSION};
+};
+E.evaluateIdea=function(rec,bars){
+  const d=rec.bias==='Long'?1:-1; const k0=bars.findIndex(b=>b.t>rec.date); const out=Object.assign({},rec);
+  delete out.fill; delete out.exitDate; delete out.exitPrice; delete out.r;
+  out.status='Pending';
+  if(k0<0) return out;
+  const risk=Math.abs(rec.sEntry-rec.sStop); if(!(risk>0)) { out.status='Invalid'; return out; }
+  let fillK=-1, fill=null;
+  for(let k=k0;k<bars.length&&k<k0+E.TRACK.triggerDays;k++){ const b=bars[k];
+    if(d>0?b.h>=rec.sEntry:b.l<=rec.sEntry){ fillK=k; fill=d>0?Math.max(b.o,rec.sEntry):Math.min(b.o,rec.sEntry); break; } }
+  if(fillK<0){ out.status=bars.length-k0>=E.TRACK.triggerDays?'Not triggered':'Pending'; return out; }
+  out.fill=r2(fill); out.fillDate=bars[fillK].t; out.status='Open';
+  for(let k=fillK;k<bars.length;k++){ const b=bars[k];
+    const hitStop=d>0?b.l<=rec.sStop:b.h>=rec.sStop, hitT=d>0?b.h>=rec.sT1:b.l<=rec.sT1;
+    if(hitStop){ const px=k>fillK&&(d>0?b.o<rec.sStop:b.o>rec.sStop)?b.o:rec.sStop; out.status='Stopped'; out.exitDate=b.t; out.exitPrice=r2(px); out.r=r2((px-fill)*d/risk); return out; }
+    if(hitT){ const px=k>fillK&&(d>0?b.o>rec.sT1:b.o<rec.sT1)?b.o:rec.sT1; out.status='Target hit'; out.exitDate=b.t; out.exitPrice=r2(px); out.r=r2((px-fill)*d/risk); return out; }
+    if(k-fillK+1>=E.TRACK.maxHoldDays){ out.status='Time exit'; out.exitDate=b.t; out.exitPrice=r2(b.c); out.r=r2((b.c-fill)*d/risk); return out; }
+  }
+  const last=bars[bars.length-1]; out.openR=r2((last.c-fill)*d/risk); return out;
+};
+E.trackStats=function(recs){
+  const closed=recs.filter(r=>r.r!=null); const wins=closed.filter(r=>r.r>0), losses=closed.filter(r=>r.r<=0);
+  const gw=wins.reduce((a,r)=>a+r.r,0), gl=-losses.reduce((a,r)=>a+r.r,0);
+  return {ideas:recs.length,triggered:recs.filter(r=>r.fill!=null).length,notTriggered:recs.filter(r=>r.status==='Not triggered').length,open:recs.filter(r=>r.status==='Open').length,
+    closed:closed.length,targets:closed.filter(r=>r.status==='Target hit').length,stops:closed.filter(r=>r.status==='Stopped').length,timeExits:closed.filter(r=>r.status==='Time exit').length,
+    winRatePct:closed.length?r2(wins.length/closed.length*100):null,avgR:closed.length?r2(closed.reduce((a,r)=>a+r.r,0)/closed.length):null,
+    totalR:r2(closed.reduce((a,r)=>a+r.r,0)),profitFactor:gl?r2(gw/gl):(gw?99:null),bestR:closed.length?Math.max(...closed.map(r=>r.r)):null,worstR:closed.length?Math.min(...closed.map(r=>r.r)):null};
+};
+E.trackSummary=function(recs){
+  const by=(f)=>{ const g={}; recs.forEach(r=>{ const k=f(r); (g[k]=g[k]||[]).push(r); }); return Object.fromEntries(Object.entries(g).map(([k,v])=>[k,E.trackStats(v)])); };
+  return {all:E.trackStats(recs),live:E.trackStats(recs.filter(r=>r.live)),simulated:E.trackStats(recs.filter(r=>!r.live)),
+    byBias:by(r=>r.bias),byConfidence:by(r=>r.confidence),byBuildup:by(r=>E.BUILDUP[r.buildup]||r.buildup),byKind:by(r=>r.kind==='index'?'Index futures':'Stock futures'),
+    firstDate:recs.length?recs.map(r=>r.date).sort()[0]:null,lastDate:recs.length?recs.map(r=>r.date).sort().pop():null};
+};
+// cut every series back to a past date (no look-ahead), for replaying the engine
+E.sliceData=function(data,date){
+  const out={};
+  for(const [k,s] of Object.entries(data)){
+    let n=s.bars.length; while(n>0&&s.bars[n-1].t>date) n--;
+    let m=(s.fut||[]).length; while(m>0&&s.fut[m-1][0]>date) m--;
+    out[k]=Object.assign({},s,{bars:s.bars.slice(0,n),fut:(s.fut||[]).slice(0,m),opt:null,ind:null});
+  }
+  return out;
+};
+// replay the idea engine over past sessions; returns idea records evaluated against what came after
+E.replayIdeas=function(data,ctx,dates){
+  const recs=[];
+  for(const d of dates){
+    const sl=E.sliceData(data,d);
+    const fi=E.futuresIdeas(sl,Object.assign({},ctx,{ban:[],events:null}));
+    fi.ideas.forEach(x=>{ if(x.asOf===d) recs.push(E.ideaRecord(x,false)); });
+  }
+  return recs.map(r=>E.evaluateIdea(r,data[r.sym].bars));
+};
+
+// ---------- institutional flows and positioning ----------
+// flows rows: [date, fiiNet, diiNet, fiiBuy, fiiSell, diiBuy, diiSell] in ₹ crore; participantOI rows: [date, {FII:{fiL,fiS,...},DII,Pro,Client}]
+E.flowContext=function(flows,poi){
+  const out={};
+  if(flows&&flows.length){ const L=flows[flows.length-1]; const sum=(n,i)=>r2(flows.slice(-n).reduce((a,r)=>a+(r[i]||0),0));
+    out.cash={date:L[0],fiiNet:L[1],diiNet:L[2],fii5d:sum(5,1),dii5d:sum(5,2),fii20d:sum(20,1),dii20d:sum(20,2),days:flows.length,history:flows.slice(-30).map(r=>[r[0],r[1],r[2]])}; }
+  if(poi&&poi.length){
+    const pct=(o,a,b)=>o&&(o[a]+o[b])?r2(o[a]/(o[a]+o[b])*100):null;
+    const series=poi.map(([d,p])=>[d,pct(p.FII,'fiL','fiS'),pct(p.Client,'fiL','fiS'),pct(p.Pro,'fiL','fiS')]);
+    const L=poi[poi.length-1][1], P5=poi.length>5?poi[poi.length-6][1]:null;
+    const f=L.FII||{}; const netIdx=(f.fiL||0)-(f.fiS||0), netStk=(f.fsL||0)-(f.fsS||0);
+    const longPct=series[series.length-1][1]; const hist=series.map(x=>x[1]).filter(x=>x!=null);
+    out.positioning={date:poi[poi.length-1][0],fiiIndexFutLongPct:longPct,fiiIndexFutLongPct5dAgo:P5?pct(P5.FII,'fiL','fiS'):null,
+      fiiIndexFutNet:netIdx,fiiStockFutNet:netStk,clientIndexFutLongPct:series[series.length-1][2],proIndexFutLongPct:series[series.length-1][3],
+      fiiLongPctRank:E.pctRank(hist,longPct),
+      fiiIndexOptions:{callLong:f.ciL,callShort:f.ciS,putLong:f.piL,putShort:f.piS},
+      reading:longPct==null?null:longPct<25?'FIIs heavily short index futures — bearish positioning, but crowded shorts can squeeze':longPct<40?'FIIs net short index futures':longPct<=60?'FIIs balanced in index futures':longPct<=75?'FIIs net long index futures':'FIIs heavily long index futures — bullish, but crowded',
+      history:series.slice(-60)};
+  }
+  return out;
+};
+E.upcoming=function(R,days=10,syms){
+  const asOf=R.asOf; const end=new Date(Date.parse(asOf)+days*864e5).toISOString().slice(0,10); const out=[];
+  const by=(R.events&&R.events.bySymbol)||{};
+  for(const [sym,lst] of Object.entries(by)){ if(syms&&!syms.includes(sym)) continue; lst.forEach(e=>{ if(e.date>asOf&&e.date<=end) out.push({date:e.date,sym,type:e.type,desc:e.desc}); }); }
+  (R.macro||[]).forEach(e=>{ if(e.date>asOf&&e.date<=end) out.push({date:e.date,sym:'MARKET',type:e.type,desc:e.desc}); });
+  (R.holidays||[]).forEach(h=>{ if(h.date>asOf&&h.date<=end) out.push({date:h.date,sym:'MARKET',type:'Market holiday',desc:h.desc}); });
+  return out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.sym==='MARKET'?-1:1));
 };
 
 // ---------- volatility context ----------

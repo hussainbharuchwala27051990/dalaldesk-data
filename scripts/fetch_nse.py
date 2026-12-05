@@ -487,6 +487,19 @@ def main():
                 ban.append(parts[-1])
 
     as_of = max([s["bars"][-1][0] for s in series.values() if s["bars"]] or [last_date])
+
+    # ---- participant OI, FII/DII flows, corporate events, holidays, macro events (all optional)
+    extra = {}
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import nse_extras
+        ref = series.get("NIFTY") or next((v for v in series.values() if v["fut"]), {"fut": []})
+        fo_dates = [r[0] for r in ref["fut"]][-90:]
+        extra = nse_extras.build(nse, state, as_of, fo_dates, [k for k, v in series.items() if v["kind"] == "stock"],
+                                 os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    except Exception as e:
+        log("Extras failed (prices are unaffected):", repr(e))
+        extra = {k: state.get(k) for k in ("participantOI", "flows", "events", "holidays", "macro")} if state else {}
     out = {
         "v": 2,
         "source": "NSE end-of-day bhavcopy (cash, F&O) and index closing values",
@@ -498,6 +511,7 @@ def main():
         "chains": chains,
         "series": series,
     }
+    out.update({k: v for k, v in extra.items() if v is not None})
     with open(os.path.join(a.out, "market.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, separators=(",", ":"))
     with gzip.open(os.path.join(a.out, "market.json.gz"), "wt", encoding="utf-8") as fh:
