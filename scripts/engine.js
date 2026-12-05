@@ -317,7 +317,7 @@ E.futInfo=function(s,meta){
 // ---------- OI table across the whole F&O universe ----------
 E.oiTable=function(data,ctx){
   const out=[];
-  for(const sym of Object.keys(data)){ const s=data[sym]; if(!s.fut||s.fut.length<2||!(s.kind==='stock'||s.kind==='index')) continue;
+  for(const sym of Object.keys(data)){ const s=data[sym]; if(!s.fut||s.fut.length<2||s.bars.length<30||!(s.kind==='stock'||s.kind==='index')) continue;
     const fi=E.futInfo(s,(ctx.futMeta||{})[sym]); if(!fi) continue; const sc=E.score(sym,data,ctx.indexSym);
     out.push({sym,kind:s.kind,score:sc.score,label:sc.label,banned:(ctx.ban||[]).includes(sym),...fi}); }
   return out;

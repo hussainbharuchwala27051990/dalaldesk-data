@@ -313,10 +313,11 @@ def parse_indices(text):
 
 # ------------------------------------------------------------------ main build
 def trading_days(start, end):
+    """Every calendar day: NSE holds special weekend sessions (Budget day, Muhurat trading).
+    Days without a bhavcopy simply return 404 and are skipped."""
     d = start
     while d <= end:
-        if d.weekday() < 5:
-            yield d
+        yield d
         d += dt.timedelta(days=1)
 
 
@@ -402,13 +403,25 @@ def main():
     stock_syms = {k for k, v in universe_kind.items() if v == "stock"}
     for d in sorted(cm_by_day):
         day = cm_by_day[d]
+        # A corporate action affects a handful of stocks on a day. If many stocks disagree with the
+        # stored previous close, a trading session is missing from our history, not a split.
+        n_seen = n_jump = 0
+        for sym in stock_syms:
+            if sym in day and sym in series and series[sym]["bars"] and day[sym][5] and series[sym]["bars"][-1][4]:
+                n_seen += 1
+                if abs(day[sym][5] / series[sym]["bars"][-1][4] - 1) > 0.03:
+                    n_jump += 1
+        allow_adjust = not (n_seen and n_jump > max(8, 0.1 * n_seen))
+        if not allow_adjust:
+            log(f"  {d}: {n_jump} of {n_seen} stocks differ from the stored previous close; "
+                "treating it as a missed session, not corporate actions")
         for sym in stock_syms:
             if sym not in day:
                 continue
             o, h, l, c, v, prev = day[sym]
             s = ensure(sym, "stock")
             bars = s["bars"]
-            if bars and prev and bars[-1][4]:
+            if allow_adjust and bars and prev and bars[-1][4]:
                 factor = prev / bars[-1][4]
                 if abs(factor - 1) > 0.03:          # split/bonus/rights: NSE adjusts prev close on ex-date
                     log("  adjusting", sym, "history by", round(factor, 4), "on", d)
