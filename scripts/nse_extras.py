@@ -137,7 +137,7 @@ def fii_dii(api):
             out.get("DII", {}).get("buy"), out.get("DII", {}).get("sell")]
 
 
-def corporate_events(api, fno, as_of, horizon_days=45):
+def corporate_events(api, fno, as_of, horizon_days=60):
     """Upcoming results / board meetings / ex-dates for F&O stocks."""
     end = (dt.date.fromisoformat(as_of) + dt.timedelta(days=horizon_days)).isoformat()
     ev = {}
