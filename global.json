@@ -1,0 +1,177 @@
+{
+ "generated": "2026-12-11T03:55:18Z",
+ "source": "Yahoo Finance daily chart data",
+ "quotes": [
+  {
+   "sym": "^GSPC",
+   "name": "S&P 500",
+   "group": "US",
+   "close": 7046.5698,
+   "prevClose": 7258.0698,
+   "chgPct": -2.91,
+   "asOf": "2026-12-10T21:26:47Z"
+  },
+  {
+   "sym": "^IXIC",
+   "name": "Nasdaq Composite",
+   "group": "US",
+   "close": 23334.3398,
+   "prevClose": 24063.3809,
+   "chgPct": -3.03,
+   "asOf": "2026-12-10T22:15:59Z"
+  },
+  {
+   "sym": "^DJI",
+   "name": "Dow Jones",
+   "group": "US",
+   "close": 49148.5898,
+   "prevClose": 50735.1719,
+   "chgPct": -3.13,
+   "asOf": "2026-12-10T21:31:14Z"
+  },
+  {
+   "sym": "ES=F",
+   "name": "S&P 500 futures",
+   "group": "US futures",
+   "close": 7032.25,
+   "prevClose": 7053.0,
+   "chgPct": -0.29,
+   "asOf": "2026-12-11T03:45:08Z"
+  },
+  {
+   "sym": "NQ=F",
+   "name": "Nasdaq 100 futures",
+   "group": "US futures",
+   "close": 25830.75,
+   "prevClose": 26015.0,
+   "chgPct": -0.71,
+   "asOf": "2026-12-11T03:45:11Z"
+  },
+  {
+   "sym": "^N225",
+   "name": "Nikkei 225",
+   "group": "Asia",
+   "close": 58010.4414,
+   "prevClose": 59814.0391,
+   "chgPct": -3.02,
+   "asOf": "2026-12-11T03:40:10Z"
+  },
+  {
+   "sym": "^HSI",
+   "name": "Hang Seng",
+   "group": "Asia",
+   "close": 22178.6309,
+   "prevClose": 22424.4297,
+   "chgPct": -1.1,
+   "asOf": "2026-12-11T03:40:10Z"
+  },
+  {
+   "sym": "^KS11",
+   "name": "KOSPI",
+   "group": "Asia",
+   "close": 5123.52,
+   "prevClose": 5351.0898,
+   "chgPct": -4.25,
+   "asOf": "2026-12-11T03:35:10Z"
+  },
+  {
+   "sym": "000001.SS",
+   "name": "Shanghai Composite",
+   "group": "Asia",
+   "close": 3615.4043,
+   "prevClose": 3652.708,
+   "chgPct": -1.02,
+   "asOf": "2026-12-11T03:30:30Z"
+  },
+  {
+   "sym": "^STOXX50E",
+   "name": "Euro Stoxx 50",
+   "group": "Europe",
+   "close": 6120.96,
+   "prevClose": 6210.2998,
+   "chgPct": -1.44,
+   "asOf": "2026-12-10T17:00:00Z"
+  },
+  {
+   "sym": "^FTSE",
+   "name": "FTSE 100",
+   "group": "Europe",
+   "close": 10877.2998,
+   "prevClose": 10978.2002,
+   "chgPct": -0.92,
+   "asOf": "2026-12-10T16:35:29Z"
+  },
+  {
+   "sym": "BZ=F",
+   "name": "Brent crude",
+   "group": "Commodities",
+   "close": 88.35,
+   "prevClose": 90.18,
+   "chgPct": -2.03,
+   "asOf": "2026-12-11T03:45:10Z"
+  },
+  {
+   "sym": "GC=F",
+   "name": "Gold",
+   "group": "Commodities",
+   "close": 3668.1001,
+   "prevClose": 3745.8,
+   "chgPct": -2.07,
+   "asOf": "2026-12-11T03:45:12Z"
+  },
+  {
+   "sym": "USDINR=X",
+   "name": "USD/INR",
+   "group": "Currency",
+   "close": 92.7175,
+   "prevClose": 92.4976,
+   "chgPct": 0.24,
+   "asOf": "2026-12-11T03:55:10Z"
+  },
+  {
+   "sym": "DX-Y.NYB",
+   "name": "US dollar index",
+   "group": "Currency",
+   "close": 105.658,
+   "prevClose": 105.67,
+   "chgPct": -0.01,
+   "asOf": "2026-12-11T03:45:12Z"
+  },
+  {
+   "sym": "^TNX",
+   "name": "US 10-year yield",
+   "group": "Rates",
+   "close": 4.929,
+   "prevClose": 4.937,
+   "chgPct": -0.16,
+   "asOf": "2026-12-10T19:59:56Z"
+  },
+  {
+   "sym": "^NSEI",
+   "name": "NIFTY 50 (last close)",
+   "group": "India",
+   "close": 25619.25,
+   "prevClose": 25719.4492,
+   "chgPct": -0.39,
+   "asOf": "2026-12-11T03:55:16Z"
+  },
+  {
+   "sym": "^NSEBANK",
+   "name": "NIFTY Bank (last close)",
+   "group": "India",
+   "close": 63633.8008,
+   "prevClose": 63869.5508,
+   "chgPct": -0.37,
+   "asOf": "2026-12-11T03:55:17Z"
+  },
+  {
+   "sym": "^INDIAVIX",
+   "name": "India VIX (last close)",
+   "group": "India",
+   "close": 15.2125,
+   "prevClose": 14.52,
+   "chgPct": 4.77,
+   "asOf": "2026-12-11T03:55:17Z"
+  }
+ ]
+}
