@@ -1,0 +1,13 @@
+{
+ "asOf": "2026-12-11",
+ "generated": "2026-12-11T16:13:56Z",
+ "stocks": 218,
+ "futures": 224,
+ "ban": [
+  "AMBUJACEM",
+  "APLAPOLLO",
+  "KAYNES",
+  "MANAPPURAM",
+  "SAIL"
+ ]
+}
