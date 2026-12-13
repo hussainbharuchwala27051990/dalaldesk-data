@@ -36,8 +36,10 @@ const RULES = {
   exitCloses: 2,           // trend break: two closes in a row below the 50-day average
   trailAtr: 3,             // trailing stop: 3 ATR below the highest close of the last 20 sessions
   rollDays: 7,             // rollover window: 7 calendar days or less to expiry
-  maxPositions: 5, maxPerSector: 2, maxExposureX: 1.5,
-  regimeCaps: { strong: 1.5, neutral: 1.0, weak: 0.5, veryWeak: 0.25 },   // maximum exposure × capital by market regime
+  // 5-year backtest (Dec 2021 – Dec 2026): leverage deepened the worst fall to −47% for less return, 8 positions beat 5 and 3,
+  // and no-leverage regime caps cut the worst fall from −34% to −25%. See the backtest branch.
+  maxPositions: 8, maxPerSector: 2, maxExposureX: 1.0,
+  regimeCaps: { strong: 1.0, neutral: 0.75, weak: 0.4, veryWeak: 0.2 },   // maximum exposure × capital by market regime (never leveraged)
 };
 
 const idx = R.data[R.indexSym];
@@ -90,10 +92,10 @@ mkt.maxExposureX = RULES.regimeCaps[mkt.regime];
 mkt.newEntriesAllowed = mkt.regime === 'strong' || mkt.regime === 'neutral';
 mkt.label = { strong: 'Strong', neutral: 'Neutral', weak: 'Weak', veryWeak: 'Very weak' }[mkt.regime];
 mkt.note = {
-  strong: `Market strong: NIFTY above its 50- and 200-day averages, ${mkt.breadth}% of F&O stocks above their 50-day. New entries allowed; exposure up to ${mkt.maxExposureX}× capital.`,
-  neutral: `Market neutral: NIFTY above its averages but breadth only ${mkt.breadth}%. New entries allowed; keep exposure at or below ${mkt.maxExposureX}× (no leverage).`,
+  strong: `Market strong: NIFTY above its 50- and 200-day averages, ${mkt.breadth}% of F&O stocks above their 50-day. New entries allowed; exposure up to ${mkt.maxExposureX}× capital (no leverage).`,
+  neutral: `Market neutral: NIFTY above its averages but breadth only ${mkt.breadth}%. New entries allowed; keep exposure at or below ${mkt.maxExposureX}× capital.`,
   weak: `Market weak: NIFTY below a key average, ${mkt.drawdownPct}% off its high. No new entries; cut exposure to ${mkt.maxExposureX}× capital.`,
-  veryWeak: `Market very weak: NIFTY below both averages, ${mkt.drawdownPct}% off its high, only ${mkt.breadth}% of stocks above their 50-day. Cut leverage hard: exposure no more than ${mkt.maxExposureX}× capital, keep only green holdings.`,
+  veryWeak: `Market very weak: NIFTY below both averages, ${mkt.drawdownPct}% off its high, only ${mkt.breadth}% of stocks above their 50-day. Cut exposure hard: no more than ${mkt.maxExposureX}× capital, keep only green holdings.`,
 }[mkt.regime];
 
 const evs = (market.events && market.events.bySymbol) || {};
@@ -179,12 +181,14 @@ const out = {
   rulesText: [
     'Shortlist: top 20 of all F&O stocks by 3-month return now and in at least 2 of the last 3 weekly checks; above the 20-, 50- and 200-day averages; within 10% of the 52-week high; liquid futures; not in ban.',
     'Claude checks the fundamentals of every shortlisted name each Saturday and picks at most 5 Focus ideas, each with a written thesis and what would break it.',
-    'Market regime sets the leverage: strong 1.5× capital, neutral 1×, weak 0.5× (no new entries), very weak 0.25× (cut leverage, keep only green holdings). Regime = NIFTY vs its 50- and 200-day averages, its fall from the 52-week high, and the share of F&O stocks above their 50-day average.',
+    'Market regime sets the exposure, never leveraged: strong 1× capital, neutral 0.75×, weak 0.4× (no new entries), very weak 0.2× (keep only green holdings). Regime = NIFTY vs its 50- and 200-day averages, its fall from the 52-week high, and the share of F&O stocks above their 50-day average.',
     'New entries only in a strong or neutral market. Start with half a position; add the rest on a dip to the 20-day average while the stock stays green.',
     'Exits use technicals and fundamentals together: exit if momentum dries up (two closes below the 50-day average, or rank below 50 on two weekly checks with price under the 20-day average), and exit if the thesis breaks (fundamental verdict Avoid), whichever comes first. When both weaken at once (momentum fading and verdict Watch), cut the position in half. No fixed target: winners run.',
     'Roll the futures in the last 7 days before expiry while the position is green. Rolling costs roughly the interest rate (about 6–7% a year).',
-    'Risk: at most 5 positions, 2 per sector, total exposure no more than 1.5× capital.',
+    'Risk: up to 8 positions, 2 per sector; each position is the smaller of 2% risk at its stop and an equal share of the regime cap (cap ÷ 8). Never leveraged.',
+    'Proof: the 5-year backtest showed the technical rules alone did not beat NIFTY (about 1% a year vs 8.8%), so the edge has to come from the fundamental selection. The book is tracked against NIFTY and Nifty Midcap 100; keep sizes modest until it beats them for 3–6 months.',
   ],
+  benchmarks: Object.fromEntries([['NIFTY', 'NIFTY 50'], ['SECT:MIDCAP100', 'Nifty Midcap 100']].filter(([k]) => R.data[k]).map(([k, name]) => [k === 'NIFTY' ? 'NIFTY' : 'MIDCAP100', { name, closes: R.data[k].bars.map(b => [b.t, b.c]) }])),
   shortlist, emerging, nearMiss, splitAdjusted: adjusted, checks: checks.map(c => c.t), stocks: cards,
 };
 fs.writeFileSync(path.join(dir, 'focus.json'), JSON.stringify(out));

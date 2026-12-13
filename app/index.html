@@ -1764,6 +1764,12 @@ function decision(row,c,F){ if(!c) return null; const t=thesisOf(row.sym), v=t&&
   if(c.addSignal) return ['bull','Hold and add: healthy dip to the 20-day average'];
   if(c.health==='amber') return ['neu','Hold, don’t add: '+((R.amber||[])[0]||'caution')];
   return ['bull','Hold: momentum and fundamentals both intact']; }
+// benchmark return (%) from a date to the latest close
+function benchRet(F,key,from){ const b=F.benchmarks&&F.benchmarks[key]; if(!b||!from) return null; const a=b.closes, st=a.find(x=>x[0]>=from); return st?(a[a.length-1][1]/st[1]-1)*100:null; }
+// position size: the smaller of 2% risk at the initial stop and an equal share of the regime cap
+function sizeFor(c,F){ const lot=c.fut&&c.fut.lot, px=c.fut?c.fut.close:c.close; if(!lot||!(px>c.initialStop)) return null; const set=S.settings;
+  const byRisk=Math.floor(set.capital*set.riskPct/100/((px-c.initialStop)*lot)), capEach=set.capital*(F.market.maxExposureX??1)/F.rules.maxPositions, byCap=Math.floor(capEach/(px*lot));
+  const lots=Math.max(0,Math.min(byRisk,byCap)); return {lots,notional:lots*lot*px,by:byCap<byRisk?'position cap (regime cap ÷ '+F.rules.maxPositions+')':'2% risk at the stop'}; }
 function holdingCard(row,c,F){
   const lot=(c&&c.fut&&c.fut.lot)||row.lot||null, px=c?(c.fut&&c.fut.close)||c.close:null, qty=lot&&row.lots?lot*row.lots:null;
   const pnl=row.entry&&px&&qty?(px-row.entry)*qty:null, pnlPct=row.entry&&px?(px/row.entry-1)*100:null;
@@ -1775,7 +1781,8 @@ function holdingCard(row,c,F){
    ${c?`<dl class="kv" style="margin-top:8px">
     <dt>Last (futures)</dt><dd>${inr(px)} <span class="${cls(c.chg1w)}">${pct(c.chg1w,1)} wk</span></dd>
     ${row.type!=='watch'?`<dt>Entry · lots</dt><dd>${row.entry?inr(row.entry):'<span class="down">add entry</span>'} · ${row.lots||'—'}${lot?' × '+lot:''}</dd>
-    <dt>P&amp;L</dt><dd class="${cls(pnl)}">${pnl==null?'—':inr(pnl,0)+' ('+pct(pnlPct,1)+')'}</dd>`:''}
+    <dt>P&amp;L</dt><dd class="${cls(pnl)}">${pnl==null?'—':inr(pnl,0)+' ('+pct(pnlPct,1)+')'}</dd>
+    ${row.entryDate&&pnlPct!=null?(()=>{const n=benchRet(F,'NIFTY',row.entryDate),m=benchRet(F,'MIDCAP100',row.entryDate);return n==null?'':`<dt>Since entry vs market</dt><dd>${pct(pnlPct,1)} vs NIFTY ${pct(n,1)} · Midcap ${m==null?'—':pct(m,1)}</dd>`;})():''}`:''}
     <dt>Trailing stop · 50-day avg</dt><dd>${inr(stop)} · ${inr(c.ema50)}</dd>
     ${riskToStop!=null&&row.type!=='watch'?`<dt>Open profit at risk to stop</dt><dd>${inr(riskToStop,0)}</dd>`:''}
     <dt>Momentum rank (4 wks)</dt><dd>${esc(rankTrail(c))} <span class="muted">of ${c.of}</span></dd>
@@ -1792,7 +1799,7 @@ function candCard(sym,F,tag){ const c=F.stocks[sym]; if(!c) return ''; const h=H
    <dl class="kv" style="margin-top:8px"><dt>Close · 1 week</dt><dd>${inr(c.close)} · <span class="${cls(c.chg1w)}">${pct(c.chg1w,1)}</span></dd>
     <dt>Momentum rank (4 wks)</dt><dd>${esc(rankTrail(c))}</dd><dt>3-month return · from high</dt><dd>${pct(c.ret3m,1)} · ${pct(c.fromHigh,1)}</dd>
     <dt>RSI · stretch</dt><dd>${c.rsi} · ${nf(c.ext20,1)} ATR above 20-day avg</dd><dt>Futures, last 5 days</dt><dd>${buPills(c)}</dd>
-    <dt>Initial stop</dt><dd>${inr(c.initialStop)}</dd>${c.events&&c.events.length?`<dt>Next event</dt><dd>${esc(c.events[0].type)} ${esc(c.events[0].date)}</dd>`:''}</dl>
+    <dt>Initial stop</dt><dd>${inr(c.initialStop)}</dd>${(()=>{const z=sizeFor(c,F);return z?`<dt>Full size</dt><dd>${z.lots} lots · ${inr(z.notional,0)} <span class="muted">(${esc(z.by)})</span></dd>`:'';})()}${c.events&&c.events.length?`<dt>Next event</dt><dd>${esc(c.events[0].type)} ${esc(c.events[0].date)}</dd>`:''}</dl>
    <p class="${c.entry.ok?'up':'muted'}" style="font-size:13.5px;margin:8px 0 0">${esc(c.entry.text)}</p>${reasonList(c)}${thesisBlock(sym)}
    <div class="row" style="margin-top:10px"><button class="btn" data-fchart="${esc(sym)}">Chart</button>${inBook?'<span class="muted" style="font-size:13px">In your book</span>':`<button class="btn" data-badd="${esc(sym)}" data-btype="holding">I bought this</button><button class="btn" data-badd="${esc(sym)}" data-btype="watch">Watch</button>`}</div></article>`; }
 function bookFormHtml(){ const r=bookForm||{}; return `<div class="panel" style="margin-top:14px;border-color:var(--accent)"><h2>${r.id?'Edit '+esc(r.sym):'Add to your book'}</h2>
@@ -1814,17 +1821,22 @@ function renderFocus(){
    <div class="panel stat"><span>Open P&amp;L</span><b class="${cls(pnl)}">${hold.some(r=>r.entry)?inr(pnl,0):'—'}</b><span>${hold.some(r=>!r.entry||!r.lots)?'add entry and lots for every holding':'futures, before costs'}</span></div>
    <div class="panel stat"><span>Exposure</span><b class="${notional/set.capital>capX?'down':''}">${notional?nf(notional/set.capital,2)+'×':'—'}</b><span>of ₹${(set.capital/1e7).toLocaleString('en-IN')} Cr · market cap ${capX}×${notional/set.capital>capX?' — cut exposure':''}</span></div>
    <div class="panel stat"><span>Needs action</span><b class="${exits+rolls?'down':'up'}">${exits+rolls}</b><span>${exits} exit or cut · ${rolls} rollover${rolls===1?'':'s'} due</span></div></div>
+  ${(()=>{ let inv=0,gain=0,bn=0,bm=0,okN=0,okM=0; hold.forEach(r=>{ const c=F.stocks[r.sym]; if(!c||!r.entry||!r.lots||!r.entryDate) return; const lot=(c.fut&&c.fut.lot)||0, px=(c.fut&&c.fut.close)||c.close, w=r.entry*lot*r.lots; if(!w) return;
+      inv+=w; gain+=(px-r.entry)*lot*r.lots; const n=benchRet(F,'NIFTY',r.entryDate), m=benchRet(F,'MIDCAP100',r.entryDate); if(n!=null){bn+=w*n/100;okN+=w;} if(m!=null){bm+=w*m/100;okM+=w;} });
+    if(!inv) return `<div class="panel" style="margin-top:14px"><h2>Is the book beating the market?</h2><p class="muted" style="margin:0">Add the entry price, lots and entry date for each holding to track your book against NIFTY and Nifty Midcap 100. The 5-year backtest showed the technical rules alone did not beat NIFTY, so this comparison is how we find out whether your stock selection adds an edge.</p></div>`;
+    const bp=gain/inv*100, np=okN?bn/okN*100:null, mp=okM?bm/okM*100:null, beat=np!=null&&bp>np&&(mp==null||bp>mp);
+    return `<div class="panel" style="margin-top:14px"><h2>Is the book beating the market?</h2><div class="grid g3"><div class="stat"><span>Your holdings</span><b class="${cls(bp)}">${pct(bp,1)}</b><span>since each entry, futures, before costs</span></div><div class="stat"><span>NIFTY 50, same periods</span><b class="${cls(np)}">${np==null?'—':pct(np,1)}</b><span>weighted like your book</span></div><div class="stat"><span>Nifty Midcap 100, same periods</span><b class="${cls(mp)}">${mp==null?'—':pct(mp,1)}</b><span>weighted like your book</span></div></div><p style="font-size:13.5px;margin:10px 0 0" class="${beat?'up':'muted'}">${beat?'Ahead of both benchmarks so far. Keep sizes modest until this holds for 3–6 months.':'Not yet ahead of both benchmarks. Keep sizes modest; an index fund is the bar to beat.'}</p></div>`; })()}
   <div class="panel" style="margin-top:14px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0;flex:1">Your book</h2><button class="btn" id="bAdd">Add holding or watch name</button></div>
    <p class="lead" style="margin:8px 0 12px">Every name is checked each evening: trend, momentum rank, futures positioning, trailing stop and rollover. Red means momentum has dried up and the rules say exit.</p>
    <p class="muted" id="bSync" style="font-size:12.5px;margin:0 0 10px"></p>
    ${BOOK.length?'<div class="ideas">'+BOOK.map(r=>holdingCard(r,F.stocks[r.sym],F)).join('')+'</div>':'<p class="muted">Your book is empty. Add your holdings (for example COFORGE, DIVISLAB) and the names you are watching.</p>'}</div>
   <div id="bFormBox">${bookForm?bookFormHtml():''}</div>
-  <div class="panel" style="margin-top:14px"><h2>This week’s shortlist</h2><p class="lead">Sustained momentum leaders that pass every technical gate. Claude checks each one’s fundamentals on Saturday; only names marked <b>Focus</b> are candidates to buy, at most ${F.rules.maxPositions} positions and ${F.rules.maxPerSector} per sector.</p>
+  <div class="panel" style="margin-top:14px"><h2>This week’s shortlist</h2><p class="lead">Sustained momentum leaders that pass every technical gate. Claude checks each one’s fundamentals on Saturday; only names marked <b>Focus</b> are candidates to buy: up to ${F.rules.maxPositions} positions, ${F.rules.maxPerSector} per sector, never leveraged. Full size is the smaller of 2% risk at the stop and the regime cap ÷ ${F.rules.maxPositions}.</p>
    ${F.shortlist.length?'<div class="ideas">'+F.shortlist.map(s=>candCard(s,F,'rank '+F.stocks[s].rank)).join('')+'</div>':'<p class="muted">No stock passes every gate today.</p>'}
    ${F.emerging.length?'<h3>Emerging: just joined the leaders (watch, not yet sustained)</h3><div class="ideas">'+F.emerging.map(s=>candCard(s,F,'emerging')).join('')+'</div>':''}
    ${F.nearMiss&&F.nearMiss.length?'<h3>Close, but not yet</h3><p style="font-size:13.5px;margin:0">'+F.nearMiss.map(n=>`<b>${esc(n.sym)}</b> (rank ${n.rank}${n.why.length?': '+esc(n.why.join(', ')):': passed, ranked lower'})`).join(' · ')+'</p>':''}</div>
   ${W?`<div class="panel" style="margin-top:14px"><h2>Claude’s weekly review</h2><p class="muted" style="margin:0 0 10px;font-size:13px">Week ending ${esc(W.weekEnding||'—')} · written ${esc(fmtWhen(W.generated))}</p><div class="aiout">${md(W.markdown)}</div></div>`:''}
-  <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">How the Focus book works</summary><ul class="notes">${F.rulesText.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="muted" style="font-size:12.5px">Backtest, Dec 2025 – Dec 2026: the momentum rules alone picked winners such as LAURUSLABS and DIVISLAB but also losers such as IDEA and ADANIGREEN, which is why every buy needs the fundamental check. Educational analysis, not investment advice.</p></details>`;
+  <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">How the Focus book works</summary><ul class="notes">${F.rulesText.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="muted" style="font-size:12.5px">5-year backtest, Dec 2021 – Dec 2026 (technical rules only): about 1% a year against 8.8% for NIFTY and 15.9% for Nifty Midcap 100, worst fall −34%. Good in steady bull years (2023–24), poor in choppy ones (2022, 2025). Leverage made it worse; no-leverage regime caps cut the worst fall to −25%; 8 positions beat 5. The edge, if any, must come from the fundamental check. Educational analysis, not investment advice.</p></details>`;
   $('bSync').textContent=BDB?'Synced across your devices.':'Saved on this device. Open DalalDesk inside Claude to sync your book.';
   box.querySelectorAll('[data-fchart]').forEach(b=>b.onclick=()=>{ if(S.data[b.dataset.fchart]){ S.cur=b.dataset.fchart; go('chart'); } else toast('No chart data for '+b.dataset.fchart); });
   box.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=()=>confirmTap(b,'Remove?',()=>{ const i=BOOK.findIndex(r=>r.id===b.dataset.bdel); if(i<0) return; const r=BOOK.splice(i,1)[0]; bookRemove(r); renderFocus(); }));
