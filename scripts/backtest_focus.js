@@ -40,7 +40,7 @@ for (const [sym, bars] of Object.entries(H.stocks)) {
   const barsObj = []; for (let i = 0; i < N; i++) barsObj.push({ h: h[i] ?? cf[i] ?? 0, l: l[i] ?? cf[i] ?? 0, c: cf[i] ?? 0 });
   const cc = cf.map(x => x ?? 0);
   const turn = cc.map((x, i) => (v[i] || 0) * x);
-  S[sym] = { sym, o, h, l, c, cf: cc, first, ema20: I.ema(cc, 20), ema50: I.ema(cc, 50), ema200: I.ema(cc, 200), atr: I.atr(barsObj.slice(first), 14), hi252: [], turn20: I.sma(turn, 20) };
+  S[sym] = { sym, o, h, l, c, cf: cc, first, ema20: I.ema(cc, 20), ema50: I.ema(cc, 50), ema100: I.ema(cc, 100), ema200: I.ema(cc, 200), atr: I.atr(barsObj.slice(first), 14), hi252: [], turn20: I.sma(turn, 20) };
   const at = S[sym].atr; S[sym].atr = new Array(first).fill(null).concat(at);
   const hc = []; for (let i = 0; i < N; i++) { let m = 0; if (i >= first) for (let j = Math.max(first, i - 251); j <= i; j++) m = Math.max(m, cc[j]); hc.push(m); } S[sym].hi252 = hc;
 }
@@ -55,14 +55,16 @@ function rankAt(k) {
 }
 
 function sim(p) {
-  p = Object.assign({ maxPos: 5, alloc: 1.0, persist: 2, riskPct: 0, mktFilter: true, exitMode: 'both', minTurnCr: 50, costSide: 0.001, carry: 0.065, cap0: 1e7 }, p);
+  p = Object.assign({ maxPos: 5, alloc: 1.0, persist: 2, riskPct: 0, mktFilter: true, exitMode: 'both', emaLen: 50, closesBelow: 2, trailAtr: 0, ratchetAt: 0, ratchetAtr: 4, timeStop: 0, trimAt: 0, minTurnCr: 50, costSide: 0.001, carry: 0.065, cap0: 1e7 }, p);
   let cash = p.cap0; const pos = {}, trades = [], curve = [];
   const equityAt = k => cash + Object.values(pos).reduce((a, q) => a + q.q * (S[q.sym].cf[k] - q.fill), 0);
   const closeAt = (sym, px, k, why) => { const q = pos[sym]; const pnl = q.q * (px - q.fill) - q.q * px * p.costSide; cash += pnl;
     trades.push({ sym, in: dates[q.k0], out: dates[k], days: k - q.k0, ret: px / q.fill - 1, pnl: pnl - q.cost, why }); delete pos[sym]; };
   const pending = {};   // exits to execute at the next open
+  const trims = {};     // sell half at the next open
   for (let k = START; k < N; k++) {
     // 1) execute pending exits at today's open
+    for (const sym of Object.keys(trims)) { const q = pos[sym], x = S[sym]; if (q && x.o[k] != null) { const h = Math.floor(q.q / 2); if (h > 0) { const pnl = h * (x.o[k] - q.fill) - h * x.o[k] * p.costSide; cash += pnl; trades.push({ sym, in: dates[q.k0], out: dates[k], days: k - q.k0, ret: x.o[k] / q.fill - 1, pnl, why: 'Trim half (stretched)' }); q.q -= h; } } delete trims[sym]; }
     for (const sym of Object.keys(pending)) { const x = S[sym]; if (pos[sym] && x.o[k] != null) { closeAt(sym, x.o[k], k, pending[sym]); delete pending[sym]; } }
     // 2) protective stops intraday, carry on leverage
     const eq0 = equityAt(k - 1); let gross = 0;
@@ -73,8 +75,14 @@ function sim(p) {
     // 3) end-of-day exit signals → next open
     const weekly = (k - START) % 5 === 0; const R = weekly ? rankAt(k) : null;
     for (const sym of Object.keys(pos)) { const q = pos[sym], x = S[sym];
-      let below = 0; for (let j = k; j > k - 3 && j >= 0; j--) { if (x.cf[j] < x.ema50[j]) below++; else break; }
-      if ((p.exitMode === 'both' || p.exitMode === 'ema50') && below >= 2) { pending[sym] = '2 closes below 50-day avg'; continue; }
+      const E = p.emaLen === 100 ? x.ema100 : x.ema50;
+      let below = 0; for (let j = k; j > k - 4 && j >= 0; j--) { if (x.cf[j] < E[j]) below++; else break; }
+      if ((p.exitMode === 'both' || p.exitMode === 'ema50') && below >= p.closesBelow) { pending[sym] = `${p.closesBelow} close(s) below ${p.emaLen}-day avg`; continue; }
+      q.hc = Math.max(q.hc || q.fill, x.cf[k]); if (x.cf[k] >= q.hc) q.lastHigh = k;
+      if (p.trailAtr && x.atr[k]) q.stop = Math.max(q.stop, q.hc - p.trailAtr * x.atr[k]);
+      if (p.ratchetAt && x.atr[k] && q.hc / q.fill - 1 >= p.ratchetAt) q.stop = Math.max(q.stop, q.fill, q.hc - p.ratchetAtr * x.atr[k]);
+      if (p.timeStop && k - (q.lastHigh ?? q.k0) >= p.timeStop && x.cf[k] / q.fill - 1 < 0.05) { pending[sym] = 'Time stop: no progress'; continue; }
+      if (p.trimAt && !q.trimmed && x.cf[k] >= x.ema50[k] * (1 + p.trimAt)) { trims[sym] = 1; q.trimmed = true; }
       if (weekly && (p.exitMode === 'both' || p.exitMode === 'rank')) { const r = R.m.get(sym) || 999; q.bad = r > 50 ? (q.bad || 0) + 1 : 0;
         if (q.bad >= 2 && (p.exitMode === 'rank' || x.cf[k] < x.ema20[k])) pending[sym] = 'Momentum dried up (rank)'; } }
     curve.push([dates[k], equityAt(k)]);
@@ -123,6 +131,14 @@ const VARIANTS = [
   ['No persistence (any top-20 stock)', { persist: 0 }],
   ['Exit only on 2 closes below 50-day avg', { exitMode: 'ema50' }],
   ['Exit only when rank drops (no price rule)', { exitMode: 'rank' }],
+  ['Tighter: 1 close below 50-day avg', { closesBelow: 1 }],
+  ['Wider: 2 closes below 100-day avg', { emaLen: 100 }],
+  ['Add 3-ATR trailing stop', { trailAtr: 3 }],
+  ['Add 5-ATR trailing stop', { trailAtr: 5 }],
+  ['Profit lock: after +25%, stop to breakeven and trail 4 ATR', { ratchetAt: 0.25, ratchetAtr: 4 }],
+  ['Profit lock: after +40%, trail 6 ATR', { ratchetAt: 0.40, ratchetAtr: 6 }],
+  ['Time stop: exit if no new high for 40 sessions and gain < 5%', { timeStop: 40 }],
+  ['Trim half when 30% above the 50-day avg', { trimAt: 0.30 }],
   ['No market filter', { mktFilter: false }],
   ['Sized by 2% risk instead of equal weight', { riskPct: 2 }],
   ['Double costs (0.2% per side)', { costSide: 0.002 }],
