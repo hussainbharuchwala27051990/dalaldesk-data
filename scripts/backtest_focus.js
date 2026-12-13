@@ -24,7 +24,8 @@ const dates = H.dates, N = dates.length;
 const dIx = new Map(dates.map((d, i) => [d, i]));
 const nifty = new Array(N).fill(null); (H.index.NIFTY || []).forEach(([d, c]) => { if (dIx.has(d)) nifty[dIx.get(d)] = c; });
 for (let i = 1; i < N; i++) if (nifty[i] == null) nifty[i] = nifty[i - 1];
-const nE50 = I.ema(nifty.map(x => x || 0), 50);
+const nE50 = I.ema(nifty.map(x => x || 0), 50), nE200 = I.ema(nifty.map(x => x || 0), 200);
+const nHi = nifty.map((_, i) => Math.max(...nifty.slice(Math.max(0, i - 251), i + 1).map(x => x || 0)));
 const weekKey = d => { const t = new Date(d + 'T00:00:00Z'); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day + 3); const y = t.getUTCFullYear(); const w1 = new Date(Date.UTC(y, 0, 4)); return y + '-W' + String(1 + Math.round(((t - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7)).padStart(2, '0'); };
 const fnoKeys = Object.keys(H.fno).sort();
 const universeAt = d => { const k = weekKey(d); let best = null; for (const key of fnoKeys) { if (key <= k) best = key; else break; } return best ? new Set(H.fno[best].stocks) : new Set(); };
@@ -54,9 +55,20 @@ function rankAt(k) {
   rows.sort((a, b) => b[1] - a[1]); const m = new Map(rows.map((r, j) => [r[0], j + 1])); ranks[k] = { m, u }; return ranks[k];
 }
 
+// Market regime (point in time): NIFTY trend, drawdown from its 52-week high, and breadth of the F&O universe
+const regimes = new Array(N).fill(null);
+function regimeAt(k) {
+  if (regimes[k]) return regimes[k];
+  const u = rankAt(k).u; let n = 0, a = 0;
+  for (const s of u) { const x = S[s]; if (!x || x.c[k] == null || k - x.first < 50) continue; n++; if (x.cf[k] > x.ema50[k]) a++; }
+  const br = n ? a / n * 100 : 50, x = nifty[k], dd = x / nHi[k] - 1;
+  const name = (x < nE50[k] && x < nE200[k] && (dd <= -0.10 || br < 25)) ? 'veryWeak' : (x < nE50[k] || x < nE200[k]) ? 'weak' : (nE50[k] > nE200[k] && br >= 50) ? 'strong' : 'neutral';
+  return (regimes[k] = { name, breadth: Math.round(br), dd: +(dd * 100).toFixed(1) });
+}
+
 function sim(p) {
-  p = Object.assign({ maxPos: 5, alloc: 1.0, persist: 2, riskPct: 0, mktFilter: true, exitMode: 'both', emaLen: 50, closesBelow: 2, trailAtr: 0, ratchetAt: 0, ratchetAtr: 4, timeStop: 0, trimAt: 0, minTurnCr: 50, costSide: 0.001, carry: 0.065, cap0: 1e7 }, p);
-  let cash = p.cap0; const pos = {}, trades = [], curve = [];
+  p = Object.assign({ maxPos: 5, alloc: 1.0, persist: 2, riskPct: 0, mktFilter: true, exitMode: 'both', emaLen: 50, closesBelow: 2, trailAtr: 0, ratchetAt: 0, ratchetAtr: 4, timeStop: 0, trimAt: 0, regimeCaps: null, minTurnCr: 50, costSide: 0.001, carry: 0.065, cap0: 1e7 }, p);
+  let cash = p.cap0; const pos = {}, trades = [], curve = []; const regimeLog = {};
   const equityAt = k => cash + Object.values(pos).reduce((a, q) => a + q.q * (S[q.sym].cf[k] - q.fill), 0);
   const closeAt = (sym, px, k, why) => { const q = pos[sym]; const pnl = q.q * (px - q.fill) - q.q * px * p.costSide; cash += pnl;
     trades.push({ sym, in: dates[q.k0], out: dates[k], days: k - q.k0, ret: px / q.fill - 1, pnl: pnl - q.cost, why }); delete pos[sym]; };
@@ -86,6 +98,16 @@ function sim(p) {
       if (weekly && (p.exitMode === 'both' || p.exitMode === 'rank')) { const r = R.m.get(sym) || 999; q.bad = r > 50 ? (q.bad || 0) + 1 : 0;
         if (q.bad >= 2 && (p.exitMode === 'rank' || x.cf[k] < x.ema20[k])) pending[sym] = 'Momentum dried up (rank)'; } }
     curve.push([dates[k], equityAt(k)]);
+    let capX = p.alloc;
+    if (weekly && p.regimeCaps) {
+      const rg = regimeAt(k); capX = p.regimeCaps[rg.name]; regimeLog[rg.name] = (regimeLog[rg.name] || 0) + 1;
+      const eqNow = equityAt(k); const grossNow = Object.values(pos).reduce((a, q) => a + q.q * S[q.sym].cf[k], 0);
+      if (grossNow > eqNow * capX * 1.1 && k + 1 < N) {   // cut leverage at the next open, every position in proportion
+        const keep = eqNow * capX / grossNow;
+        for (const q of Object.values(pos)) { const x = S[q.sym]; const px = x.o[k + 1]; if (px == null) continue; const sell = Math.floor(q.q * (1 - keep)); if (sell < 1) continue;
+          const pnl = sell * (px - q.fill) - sell * px * p.costSide; cash += pnl; trades.push({ sym: q.sym, in: dates[q.k0], out: dates[k + 1], days: k + 1 - q.k0, ret: px / q.fill - 1, pnl, why: 'Cut leverage: market ' + rg.name }); q.q -= sell; }
+      }
+    }
     // 4) weekly entries
     if (!weekly || k + 1 >= N) continue;
     if (p.mktFilter && !(nifty[k] > nE50[k])) continue;
@@ -97,11 +119,13 @@ function sim(p) {
     const eq = equityAt(k);
     for (const [s] of cands) { if (Object.keys(pos).length >= p.maxPos) break; const x = S[s]; const fill = x.o[k + 1]; if (fill == null || !x.atr[k]) continue;
       const stop = Math.min(x.ema50[k] * 0.99, fill - 2.5 * x.atr[k]);
-      const q = p.riskPct ? Math.floor(eq * p.riskPct / 100 / (fill - stop)) : Math.floor(eq * p.alloc / p.maxPos / fill); if (q < 1) continue;
+      const gross = Object.values(pos).reduce((a, q) => a + q.q * S[q.sym].cf[k], 0);
+      const room = Math.max(0, eq * capX - gross);
+      let q = p.riskPct ? Math.floor(eq * p.riskPct / 100 / (fill - stop)) : Math.floor(Math.min(eq * capX / p.maxPos, room) / fill); if (q < 1) continue;
       const cost = q * fill * p.costSide; cash -= cost; pos[s] = { sym: s, k0: k + 1, fill, q, stop, cost: 0 }; }
   }
   const L = N - 1; for (const sym of Object.keys(pos)) trades.push({ sym, in: dates[pos[sym].k0], out: null, days: L - pos[sym].k0, ret: S[sym].cf[L] / pos[sym].fill - 1, pnl: pos[sym].q * (S[sym].cf[L] - pos[sym].fill), why: 'Open' });
-  return { p, curve, trades };
+  return { p, curve, trades, regimeLog };
 }
 
 function stats(curve, trades) {
@@ -139,6 +163,8 @@ const VARIANTS = [
   ['Profit lock: after +40%, trail 6 ATR', { ratchetAt: 0.40, ratchetAtr: 6 }],
   ['Time stop: exit if no new high for 40 sessions and gain < 5%', { timeStop: 40 }],
   ['Trim half when 30% above the 50-day avg', { trimAt: 0.30 }],
+  ['Regime leverage: 1.5× strong, 1× neutral, 0.5× weak, 0.25× very weak', { alloc: 1.5, regimeCaps: { strong: 1.5, neutral: 1.0, weak: 0.5, veryWeak: 0.25 } }],
+  ['Regime exposure, no leverage: 1× / 0.75× / 0.4× / 0.2×', { regimeCaps: { strong: 1.0, neutral: 0.75, weak: 0.4, veryWeak: 0.2 } }],
   ['No market filter', { mktFilter: false }],
   ['Sized by 2% risk instead of equal weight', { riskPct: 2 }],
   ['Double costs (0.2% per side)', { costSide: 0.002 }],
@@ -149,6 +175,8 @@ const base = results[0];
 const benches = {}; for (const k of ['NIFTY', 'MOM30', 'MIDCAP100']) { const c = benchCurve(k); if (c) benches[k] = stats(c); }
 const sample = (c, n = 260) => { const step = Math.max(1, Math.floor(c.length / n)); return c.filter((_, i) => i % step === 0 || i === c.length - 1); };
 const out = { generated: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), dataFrom: H.from, dataTo: H.to, testFrom: dates[START], universeWeeks: fnoKeys.length, stocks: syms.length,
+  regimeWeeks: (() => { const c = {}; for (let k = START; k < N; k += 5) { const r = regimeAt(k).name; c[r] = (c[r] || 0) + 1; } return c; })(),
+  regimeTimeline: (() => { const t = []; let last = null; for (let k = START; k < N; k += 5) { const r = regimeAt(k); if (r.name !== last) { t.push([dates[k], r.name, r.dd, r.breadth]); last = r.name; } } return t; })(),
   benchmarks: benches, variants: results.map(x => ({ name: x.name, stats: x.stats })),
   baseTrades: base.r.trades.map(t => ({ ...t, ret: +(t.ret * 100).toFixed(1), pnl: Math.round(t.pnl) })),
   curves: { base: sample(base.r.curve).map(([d, v]) => [d, Math.round(v)]), ...Object.fromEntries(Object.keys(benches).map(k => [k, sample(benchCurve(k))])) } };
