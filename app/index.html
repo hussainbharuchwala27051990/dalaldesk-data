@@ -1746,13 +1746,32 @@ function thesisBlock(sym){ const t=thesisOf(sym); if(!t) return '<p class="muted
   return `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:13.5px">Fundamentals</b><span class="pill ${VERDICT[t.verdict]||'neu'}">${esc(t.verdict||'—')}</span><span class="muted" style="font-size:12px">reviewed ${esc(t.reviewed||'')}</span></div>
    <p style="font-size:13.5px;margin:6px 0">${esc(t.summary||'')}</p>${(t.points||[]).length?'<ul class="notes">'+t.points.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>':''}
    ${(t.breakers||[]).length?'<p style="font-size:13px;margin:6px 0 0"><b>What would break it:</b> '+t.breakers.map(esc).join('; ')+'</p>':''}${src?`<p class="muted" style="font-size:12px;margin:6px 0 0">${src}</p>`:''}</div>`; }
-function holdingCard(row,c){
+// Technicals and fundamentals together: either one breaking is an exit; both weakening at once halves the position.
+function decision(row,c,F){ if(!c) return null; const t=thesisOf(row.sym), v=t&&t.verdict, R=c.reasons||{};
+  const fading=(R.amber||[]).some(x=>/momentum fading|momentum slowing/i.test(x));
+  if(row.type==='watch'){
+    if(c.health==='red') return ['bear','Not a buy: momentum has dried up'];
+    if(v==='Avoid') return ['bear','Not a buy: thesis broken'];
+    if(v==='Focus'&&F.market.newEntriesAllowed) return c.entry.ok?['bull','Buy candidate: in the entry zone']:['neu','Buy candidate: wait for the dip to ₹'+c.ema20];
+    if(v==='Focus') return ['neu','Ready when the market allows ('+(F.market.label||'weak')+' market)'];
+    return ['neu','Watch only'+(v==='Watch'?': fundamentals mixed':v?': fundamentals '+v.toLowerCase():': fundamentals not reviewed')]; }
+  if(c.health==='red') return ['bear','Exit: momentum has dried up — '+(R.red[0]||'')];
+  if(v==='Avoid'||v==='Exit') return ['bear','Exit: thesis broken — '+(t.breakers&&t.breakers[0]?'see what would break it':'fundamentals deteriorated')];
+  if(fading&&v==='Watch') return ['bear','Cut half: momentum fading and fundamentals only mixed'];
+  if(F.market.regime==='veryWeak'||F.market.regime==='weak') return ['neu','Reduce to the market cap ('+F.market.maxExposureX+'× capital) — keep only if green'];
+  if(v==='Watch') return ['neu','Hold, don’t add: fundamentals mixed'];
+  if(!t) return ['neu','Hold: fundamentals pending Saturday’s review'];
+  if(c.addSignal) return ['bull','Hold and add: healthy dip to the 20-day average'];
+  if(c.health==='amber') return ['neu','Hold, don’t add: '+((R.amber||[])[0]||'caution')];
+  return ['bull','Hold: momentum and fundamentals both intact']; }
+function holdingCard(row,c,F){
   const lot=(c&&c.fut&&c.fut.lot)||row.lot||null, px=c?(c.fut&&c.fut.close)||c.close:null, qty=lot&&row.lots?lot*row.lots:null;
   const pnl=row.entry&&px&&qty?(px-row.entry)*qty:null, pnlPct=row.entry&&px?(px/row.entry-1)*100:null;
   const stop=c?c.trailStop:null, riskToStop=stop&&px&&qty?(px-stop)*qty:null;
   const h=c?HEALTH[c.health]:['neu','No data'];
   return `<article class="idea long" style="border-left-color:var(${c&&c.health==='red'?'--down':c&&c.health==='amber'?'--accent':'--up'})">
    <header><b>${esc(row.sym)}</b>${row.type==='watch'?'<span class="pill neu">Watching</span>':''}<span class="pill ${h[0]}" style="margin-left:auto">${h[1]}</span></header>
+   ${(()=>{ const d=decision(row,c,F); return d?`<p class="${d[0]==='bear'?'down':d[0]==='bull'?'up':''}" style="font-weight:600;font-size:14px;margin:8px 0 0">${esc(d[1])}</p>`:''; })()}
    ${c?`<dl class="kv" style="margin-top:8px">
     <dt>Last (futures)</dt><dd>${inr(px)} <span class="${cls(c.chg1w)}">${pct(c.chg1w,1)} wk</span></dd>
     ${row.type!=='watch'?`<dt>Entry · lots</dt><dd>${row.entry?inr(row.entry):'<span class="down">add entry</span>'} · ${row.lots||'—'}${lot?' × '+lot:''}</dd>
@@ -1786,18 +1805,19 @@ function renderFocus(){
   if(!F){ box.innerHTML='<div class="panel"><h2>Focus book</h2><p class="lead" style="margin:0">The Focus data is built every weekday evening from NSE data. It appears here once the evening run has produced data/focus.json.</p></div>'; return; }
   const set=S.settings, hold=BOOK.filter(r=>r.type!=='watch'), watch=BOOK.filter(r=>r.type==='watch');
   let pnl=0, notional=0; hold.forEach(r=>{ const c=F.stocks[r.sym]; if(!c) return; const lot=(c.fut&&c.fut.lot)||0, px=(c.fut&&c.fut.close)||c.close; if(r.lots&&lot){ notional+=px*lot*r.lots; if(r.entry) pnl+=(px-r.entry)*lot*r.lots; } });
-  const exits=BOOK.filter(r=>F.stocks[r.sym]&&F.stocks[r.sym].health==='red').length, rolls=hold.filter(r=>F.stocks[r.sym]&&F.stocks[r.sym].roll&&F.stocks[r.sym].roll.due).length;
+  const exits=BOOK.filter(r=>r.type!=='watch'&&F.stocks[r.sym]&&(()=>{const d=decision(r,F.stocks[r.sym],F);return d&&d[0]==='bear';})()).length, rolls=hold.filter(r=>F.stocks[r.sym]&&F.stocks[r.sym].roll&&F.stocks[r.sym].roll.due).length;
   const anyFut=Object.values(F.stocks).find(c=>c.fut); const W=WEEKLY_DOC;
-  box.innerHTML=`<div class="panel verdict ${F.market.aboveEma50?'bull':'bear'}"><b>${esc(F.market.note)}</b><div class="muted" style="font-size:13px;margin-top:4px">NIFTY ${nf(F.market.nifty)} vs 50-day average ${nf(F.market.ema50)} · data to ${esc(F.asOf)}${anyFut?' · current expiry '+esc(anyFut.fut.expiry):''}</div></div>
+  const M=F.market, capX=M.maxExposureX||F.rules.maxExposureX, rgCls={strong:'bull',neutral:'',weak:'bear',veryWeak:'bear'}[M.regime]??(M.aboveEma50?'bull':'bear');
+  box.innerHTML=`<div class="panel verdict ${rgCls}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${M.label?`<span class="pill ${rgCls||'neu'}">Market: ${esc(M.label)}</span><span class="pill neu">Max exposure ${capX}×</span>`:''}</div><b style="display:block;margin-top:6px">${esc(M.note)}</b><div class="muted" style="font-size:13px;margin-top:4px">NIFTY ${nf(M.nifty)} · 50-day ${nf(M.ema50)}${M.ema200?' · 200-day '+nf(M.ema200):''}${M.drawdownPct!=null?' · '+pct(M.drawdownPct,1)+' from its high':''}${M.breadth!=null?' · breadth '+M.breadth+'%':''} · data to ${esc(F.asOf)}${anyFut?' · expiry '+esc(anyFut.fut.expiry):''}</div></div>
   <div class="grid g4 statrow" style="margin-top:14px">
    <div class="panel stat"><span>Positions</span><b>${hold.length} / ${F.rules.maxPositions}</b><span>${watch.length} on watch</span></div>
    <div class="panel stat"><span>Open P&amp;L</span><b class="${cls(pnl)}">${hold.some(r=>r.entry)?inr(pnl,0):'—'}</b><span>${hold.some(r=>!r.entry||!r.lots)?'add entry and lots for every holding':'futures, before costs'}</span></div>
-   <div class="panel stat"><span>Exposure</span><b>${notional?nf(notional/set.capital,2)+'×':'—'}</b><span>of ₹${(set.capital/1e7).toLocaleString('en-IN')} Cr capital · limit ${F.rules.maxExposureX}×</span></div>
-   <div class="panel stat"><span>Needs action</span><b class="${exits+rolls?'down':'up'}">${exits+rolls}</b><span>${exits} exit signal${exits===1?'':'s'} · ${rolls} rollover${rolls===1?'':'s'} due</span></div></div>
+   <div class="panel stat"><span>Exposure</span><b class="${notional/set.capital>capX?'down':''}">${notional?nf(notional/set.capital,2)+'×':'—'}</b><span>of ₹${(set.capital/1e7).toLocaleString('en-IN')} Cr · market cap ${capX}×${notional/set.capital>capX?' — cut exposure':''}</span></div>
+   <div class="panel stat"><span>Needs action</span><b class="${exits+rolls?'down':'up'}">${exits+rolls}</b><span>${exits} exit or cut · ${rolls} rollover${rolls===1?'':'s'} due</span></div></div>
   <div class="panel" style="margin-top:14px"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2 style="margin:0;flex:1">Your book</h2><button class="btn" id="bAdd">Add holding or watch name</button></div>
    <p class="lead" style="margin:8px 0 12px">Every name is checked each evening: trend, momentum rank, futures positioning, trailing stop and rollover. Red means momentum has dried up and the rules say exit.</p>
    <p class="muted" id="bSync" style="font-size:12.5px;margin:0 0 10px"></p>
-   ${BOOK.length?'<div class="ideas">'+BOOK.map(r=>holdingCard(r,F.stocks[r.sym])).join('')+'</div>':'<p class="muted">Your book is empty. Add your holdings (for example COFORGE, DIVISLAB) and the names you are watching.</p>'}</div>
+   ${BOOK.length?'<div class="ideas">'+BOOK.map(r=>holdingCard(r,F.stocks[r.sym],F)).join('')+'</div>':'<p class="muted">Your book is empty. Add your holdings (for example COFORGE, DIVISLAB) and the names you are watching.</p>'}</div>
   <div id="bFormBox">${bookForm?bookFormHtml():''}</div>
   <div class="panel" style="margin-top:14px"><h2>This week’s shortlist</h2><p class="lead">Sustained momentum leaders that pass every technical gate. Claude checks each one’s fundamentals on Saturday; only names marked <b>Focus</b> are candidates to buy, at most ${F.rules.maxPositions} positions and ${F.rules.maxPerSector} per sector.</p>
    ${F.shortlist.length?'<div class="ideas">'+F.shortlist.map(s=>candCard(s,F,'rank '+F.stocks[s].rank)).join('')+'</div>':'<p class="muted">No stock passes every gate today.</p>'}

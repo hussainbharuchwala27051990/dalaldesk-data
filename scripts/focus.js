@@ -37,6 +37,7 @@ const RULES = {
   trailAtr: 3,             // trailing stop: 3 ATR below the highest close of the last 20 sessions
   rollDays: 7,             // rollover window: 7 calendar days or less to expiry
   maxPositions: 5, maxPerSector: 2, maxExposureX: 1.5,
+  regimeCaps: { strong: 1.5, neutral: 1.0, weak: 0.5, veryWeak: 0.25 },   // maximum exposure × capital by market regime
 };
 
 const idx = R.data[R.indexSym];
@@ -78,8 +79,22 @@ const now = checks[0];
 
 const niftyC = idx.bars.map(b => b.c), nE50 = DD.ind.ema(niftyC, 50), nE200 = DD.ind.ema(niftyC, 200);
 const mkt = { nifty: niftyC[K], ema50: r2(nE50[K]), ema200: nE200[K] && r2(nE200[K]), aboveEma50: niftyC[K] > nE50[K] };
-mkt.newEntriesAllowed = mkt.aboveEma50;
-mkt.note = mkt.aboveEma50 ? 'NIFTY is above its 50-day average: new Focus entries allowed.' : 'NIFTY is below its 50-day average: no new Focus entries; manage existing positions only.';
+// Market regime: NIFTY trend, its fall from the 52-week high, and breadth (share of F&O stocks above their 50-day average).
+// It sets the maximum exposure: leverage is cut when the broad market is weak (as in March 2025 and Sep–Oct 2026).
+{ let n = 0, a = 0; for (const s of stocks) { const i = s.bars.length - 1; if (s.bars[i].t !== asOf || s.ind.ema50[i] == null) continue; n++; if (s.ind.c[i] > s.ind.ema50[i]) a++; }
+  const hi = Math.max(...niftyC.slice(Math.max(0, K - 251)));
+  mkt.breadth = n ? Math.round(a / n * 100) : null; mkt.drawdownPct = r2((niftyC[K] / hi - 1) * 100);
+  const x = niftyC[K], b = mkt.breadth ?? 50, dd = mkt.drawdownPct / 100;
+  mkt.regime = (x < nE50[K] && x < nE200[K] && (dd <= -0.10 || b < 25)) ? 'veryWeak' : (x < nE50[K] || x < nE200[K]) ? 'weak' : (nE50[K] > nE200[K] && b >= 50) ? 'strong' : 'neutral'; }
+mkt.maxExposureX = RULES.regimeCaps[mkt.regime];
+mkt.newEntriesAllowed = mkt.regime === 'strong' || mkt.regime === 'neutral';
+mkt.label = { strong: 'Strong', neutral: 'Neutral', weak: 'Weak', veryWeak: 'Very weak' }[mkt.regime];
+mkt.note = {
+  strong: `Market strong: NIFTY above its 50- and 200-day averages, ${mkt.breadth}% of F&O stocks above their 50-day. New entries allowed; exposure up to ${mkt.maxExposureX}× capital.`,
+  neutral: `Market neutral: NIFTY above its averages but breadth only ${mkt.breadth}%. New entries allowed; keep exposure at or below ${mkt.maxExposureX}× (no leverage).`,
+  weak: `Market weak: NIFTY below a key average, ${mkt.drawdownPct}% off its high. No new entries; cut exposure to ${mkt.maxExposureX}× capital.`,
+  veryWeak: `Market very weak: NIFTY below both averages, ${mkt.drawdownPct}% off its high, only ${mkt.breadth}% of stocks above their 50-day. Cut leverage hard: exposure no more than ${mkt.maxExposureX}× capital, keep only green holdings.`,
+}[mkt.regime];
 
 const evs = (market.events && market.events.bySymbol) || {};
 const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -164,8 +179,9 @@ const out = {
   rulesText: [
     'Shortlist: top 20 of all F&O stocks by 3-month return now and in at least 2 of the last 3 weekly checks; above the 20-, 50- and 200-day averages; within 10% of the 52-week high; liquid futures; not in ban.',
     'Claude checks the fundamentals of every shortlisted name each Saturday and picks at most 5 Focus ideas, each with a written thesis and what would break it.',
-    'New entries only while NIFTY is above its 50-day average. Start with half a position; add the rest on a dip to the 20-day average while the stock stays green.',
-    'Exit when momentum dries up: two closes below the 50-day average, or rank below 50 on two weekly checks in a row with price under the 20-day average, or the thesis breaking. No fixed target: winners run.',
+    'Market regime sets the leverage: strong 1.5× capital, neutral 1×, weak 0.5× (no new entries), very weak 0.25× (cut leverage, keep only green holdings). Regime = NIFTY vs its 50- and 200-day averages, its fall from the 52-week high, and the share of F&O stocks above their 50-day average.',
+    'New entries only in a strong or neutral market. Start with half a position; add the rest on a dip to the 20-day average while the stock stays green.',
+    'Exits use technicals and fundamentals together: exit if momentum dries up (two closes below the 50-day average, or rank below 50 on two weekly checks with price under the 20-day average), and exit if the thesis breaks (fundamental verdict Avoid), whichever comes first. When both weaken at once (momentum fading and verdict Watch), cut the position in half. No fixed target: winners run.',
     'Roll the futures in the last 7 days before expiry while the position is green. Rolling costs roughly the interest rate (about 6–7% a year).',
     'Risk: at most 5 positions, 2 per sector, total exposure no more than 1.5× capital.',
   ],
