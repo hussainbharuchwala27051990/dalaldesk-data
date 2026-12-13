@@ -56,9 +56,12 @@ jobs:
       - name: Update the track record of ideas
         run: node scripts/track.js data --capital 50000000 --risk 2
 
+      - name: Build the Focus book (leaders shortlist and health of every F&O stock)
+        run: node scripts/focus.js data
+
       - name: Publish to the data branch
         run: |
-          mkdir -p /tmp/pub && cp data/market.json data/market.json.gz data/status.json data/track.json /tmp/pub/
+          mkdir -p /tmp/pub && cp data/market.json data/market.json.gz data/status.json data/track.json data/focus.json /tmp/pub/
           cd /tmp/pub
           git init -q -b data
           git config user.name "dalaldesk-bot"

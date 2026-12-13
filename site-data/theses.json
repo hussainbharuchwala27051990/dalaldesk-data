@@ -1,0 +1,421 @@
+{
+ "generated": "2026-12-13T14:26:49Z",
+ "reviewedFor": "2026-12-11",
+ "note": "Figures gathered from public reports of the latest quarter (Q2 FY27). Verify before trading.",
+ "items": {
+  "COFORGE": {
+   "verdict": "Focus",
+   "summary": "Strong Q2: a record 8 large deals, 12-month order book up 45%, margin guidance raised. Part of the growth is from the Encora acquisition, and borrowings and the P/E (about 81×) are high.",
+   "points": [
+    "Q2 FY27 revenue +53.6% YoY to ₹6,171 Cr; organic constant-currency +3.8% QoQ",
+    "Net profit +56.5% YoY to ₹588 Cr; EBITDA margin 20.6% (+168 bps)",
+    "12-month executable order book +45% YoY to about $2.38B",
+    "FY27 EBIT margin guidance raised to 16% from 15.5%",
+    "Borrowings ₹5,602 Cr (Sep 2026) vs ₹244 Cr (Mar 2026), after Encora"
+   ],
+   "breakers": [
+    "Organic constant-currency growth below ~2% QoQ",
+    "Encora integration slips: margin misses 16% or large deals dry up",
+    "Debt not brought down after the acquisition"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Kotak Neo: Coforge Q2 FY27",
+     "url": "https://www.kotakneo.com/news/stocks/coforge-q2-fy27-results-profit-rises-shares-in-focus/"
+    },
+    {
+     "title": "Investywise: guidance raised",
+     "url": "https://www.investywise.com/coforge-financial-results-guidance-increase/"
+    },
+    {
+     "title": "Screener: Coforge",
+     "url": "https://www.screener.in/company/COFORGE/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "DIVISLAB": {
+   "verdict": "Watch",
+   "summary": "Profit growth is accelerating (+64%) and margins are above 42%, but operating cash flow collapsed as inventory ballooned, and the stock trades near 98× earnings. Hold, don't add, until cash flow recovers.",
+   "points": [
+    "Q2 FY27 net profit +64% YoY to ₹1,127 Cr; profit up 3 quarters in a row",
+    "Operating margin 42.6% vs 32.7% a year ago",
+    "H1 FY27 operating cash flow ₹384 Cr vs ₹1,645 Cr; inventory ₹5,540 Cr",
+    "Debt-free; P/E about 98 vs peer median about 62"
+   ],
+   "breakers": [
+    "Inventory doesn't convert to sales; cash flow stays weak in H2",
+    "Custom-synthesis supply contracts due in H2 FY27 slip",
+    "Margin falls back toward the mid-30s"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Multibagg: Divi's Q2 profit +64%",
+     "url": "https://www.multibagg.ai/market-pulse/articles/divis-laboratories-q2-profit-growth-cmwekk5z3011n2dqpjx9eygn6"
+    },
+    {
+     "title": "Multibagg: Divi's cash flow falls",
+     "url": "https://www.multibagg.ai/market-pulse/articles/divis-laboratories-cash-flow-falls-announcement-cmw610k8a007g2bnxq8p7y5oo"
+    },
+    {
+     "title": "Screener: Divi's",
+     "url": "https://www.screener.in/company/DIVISLAB/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "LAURUSLABS": {
+   "verdict": "Watch",
+   "summary": "The business is firing (CDMO revenue +86%, margins up five quarters running), but at about 141× earnings the price assumes years of flawless execution.",
+   "points": [
+    "Q2 FY27 revenue +33% YoY to ₹2,206 Cr; net profit +126% to ₹441 Cr",
+    "CDMO revenue +86% YoY to ₹875 Cr",
+    "EBITDA margin 34.5% vs 26% a year ago",
+    "P/E about 141 vs peer median about 77"
+   ],
+   "breakers": [
+    "CDMO growth slows or a key molecule is lost",
+    "EBITDA margin falls toward the 30% floor",
+    "A USFDA observation at a key site"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Indian Pharma Post: Laurus Q2",
+     "url": "https://www.indianpharmapost.com/news/laurus-labs-q2-profit-surges-126-to-rs-441-crore-revenue-jumps-33-to-rs-2206-crore-22277"
+    },
+    {
+     "title": "Screener: Laurus",
+     "url": "https://www.screener.in/company/LAURUSLABS/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "NAVINFLUOR": {
+   "verdict": "Focus",
+   "summary": "Broad, accelerating growth: revenue +57%, profit +82%, steady ~34% margin, a bigger Solstice contract and new R32 capacity. Nearly debt-free but richly valued (about 91×).",
+   "points": [
+    "Q2 FY27 revenue +57% YoY to ₹1,191 Cr; +14% QoQ",
+    "Net profit +82% YoY to ₹269 Cr",
+    "EBITDA margin 34.3%, about 34% for four quarters",
+    "Solstice HFO contract extended (~$590M); R32 capacity being commissioned"
+   ],
+   "breakers": [
+    "Refrigerant gas prices or demand weaken",
+    "Capacity or CDMO ramp-up delayed; growth below ~25%",
+    "Margin well below 32%"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Indian Chemical News: Navin Q2",
+     "url": "https://www.indianchemicalnews.com/general/navin-fluorine-q2-pat-soars-82-yoy-to-rs-269-cr-32459"
+    },
+    {
+     "title": "Screener: Navin Fluorine",
+     "url": "https://www.screener.in/company/NAVINFLUOR/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "FORCEMOT": {
+   "verdict": "Watch",
+   "summary": "Revenue is growing fast (+41%) and the company is debt-free at a moderate ~31× P/E, but margins fell about 260 bps, profit was down YoY and exports are falling. The price has run far ahead (RSI 84).",
+   "points": [
+    "Q2 FY27 revenue +40.5% YoY to ₹2,925 Cr",
+    "Net profit −16.6% YoY to ₹291 Cr (year-ago had a ₹85 Cr tax benefit)",
+    "EBITDA margin 14.8% vs 17.4% a year ago",
+    "Debt-free, cash ₹985 Cr; P/E about 31.5"
+   ],
+   "breakers": [
+    "H2 margin stays below 15%",
+    "Domestic volume growth slows",
+    "Exports keep falling"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Autocar Pro: Force Motors Q2",
+     "url": "https://www.autocarpro.in/news/force-motors-q2-net-profit-drops-166-percent-to-rs-291-crore-on-normalised-tax-expenses-135535"
+    },
+    {
+     "title": "Screener: Force Motors",
+     "url": "https://www.screener.in/company/FORCEMOT/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "ANGELONE": {
+   "verdict": "Watch",
+   "summary": "Profit rebounded (+58%) with margins above guidance, but revenue grew only 19% and orders were flat. Still heavily dependent on F&O, so any SEBI derivatives curb hits it directly.",
+   "points": [
+    "Q2 FY27 PAT ₹335 Cr (+58% YoY); revenue ₹1,432 Cr (+19%)",
+    "Operating (EBDAT) margin 45.1%; guidance about 45%",
+    "Orders 36.6 Cr, only +1.7% YoY; users 4 Cr (+17%)",
+    "Client funding book ₹7,450 Cr (+40%)"
+   ],
+   "breakers": [
+    "SEBI curbs weekly expiries or longer tenures",
+    "Q3 orders or client additions fall YoY",
+    "Margin clearly below ~45%"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Free Press Journal: Angel One Q2",
+     "url": "https://www.freepressjournal.in/business/angel-one-net-profit-jumps-582-to-335-crore-in-q2-fy27-total-users-reach-4-crore"
+    },
+    {
+     "title": "5paisa: margin guidance",
+     "url": "https://www.5paisa.com/blog/angel-one-q2-fy27-earnings-margin-guidance"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "ATHERENERG": {
+   "verdict": "Watch",
+   "summary": "Revenue +63% and a first-ever (tiny) profit in Q2, but that profit leans on other income, growth is capacity-limited and the valuation is very rich. A momentum leader whose fundamentals are improving, not yet proven.",
+   "points": [
+    "Q2 FY27 revenue ₹1,464 Cr (+63% YoY); PAT ₹1.3 Cr vs ₹154 Cr loss",
+    "EBITDA margin 4.9%, only ~1% excluding other income",
+    "Volumes 93,211 units (+42%); Nov 2026 share 14.65%, 3rd",
+    "Valuation about 11–12× annualised revenue"
+   ],
+   "breakers": [
+    "New AURIC plant start slips further",
+    "Commodity costs push it back to losses",
+    "Market share falls clearly below ~14%"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Autocar Pro: Ather turns profitable",
+     "url": "https://www.autocarpro.in/news/ather-energy-turns-profitable-in-q2-fy27-as-revenue-jumps-63-percent-135469"
+    },
+    {
+     "title": "Inc42: can it sustain?",
+     "url": "https://inc42.com/buzz/ather-cracks-profitability-in-q2-but-can-it-sustain-the-momentum/"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "NYKAA": {
+   "verdict": "Watch",
+   "summary": "Steady improvement (revenue +28%, GMV +30%, best margins in years), but valuation is extreme (trailing P/E above 300) and GMV growth eased; its momentum rank has also faded to 60–70.",
+   "points": [
+    "Q2 FY27 revenue ₹3,006 Cr (+28%); PAT ₹101 Cr (about 3×)",
+    "GMV ₹6,151 Cr (+30%), slower than Q1's +34%",
+    "EBITDA margin 8.75% vs 6.75%",
+    "Fashion NSV +47%"
+   ],
+   "breakers": [
+    "GMV growth falls to the low 20s",
+    "Fashion slips back to losses",
+    "Large block sales by early investors"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Upstox: Nykaa Q2 FY27",
+     "url": "https://upstox.com/news/market-news/earnings/nykaa-q2-fy-27-results-net-profit-jumps-three-fold-to-101-crore-yo-y-gmv-grew-30/article-202981/"
+    },
+    {
+     "title": "INDmoney: valuation concern",
+     "url": "https://www.indmoney.com/blog/stocks/why-nykaa-shares-fell-despite-profit-growth"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "INDHOTEL": {
+   "verdict": "Focus",
+   "summary": "Growth accelerated (revenue +21%, same-store RevPAR +25%) and full-year guidance was raised by 300 bps, with a strong cash balance. The one overhang is a sub judice rent claim on the Taj Mahal Palace land.",
+   "points": [
+    "Q2 FY27 revenue ₹2,566 Cr (+21%); PAT ₹349 Cr (+23%)",
+    "Domestic same-store RevPAR +25%; EBITDA margin 30.7%",
+    "FY27 revenue guidance raised to 15–17% from 12–14%",
+    "Gross cash ₹4,369 Cr; pipeline of 280 hotels"
+   ],
+   "breakers": [
+    "RevPAR growth drops to single digits",
+    "Adverse ruling on the ₹1,874 Cr Taj Palace rent claim",
+    "Guidance cut in H2"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Free Press Journal: IHCL Q2",
+     "url": "https://www.freepressjournal.in/business/indian-hotels-company-reports-21-jump-in-q2-fy27-revenue-to-2566-crore-raises-full-year-guidance"
+    },
+    {
+     "title": "DSIJ: IHCL raises outlook",
+     "url": "https://insights.dsij.in/dsijarticledetail/ihcl-raises-fy27-outlook-as-q2-profit-climbs-23-per-cent-and-hotel-demand-stays-firm-60107"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "BSE": {
+   "verdict": "Focus",
+   "summary": "Debt-free exchange with ~69% margins and profit still growing 45%; record options volumes in October. Growth is slowing from Q1, and SEBI derivative rules are the big risk.",
+   "points": [
+    "Q2 FY27 PAT ₹808 Cr (+45%); revenue ₹1,433 Cr (+34%)",
+    "Q1 FY27 PAT was +62%; Q2 −7% QoQ",
+    "EBITDA margin 68.7%",
+    "Oct 2026 options premium ADTV ₹35,481 Cr, a record"
+   ],
+   "breakers": [
+    "SEBI moves to monthly-only expiries",
+    "Options market share or premium ADTV falls",
+    "PAT growth below ~25%"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Outlook Business: BSE Q2",
+     "url": "https://www.outlookbusiness.com/markets/bse-q2-net-profit-rises-45-to-808-cr-revenue-up-34"
+    },
+    {
+     "title": "Business Today: BSE up 50% in 2026",
+     "url": "https://www.businesstoday.in/markets/stocks/story/bse-shares-surge-50-in-2026-so-far-what-are-brokerages-expecting-now-569602-2026-11-26"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "MAHABANK": {
+   "verdict": "Focus",
+   "summary": "Best of the PSU banks: profit +41%, loans +30%, the highest NIM and the cleanest book. The rally looks fundamentals-led, with a sector re-rating on top. First choice for a PSU-bank slot.",
+   "points": [
+    "Q2 FY27 net profit ₹2,310 Cr (+41%); NII +22%",
+    "Advances +30% YoY vs deposits +22%",
+    "Gross NPA 1.25%, net NPA 0.12%",
+    "NIM 3.97% (+12 bps); RoA 2.02%"
+   ],
+   "breakers": [
+    "Loans outrun deposits and NIM falls toward 3.75%",
+    "Agri stress raises slippages",
+    "Government stake sale (OFS) overhang"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Business Today: BoM Q2 FY27",
+     "url": "https://www.businesstoday.in/markets/stocks/story/bom-q2-fy27-results-profit-rises-41-to-rs-2310-crore-stock-climbs-563699-2026-10-26"
+    },
+    {
+     "title": "Deccan Herald: BoM profit +41%",
+     "url": "https://www.deccanherald.com/business/bank-of-maharashtra-q2-profit-rises-41-to-rs-2310-crore-4196162"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "ICICIBANK": {
+   "verdict": "Focus",
+   "summary": "High-quality private bank: profit +20%, NPAs falling, strong capital. The weak spot is a slipping NIM. Outside the PSU re-rating, so it doesn't use a PSU-bank slot.",
+   "points": [
+    "Q2 FY27 profit ₹14,843 Cr (+20%); NII +18%",
+    "NIM 4.18% vs 4.30% a year ago",
+    "Gross NPA 1.20%, net NPA 0.30%; CET1 16%",
+    "Advances +24% excluding FCNR(B)-linked loans"
+   ],
+   "breakers": [
+    "NIM falls below ~4.1% as deposit costs rise",
+    "Loan growth slows once one-off lending runs off",
+    "Retail or agri asset-quality surprise"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "NiftyTrader: ICICI Q2 FY27",
+     "url": "https://www.niftytrader.in/markets/icici-bank-q2-fy27-results-profit-loan-growth/"
+    },
+    {
+     "title": "Business Today: brokerages bullish",
+     "url": "https://www.businesstoday.in/markets/stocks/story/icici-bank-shares-close-lower-after-q2-earnings-3-brokerages-remain-bullish-562481-2026-10-19"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "BANKINDIA": {
+   "verdict": "Focus",
+   "summary": "Broad improvement: profit +25%, NII +18.5%, loans +21%, NPAs falling and NIM edging up. Backed by fundamentals, though the 12.8% jump in one week also reflects sector re-rating.",
+   "points": [
+    "Q2 FY27 profit ₹3,202 Cr (+25%); NII ₹7,007 Cr (+18.5%)",
+    "Global advances +21% YoY",
+    "Gross NPA 1.60%, net NPA 0.42%",
+    "FY27 guidance: advances +15–16%, profit about ₹12,000 Cr"
+   ],
+   "breakers": [
+    "New provisioning rules (ECL) from Q3 hit profit and capital more than expected",
+    "NIM stalls as deposit costs rise",
+    "Fresh slippages from macro shocks"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Trade Brains: BoI Q2",
+     "url": "https://tradebrains.in/indian-markets/bank-of-india-q2-net-profit-up-253-yoy-to-3202-cr-as-nii-rises-to-7007-cr-12753323"
+    },
+    {
+     "title": "Sovrenn: BoI concall",
+     "url": "https://www.sovrenn.com/knowledge/bank-of-india-q2-fy27-concall-86-870-cr-credit-pipeline-outlook"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "PNB": {
+   "verdict": "Watch",
+   "summary": "Improving steadily (NPAs down sharply, NIM up, capital strong), but profit growth of ~13% and a 2.58% NIM are the weakest of the PSU banks reviewed. More sector re-rating than earnings acceleration.",
+   "points": [
+    "Q2 FY27 profit ₹5,532 Cr (+12.8%); NII +10.8%",
+    "Global NIM 2.58% vs 2.50% in Q1",
+    "Gross NPA 2.55% vs 3.45% a year ago",
+    "Deposits +9.9% vs advances +14.7%"
+   ],
+   "breakers": [
+    "Slippages rise toward the 0.9% ceiling",
+    "NIM fails to improve as funding costs rise",
+    "Deposit growth keeps lagging"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Kotak Neo: PNB Q2 FY27",
+     "url": "https://www.kotakneo.com/news/stocks/punjab-national-bank-share-price-and-q2-fy-27-results/"
+    },
+    {
+     "title": "Sovrenn: PNB concall",
+     "url": "https://www.sovrenn.com/knowledge/punjab-national-bank-concall-q2-fy27-results-14-7-advances-growth-strong-nim-expansion-outlook"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  },
+  "BANKBARODA": {
+   "verdict": "Watch",
+   "summary": "The record 36% profit jump rests on a one-off ~₹3,600 Cr NSE stake gain; core NII grew only 9% and NIM sits at the bottom of guidance. The rally is more re-rating than core earnings.",
+   "points": [
+    "Q2 FY27 profit ₹6,532 Cr (+36%) incl. ~₹3,600 Cr one-off",
+    "H1 FY27 profit −16.5% YoY",
+    "NII +9%; NIM 2.74% vs 2.75–2.95% guidance",
+    "Gross NPA 1.78%, net NPA 0.37%"
+   ],
+   "breakers": [
+    "Core profit fails to grow in Q3",
+    "NIM stays below 2.75%",
+    "Credit cost above 0.6%"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "PSU Connect: BoB Q2",
+     "url": "https://www.psuconnect.in/financial/bank-of-baroda-q2-net-profit-jumps-36-to-6-532-cr"
+    },
+    {
+     "title": "Multibagg: NSE gain lifted profit",
+     "url": "https://www.multibagg.ai/market-pulse/articles/bank-of-baroda-core-profit-concall-cmw3e17oo007l2mphxy2ewxue"
+    }
+   ],
+   "reviewed": "2026-12-13"
+  }
+ }
+}

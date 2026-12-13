@@ -7,9 +7,9 @@ This repo feeds the DalalDesk trading page with fresh NSE data every weekday eve
 08:30 IST  Claude's morning check: global cues + which ideas are still valid → DalalDesk
 19:00 IST  Evening Action: NSE cash + F&O bhavcopy, index closes, ban list, participant-wise OI,
            FII/DII flows, results and ex-dates, holidays → market.json; scores every past idea → track.json
-20:15 IST  Catch-up run in case NSE published late
-20:37 IST  Claude's evening plan (₹5 Cr capital, 2% risk) → DalalDesk and the phone app
-Saturday   Claude's weekly review of the track record and your journal
+20:15 IST  Catch-up run in case NSE published late; scripts/focus.js builds focus.json (leaders shortlist + health of every F&O stock)
+20:37 IST  Claude's evening Focus check: health of your book, exits, add-on zones, rollovers → DalalDesk and the phone app
+Saturday   Claude's Focus review: fundamentals of every shortlisted and book name → theses.json, picks ≤5 Focus ideas
 Any change The phone app site (GitHub Pages) rebuilds from app/ and the latest data
 ```
 
