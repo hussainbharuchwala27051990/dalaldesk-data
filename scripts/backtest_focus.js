@@ -28,8 +28,23 @@ const nE50 = I.ema(nifty.map(x => x || 0), 50), nE200 = I.ema(nifty.map(x => x |
 const nHi = nifty.map((_, i) => Math.max(...nifty.slice(Math.max(0, i - 251), i + 1).map(x => x || 0)));
 const weekKey = d => { const t = new Date(d + 'T00:00:00Z'); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day + 3); const y = t.getUTCFullYear(); const w1 = new Date(Date.UTC(y, 0, 4)); return y + '-W' + String(1 + Math.round(((t - w1) / 864e5 - 3 + ((w1.getUTCDay() + 6) % 7)) / 7)).padStart(2, '0'); };
 const fnoKeys = Object.keys(H.fno).sort();
-const universeAt = d => { const k = weekKey(d); let best = null; for (const key of fnoKeys) { if (key <= k) best = key; else break; } return best ? new Set(H.fno[best].stocks) : new Set(); };
+// Before the first saved F&O list (NSE no longer serves its pre-2024 F&O files), use the earliest list as a proxy.
+// This adds mild survivorship bias for those years: stocks dropped from F&O before 2024 are missing.
+const universeAt = d => { const k = weekKey(d); let best = null; for (const key of fnoKeys) { if (key <= k) best = key; else break; } return new Set(H.fno[best || fnoKeys[0]].stocks); };
+const proxyUntil = H.fno[fnoKeys[0]].date;
 
+// ---- back-adjust splits and bonuses the history file missed: an overnight fall of more than 30% whose size
+// matches a usual ratio (3:2, 1:2, 1:5, 1:10 …) divides all earlier prices by that ratio (same rule as focus.js)
+const RATIOS = [1.5, 2, 2.5, 3, 4, 5, 10, 20]; const splitLog = [];
+for (const [sym, b] of Object.entries(H.stocks)) {
+  for (let i = b.length - 1; i >= 1; i--) {
+    if (b[i][4] / b[i - 1][4] >= 0.7) continue;
+    const raw = b[i - 1][4] / b[i][1], ratio = RATIOS.find(r => Math.abs(raw / r - 1) < 0.12); if (!ratio) continue;
+    for (let j = 0; j < i; j++) b[j] = [b[j][0], b[j][1] / ratio, b[j][2] / ratio, b[j][3] / ratio, b[j][4] / ratio, b[j][5] * ratio];
+    splitLog.push(sym + ' 1:' + ratio + ' ' + b[i][0]);
+  }
+}
+console.error('Split/bonus adjustments applied in the backtest:', splitLog.length);
 // ---- per-stock arrays aligned to the master calendar (null where not trading)
 const S = {};
 for (const [sym, bars] of Object.entries(H.stocks)) {
@@ -174,7 +189,7 @@ for (const [name, p] of VARIANTS) { const r = sim(p); results.push({ name, param
 const base = results[0];
 const benches = {}; for (const k of ['NIFTY', 'MOM30', 'MIDCAP100']) { const c = benchCurve(k); if (c) benches[k] = stats(c); }
 const sample = (c, n = 260) => { const step = Math.max(1, Math.floor(c.length / n)); return c.filter((_, i) => i % step === 0 || i === c.length - 1); };
-const out = { generated: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), dataFrom: H.from, dataTo: H.to, testFrom: dates[START], universeWeeks: fnoKeys.length, stocks: syms.length,
+const out = { proxyUniverseUntil: proxyUntil, splitAdjusted: splitLog, generated: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), dataFrom: H.from, dataTo: H.to, testFrom: dates[START], universeWeeks: fnoKeys.length, stocks: syms.length,
   regimeWeeks: (() => { const c = {}; for (let k = START; k < N; k += 5) { const r = regimeAt(k).name; c[r] = (c[r] || 0) + 1; } return c; })(),
   regimeTimeline: (() => { const t = []; let last = null; for (let k = START; k < N; k += 5) { const r = regimeAt(k); if (r.name !== last) { t.push([dates[k], r.name, r.dd, r.breadth]); last = r.name; } } return t; })(),
   benchmarks: benches, variants: results.map(x => ({ name: x.name, stats: x.stats })),
