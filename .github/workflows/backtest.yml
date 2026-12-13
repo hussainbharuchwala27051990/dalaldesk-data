@@ -1,0 +1,64 @@
+name: Focus backtest
+
+# One-off (run by hand): downloads several years of NSE end-of-day files, then backtests the Focus book rules.
+# Progress is saved to the `history` branch, so a run that NSE interrupts can simply be re-run to continue.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years of history to test"
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: focus-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Restore saved downloads from the history branch
+        run: |
+          mkdir -p hist
+          if git fetch --depth 1 origin history 2>/dev/null; then
+            git show origin/history:raw.json.gz > hist/raw.json.gz || rm -f hist/raw.json.gz
+          fi
+          ls -la hist
+
+      - name: Download NSE history
+        run: python scripts/history_nse.py --out hist --years "${{ github.event.inputs.years }}"
+
+      - name: Save downloads to the history branch
+        if: always()
+        run: |
+          [ -f hist/raw.json.gz ] || exit 0
+          mkdir -p /tmp/h && cp hist/*.json.gz /tmp/h/ && cd /tmp/h
+          git init -q -b history && git config user.name "dalaldesk-bot" && git config user.email "dalaldesk-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "NSE history for the Focus backtest"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" history
+
+      - name: Run the Focus backtest
+        run: node --max-old-space-size=6000 scripts/backtest_focus.js hist/history.json.gz backtest
+
+      - name: Publish results to the backtest branch
+        run: |
+          cd backtest && cat report.md
+          git init -q -b backtest && git config user.name "dalaldesk-bot" && git config user.email "dalaldesk-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Focus backtest results"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" backtest
