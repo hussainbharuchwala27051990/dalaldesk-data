@@ -1,0 +1,191 @@
+{
+ "generated": "2026-12-19T10:33:23Z",
+ "asOf": "2026-12-18",
+ "start": "2026-12-18",
+ "firstSession": null,
+ "capital": 100000000,
+ "costPct": 0.05,
+ "benchmarks": {
+  "NIFTY": "NIFTY 50",
+  "MIDCAP": "Nifty Midcap 100",
+  "SMALLCAP": "Nifty Smallcap 100"
+ },
+ "summary": {
+  "nav": 100000000,
+  "retPct": 0,
+  "pnl": 0,
+  "NIFTY": 0,
+  "MIDCAP": 0,
+  "SMALLCAP": 0,
+  "maxDrawdownPct": 0,
+  "exposure": 0,
+  "exposurePct": 0,
+  "cash": 100000000,
+  "openRiskToStops": 0,
+  "sessions": 0,
+  "realized": 0,
+  "costs": 0,
+  "closedTrades": 0,
+  "winRatePct": null
+ },
+ "nav": [],
+ "positions": [],
+ "closed": [],
+ "fills": [],
+ "orders": [
+  {
+   "id": "2026-12-19-09",
+   "placed": "2026-12-19",
+   "sym": "NAVINFLUOR",
+   "side": "buy",
+   "lots": 5,
+   "type": "limit",
+   "limit": 11090,
+   "stop": 9990.8,
+   "expires": "2027-01-08",
+   "reason": "Rest of the position on a dip to the 20-day average.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-08",
+   "placed": "2026-12-19",
+   "sym": "NAVINFLUOR",
+   "side": "buy",
+   "lots": 4,
+   "type": "market",
+   "limit": null,
+   "stop": 9990.8,
+   "expires": null,
+   "reason": "Under half size: rank 1 leader with Focus fundamentals (revenue +57%, profit +82%), but very stretched (RSI 79).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-07",
+   "placed": "2026-12-19",
+   "sym": "BSE",
+   "side": "buy",
+   "lots": 7,
+   "type": "limit",
+   "limit": 4020,
+   "stop": 3780.55,
+   "expires": "2027-01-08",
+   "reason": "Second half on a dip to the 20-day average.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-06",
+   "placed": "2026-12-19",
+   "sym": "BSE",
+   "side": "buy",
+   "lots": 6,
+   "type": "market",
+   "limit": null,
+   "stop": 3780.55,
+   "expires": null,
+   "reason": "Half size: Focus fundamentals (PAT +45%, 69% margin), but stretched and recent short build-up.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-05",
+   "placed": "2026-12-19",
+   "sym": "COFORGE",
+   "side": "buy",
+   "lots": 6,
+   "type": "limit",
+   "limit": 2200,
+   "stop": 2059.2,
+   "expires": "2027-01-08",
+   "reason": "Second half on a dip to the 20-day average.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-04",
+   "placed": "2026-12-19",
+   "sym": "COFORGE",
+   "side": "buy",
+   "lots": 5,
+   "type": "market",
+   "limit": null,
+   "stop": 2059.2,
+   "expires": null,
+   "reason": "Half size: Focus fundamentals (order book +45%), healthy chart with long build-up, but stretched above its 20-day average.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-03",
+   "placed": "2026-12-19",
+   "sym": "KALYANKJIL",
+   "side": "buy",
+   "lots": 8,
+   "type": "market",
+   "limit": null,
+   "stop": 636.1,
+   "expires": null,
+   "reason": "About two-thirds size: just became a leader (rank 18). Revenue +31%, same-store sales +20%, festive Q3 ahead of plan; in its entry zone.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-02",
+   "placed": "2026-12-19",
+   "sym": "BANKINDIA",
+   "side": "buy",
+   "lots": 11,
+   "type": "market",
+   "limit": null,
+   "stop": 155.15,
+   "expires": null,
+   "reason": "About two-thirds size: just became a leader (rank 20). Profit +25%, loans +21%, NPAs falling; in its entry zone.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-19-01",
+   "placed": "2026-12-19",
+   "sym": "ANGELONE",
+   "side": "buy",
+   "lots": 11,
+   "type": "market",
+   "limit": null,
+   "stop": 348.9,
+   "expires": null,
+   "reason": "Full position. Leader (rank 5), in its entry zone, long build-up; fundamentals upgraded to Focus on Nov orders +25% YoY.",
+   "status": "pending"
+  }
+ ],
+ "rules": [
+  "Claude makes every decision; the replay engine (scripts/paper.js) only fills the orders against real NSE prices, from the next session onwards, so no decision can use prices it did not know.",
+  "What I buy: F&O stocks that are momentum leaders (on the shortlist, or just emerging) AND whose fundamentals I rate Focus in the Saturday review.",
+  "How much: a full position risks 1.5% of capital (₹15 lakh) to its initial stop, and no single name exceeds 15% of the portfolio. Stretched names start at half size, with the rest as a limit order at the 20-day average. Names that have only just become leaders start at about two-thirds.",
+  "Limits: at most 8 positions and 2 per sector. Total exposure stays within the market regime cap (strong 1×, neutral 0.75×, weak 0.4×, very weak 0.2× of capital), never leveraged. Cash earns nothing in this test.",
+  "Exits: every position has a stop from day one. Each evening I raise it to the trailing stop (3 ATR below the highest close of the last 20 sessions) and never lower it. I exit at the next open when a stock's health turns red or its thesis breaks (verdict Avoid), and cut half when momentum fades while fundamentals are only Watch.",
+  "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
+ ],
+ "log": [
+  {
+   "date": "2026-12-19",
+   "title": "Opening the ₹10 crore test portfolio",
+   "text": "Market is Strong (cap 1×). I'm buying six names at Monday's open, about 43% invested, with three limit orders that take it to about 59% on dips. Open risk to stops is about ₹53 lakh (5.3%). Not taken: FORCEMOT, ATHERENERG, LAURUSLABS, GLENMARK, MOTILALOFS, BANKBARODA (fundamentals only Watch); DIVISLAB (Watch, cash flow weak); INDHOTEL and ICICIBANK (Focus, but futures show profit-taking and they are not leaders right now). I'm starting below full exposure on purpose: three of the strongest names are stretched, and the 5-year backtest showed the technical rules alone did not beat NIFTY, so the fundamental filter has to earn its place before I size up."
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-19",
+   "text": "Added this Claude portfolio tab: a ₹10 crore paper portfolio where Claude makes every decision, compared daily with NIFTY 50, Nifty Midcap 100 and Nifty Smallcap 100."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Added scripts/paper.js, which replays Claude's orders against real NSE prices with next-session fills, stops, 0.05% costs per side and a no-leverage cap, so the results can't be edited after the fact."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Added site-data/paper-orders.json: every order and decision is written down with its reason before the prices that fill it are known. Git history keeps the timestamps."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Added a weekday evening scheduled task (21:07 IST) that runs the replay, manages the portfolio (stops, exits, new entries) and updates this page and the phone app."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Rule changes versus your Focus book: 1.5% risk per full position on ₹10 crore (yours is 2% on ₹5 crore), up to 8 positions instead of 5 (the backtest showed 8 beat 5), staged entries for stretched names, and emerging leaders allowed at two-thirds size when fundamentals are Focus."
+  }
+ ]
+}
