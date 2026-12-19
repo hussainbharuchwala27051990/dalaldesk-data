@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-13T14:26:49Z",
- "reviewedFor": "2026-12-11",
- "note": "Figures gathered from public reports of the latest quarter (Q2 FY27). Verify before trading.",
+ "generated": "2026-12-19T04:12:04Z",
+ "reviewedFor": "2026-12-18",
+ "note": "Figures gathered from public reports. Verify before trading.",
  "items": {
   "COFORGE": {
    "verdict": "Focus",
@@ -31,9 +31,13 @@
     {
      "title": "Screener: Coforge",
      "url": "https://www.screener.in/company/COFORGE/"
+    },
+    {
+     "title": "PSU Connect: Coforge named Leader in Everest Group hi-tech report (16 Dec 2026)",
+     "url": "https://www.psuconnect.in/corporate-news/coforge-named-leader-in-everest-group-hi-tech-report/69507"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "DIVISLAB": {
    "verdict": "Watch",
@@ -64,7 +68,7 @@
      "url": "https://www.screener.in/company/DIVISLAB/"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "LAURUSLABS": {
    "verdict": "Watch",
@@ -91,7 +95,7 @@
      "url": "https://www.screener.in/company/LAURUSLABS/"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "NAVINFLUOR": {
    "verdict": "Focus",
@@ -100,7 +104,8 @@
     "Q2 FY27 revenue +57% YoY to ₹1,191 Cr; +14% QoQ",
     "Net profit +82% YoY to ₹269 Cr",
     "EBITDA margin 34.3%, about 34% for four quarters",
-    "Solstice HFO contract extended (~$590M); R32 capacity being commissioned"
+    "Solstice HFO contract extended (~$590M); R32 capacity being commissioned",
+    "Board approved a 1:2 stock split on 11 Dec 2026 (record date to follow); stock up ~93% in 2026"
    ],
    "breakers": [
     "Refrigerant gas prices or demand weaken",
@@ -116,9 +121,13 @@
     {
      "title": "Screener: Navin Fluorine",
      "url": "https://www.screener.in/company/NAVINFLUOR/"
+    },
+    {
+     "title": "IndiaIPO: Navin Fluorine announces stock split (11 Dec 2026)",
+     "url": "https://www.indiaipo.in/news/detail/93-rally-in-2026-so-far-navin-fluorine-international-announces-stock-split-check-ratio-record-date-other-details"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "FORCEMOT": {
    "verdict": "Watch",
@@ -127,7 +136,8 @@
     "Q2 FY27 revenue +40.5% YoY to ₹2,925 Cr",
     "Net profit −16.6% YoY to ₹291 Cr (year-ago had a ₹85 Cr tax benefit)",
     "EBITDA margin 14.8% vs 17.4% a year ago",
-    "Debt-free, cash ₹985 Cr; P/E about 31.5"
+    "Debt-free, cash ₹985 Cr; P/E about 31.5",
+    "Nov 2026 domestic wholesales 3,418 units (+24% YoY)"
    ],
    "breakers": [
     "H2 margin stays below 15%",
@@ -143,18 +153,22 @@
     {
      "title": "Screener: Force Motors",
      "url": "https://www.screener.in/company/FORCEMOT/"
+    },
+    {
+     "title": "Autocar Pro: Force Motors November domestic sales +24%",
+     "url": "https://www.autocarpro.in/news/force-motors-reports-24-percent-increase-in-november-domestic-sales-to-3418-units-136248"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "ANGELONE": {
-   "verdict": "Watch",
-   "summary": "Profit rebounded (+58%) with margins above guidance, but revenue grew only 19% and orders were flat. Still heavily dependent on F&O, so any SEBI derivatives curb hits it directly.",
+   "verdict": "Focus",
+   "summary": "Upgraded: Q2 profit rebounded 58% with margins above guidance, and November 2026 activity confirms the recovery (average daily orders +25% YoY, the highest in 25 months). SEBI derivatives rules remain the main risk.",
    "points": [
     "Q2 FY27 PAT ₹335 Cr (+58% YoY); revenue ₹1,432 Cr (+19%)",
     "Operating (EBDAT) margin 45.1%; guidance about 45%",
-    "Orders 36.6 Cr, only +1.7% YoY; users 4 Cr (+17%)",
-    "Client funding book ₹7,450 Cr (+40%)"
+    "Nov 2026 average daily orders 7.73M (+25.2% YoY), highest in 25 months",
+    "Nov 2026 clients 40.98M (+16.8% YoY); option-premium ADTO +99.6% YoY"
    ],
    "breakers": [
     "SEBI curbs weekly expiries or longer tenures",
@@ -170,9 +184,13 @@
     {
      "title": "5paisa: margin guidance",
      "url": "https://www.5paisa.com/blog/angel-one-q2-fy27-earnings-margin-guidance"
+    },
+    {
+     "title": "Business Today: Angel One logs highest order volume in 25 months (7 Dec 2026)",
+     "url": "https://www.businesstoday.in/markets/stocks/story/angel-one-logs-highest-order-volume-in-25-months-as-commodity-turnover-hits-record-high-in-november-571523-2026-12-07"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "ATHERENERG": {
    "verdict": "Watch",
@@ -199,7 +217,7 @@
      "url": "https://inc42.com/buzz/ather-cracks-profitability-in-q2-but-can-it-sustain-the-momentum/"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "NYKAA": {
    "verdict": "Watch",
@@ -224,9 +242,13 @@
     {
      "title": "INDmoney: valuation concern",
      "url": "https://www.indmoney.com/blog/stocks/why-nykaa-shares-fell-despite-profit-growth"
+    },
+    {
+     "title": "YourStory: Nykaa acquires 55% of 82°E for ₹40.4 Cr (Dec 2026)",
+     "url": "https://yourstory.com/2026/12/nykaa-acquires-55-stake-in-deepika-padukones-startup-for-rs-404-crore"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "INDHOTEL": {
    "verdict": "Focus",
@@ -280,7 +302,7 @@
      "url": "https://www.businesstoday.in/markets/stocks/story/bse-shares-surge-50-in-2026-so-far-what-are-brokerages-expecting-now-569602-2026-11-26"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "MAHABANK": {
    "verdict": "Focus",
@@ -343,7 +365,8 @@
     "Q2 FY27 profit ₹3,202 Cr (+25%); NII ₹7,007 Cr (+18.5%)",
     "Global advances +21% YoY",
     "Gross NPA 1.60%, net NPA 0.42%",
-    "FY27 guidance: advances +15–16%, profit about ₹12,000 Cr"
+    "FY27 guidance: advances +15–16%, profit about ₹12,000 Cr",
+    "RBI raised repo 50 bps to 6.00% on 4 Dec 2026; BOI lifted its repo-linked lending rate to 8.85%. Board approved ₹5,000 Cr Basel III bonds on 11 Dec"
    ],
    "breakers": [
     "New provisioning rules (ECL) from Q3 hit profit and capital more than expected",
@@ -359,9 +382,13 @@
     {
      "title": "Sovrenn: BoI concall",
      "url": "https://www.sovrenn.com/knowledge/bank-of-india-q2-fy27-concall-86-870-cr-credit-pipeline-outlook"
+    },
+    {
+     "title": "PSU Connect: Bank of India raises RBLR to 8.85% after RBI repo hike (4 Dec 2026)",
+     "url": "https://www.psuconnect.in/bank-news/bank-of-india-raises-rblr-to-8-85-after-rbi-repo-rate-hike"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
   },
   "PNB": {
    "verdict": "Watch",
@@ -397,7 +424,8 @@
     "Q2 FY27 profit ₹6,532 Cr (+36%) incl. ~₹3,600 Cr one-off",
     "H1 FY27 profit −16.5% YoY",
     "NII +9%; NIM 2.74% vs 2.75–2.95% guidance",
-    "Gross NPA 1.78%, net NPA 0.37%"
+    "Gross NPA 1.78%, net NPA 0.37%",
+    "Raised select retail term-deposit rates by up to 35 bps on 15 Dec 2026: deposit costs rising"
    ],
    "breakers": [
     "Core profit fails to grow in Q3",
@@ -413,9 +441,109 @@
     {
      "title": "Multibagg: NSE gain lifted profit",
      "url": "https://www.multibagg.ai/market-pulse/articles/bank-of-baroda-core-profit-concall-cmw3e17oo007l2mphxy2ewxue"
+    },
+    {
+     "title": "PSU Connect: Bank of Baroda raises deposit rates by up to 35 bps (Dec 2026)",
+     "url": "https://www.psuconnect.in/bank-news/bank-of-baroda-increases-interest-rates-by-up-to-35-basis-points-on-select-retail-term-deposit-schemes"
     }
    ],
-   "reviewed": "2026-12-13"
+   "reviewed": "2026-12-19"
+  },
+  "GLENMARK": {
+   "verdict": "Watch",
+   "summary": "Core business is growing about 20% like-for-like with zero gross debt, the Goa warning letter closed and strong ISB 2001 data. But reported numbers fall against a licensing-inflated base, margins are below guidance and the stock trades near 60× earnings.",
+   "points": [
+    "Q2 FY27 revenue ₹4,247 Cr (−29.8% YoY on an ISB 2001 licensing base); like-for-like growth about 20%",
+    "Q2 FY27 PAT ₹264 Cr (−57%); adjusted PAT ₹485 Cr. Q1 FY27 revenue ₹4,018.5 Cr (+23.1%)",
+    "EBITDA margin about 20% in Q1 and Q2 vs FY27 guidance of 21–22%",
+    "ISB 2001: 96.3% response rate at ASH (12 Dec 2026); Goa warning letter closed out (Sep 2026)",
+    "P/E about 60 vs industry median about 30; gross debt zero"
+   ],
+   "breakers": [
+    "Margins stay near 20% or FY27 guidance is cut",
+    "ISB 2001 setback (Phase 3 delay, safety issue, AbbVie steps back)",
+    "New FDA OAI or warning letter at a key site"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Glenmark Q2 FY27 press release (NSE, 5 Nov 2026)",
+     "url": "https://nsearchives.nseindia.com/corporate/GLENMARK_05112026171553_PR_MDA_05112026.pdf"
+    },
+    {
+     "title": "Indian Pharma Post: Glenmark Q2 PAT down 57% to ₹264 Cr",
+     "url": "https://www.indianpharmapost.com/news/glenmark-pharmaceuticals-q2-pat-plunges-57-to-rs-264-crore-amid-north-american-slump-india-sales-grow-14-22337"
+    },
+    {
+     "title": "Multibagg: Glenmark ISB 2001 96.3% ORR (13 Dec 2026)",
+     "url": "https://www.multibagg.ai/market-pulse/articles/glenmark-isb-2001-clinical-data"
+    }
+   ],
+   "reviewed": "2026-12-19"
+  },
+  "MOTILALOFS": {
+   "verdict": "Watch",
+   "summary": "Core earnings are growing well (operating PAT +29%, led by asset management), but headline profit swings with treasury gains, broking profit is shrinking under SEBI's F&O rules and leverage is rising. The stock is up about 34% since results.",
+   "points": [
+    "Q2 FY27 reported PAT ₹1,081 Cr (+198% YoY on a weak base); total income ₹3,042 Cr (+64% YoY, −11% QoQ)",
+    "Operating PAT ₹718 Cr (+29% YoY); treasury PAT ₹353 Cr vs ₹904 Cr in Q1 FY27 and −₹269 Cr in Q2 FY26",
+    "Asset management PAT ₹304 Cr (+69%); asset/wealth AUM about ₹2.23 lakh Cr (+26%)",
+    "Capital-markets PAT ₹85 Cr (−5% YoY); F&O premium share 8.8%",
+    "Standalone debt/equity 1.90 vs 1.15; H1 operating cash flow −₹4,079 Cr; promoter pledge 0%"
+   ],
+   "breakers": [
+    "Operating PAT growth falls below ~15% or AMC inflows stall",
+    "Market fall turns treasury PAT negative, or SEBI tightens F&O further",
+    "Housing-finance GNPA rises past 1.5% or debt/equity above ~2"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "CompoundingAI: MOTILALOFS Q2 FY27 results analysis (29 Oct 2026)",
+     "url": "https://compoundingai.in/market-news/motilalofs-q2-fy27-results-analysis"
+    },
+    {
+     "title": "Investywise: MOFSL 29% operating PAT growth Q2 FY27",
+     "url": "https://www.investywise.com/motilal-oswal-financial-services-unaudited-financial-results-for-q2-h1fy27/"
+    },
+    {
+     "title": "Sovrenn: MOFSL Q2 FY27 concall",
+     "url": "https://www.sovrenn.com/knowledge/motilal-oswal-financial-services-q2-fy27-concall-rs-1-61-lakh-cr-amc-aum-outlook"
+    }
+   ],
+   "reviewed": "2026-12-19"
+  },
+  "KALYANKJIL": {
+   "verdict": "Focus",
+   "summary": "Growth is strong and volume-led: Q2 revenue +31%, same-store sales about +20%, no non-gold debt, and management said Q3 festive sales beat its own estimates. Watch the rich valuation, promoter pledging and a one-off gain in Q2 profit.",
+   "points": [
+    "Q2 FY27 revenue ₹10,323 Cr (+31.4% YoY); Q1 FY27 ₹10,589 Cr (about +46%)",
+    "Q2 FY27 net profit ₹427 Cr (+64%) incl. a ₹73 Cr one-off property gain; Q1 ₹349 Cr (+31%)",
+    "Same-store sales about +20% in Q2 vs +28% in Q1; EBITDA ₹548.5 Cr (+27%), about 6.1% margin",
+    "FY27 target: at least 25% revenue growth; 546 stores on 30 Sep 2026, 84 new FOCO stores planned",
+    "Non-gold-loan debt zero; net debt/equity incl. gold loans 0.4×"
+   ],
+   "breakers": [
+    "Q3 business update (early Jan 2027) shows same-store growth below ~10% or total below 25%",
+    "More promoter pledging or a large promoter/Warburg block sale",
+    "Gold price spike that hits wedding demand"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Free Press Journal: Kalyan Q2 profit +64% to ₹427 Cr (10 Nov 2026)",
+     "url": "https://www.freepressjournal.in/business/kalyan-jewellers-q2-profit-surges-64-to-427-crore-revenue-climbs-31-to-10323-crore"
+    },
+    {
+     "title": "Multibagg: Kalyan retains 25% FY27 target, Q3 ahead (16 Nov 2026)",
+     "url": "https://www.multibagg.ai/market-pulse/articles/kalyan-jewellers-q3-demand-growth-concall-cmwistzjq00pu2rpbbrvj94me"
+    },
+    {
+     "title": "Business Today: Kalyan Q2 FY27 business update (7 Oct 2026)",
+     "url": "https://www.businesstoday.in/markets/stocks/story/kalyan-jewellers-share-price-in-focus-as-q2-revenue-jumps-26-store-additions-sssg-560007-2026-10-07"
+    }
+   ],
+   "reviewed": "2026-12-19"
   }
  }
 }
