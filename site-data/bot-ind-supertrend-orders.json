@@ -1,0 +1,45 @@
+{
+ "capital": 100000000,
+ "start": "2026-12-18",
+ "costPct": 0.05,
+ "orders": [
+  {
+   "id": "2026-12-18-01",
+   "placed": "2026-12-18",
+   "sym": "APARINDS",
+   "side": "buy",
+   "lots": 12,
+   "lot": 50,
+   "type": "market",
+   "stop": 14832.6,
+   "reason": "Signal at the 2026-12-18 close (score 41); stop 2 ATR below at ₹14832.6."
+  },
+  {
+   "id": "2026-12-18-02",
+   "placed": "2026-12-18",
+   "sym": "CROMPTON",
+   "side": "buy",
+   "lots": 21,
+   "lot": 2150,
+   "type": "market",
+   "stop": 200.7,
+   "reason": "Signal at the 2026-12-18 close (score 12); stop 2 ATR below at ₹200.7."
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-18",
+   "title": "Orders",
+   "text": "Buy APARINDS 12 lots, stop ₹14832.6; Buy CROMPTON 21 lots, stop ₹200.7."
+  }
+ ],
+ "name": "Supertrend (10,3) flip",
+ "rules": [
+  "Entry: Enter when Supertrend turns up; exit when it turns down.",
+  "Universe: liquid F&O stocks (futures turnover ≥ ₹100 Cr a day), not in the ban list. When several signal on the same day, the strongest composite score goes first.",
+  "Size: each position risks 1% of the portfolio to a stop 2 ATR below the signal close, and no position exceeds 10% of the portfolio. At most 10 positions; never leveraged.",
+  "Exit: the strategy’s exit rule (sold at the next open) or the stop. No market-regime filter: this tests the indicator as originally built.",
+  "Fills, costs and benchmarks are identical to Claude’s test portfolio."
+ ],
+ "changes": []
+}

@@ -1176,7 +1176,8 @@ function loadData(){ const pref=store.get('source','auto');
 async function fetchPublished(){
   try{ const r=await fetch('data/market.json',{cache:'no-store'}); if(r.ok){ const m=await r.json(); if(m&&m.series) NSE_MARKET=m; } }catch(e){}
   const get=async(f)=>{ try{ const r=await fetch('data/'+f,{cache:'no-store'}); if(r.ok) return await r.json(); }catch(e){} return null; };
-  const [ideas,track,glob,morning,weekly,focus,theses,paper]=await Promise.all(['ideas.json','track.json','global.json','morning.json','weekly.json','focus.json','theses.json','paper.json'].map(get));
+  const [ideas,track,glob,morning,weekly,focus,theses,paper,pidx]=await Promise.all(['ideas.json','track.json','global.json','morning.json','weekly.json','focus.json','theses.json','paper.json','bots.json'].map(get));
+  if(pidx&&pidx.strategies) PAPER_IDX=pidx;
   if(paper&&paper.summary) PAPER_DOC=paper;
   if(focus&&focus.stocks) FOCUS_DOC=focus; if(theses&&theses.items) THESES_DOC=theses;
   if(ideas&&ideas.markdown) IDEAS_DOC=ideas; if(track&&track.summary) TRACK_DOC=track; if(glob&&glob.quotes) GLOBAL_DOC=glob;
@@ -1197,7 +1198,7 @@ const hasFno=()=>Object.values(S.data).some(s=>s.fut&&s.fut.length>1);
 // ================= ROUTING =================
 const VIEWS=[
  ['focus','Focus book','Focus','M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'],
- ['paper','Claude’s ₹10 Cr test portfolio','Claude test','M3 17l5-5 4 3 8-8M3 21h18'],
+ ['paper','Paper portfolios: Claude vs every strategy','Paper','M3 17l5-5 4 3 8-8M3 21h18'],
  ['desk','Market desk','Desk','M3 12h4l3-8 4 16 3-8h4'],
  ['futures','Swing ideas & options','Swing','M4 17l5-5 4 4 7-8M15 8h5v5'],
  ['track','Track record','Track','M4 20V10M10 20V4M16 20v-7M22 20H2'],
@@ -1864,25 +1865,49 @@ async function startBookSync(){
 }
 
 
-// ================= CLAUDE'S ₹10 CRORE TEST PORTFOLIO =================
-// Claude decides every order (site-data/paper-orders.json); scripts/paper.js replays them against real NSE prices
-// with next-session fills, stops and costs, and writes data/paper.json, which this tab shows.
-let PAPER_DOC=null, paperChart=null;
+// ================= PAPER PORTFOLIOS: Claude + one per strategy =================
+// Claude decides its own orders (site-data/paper-orders.json); the strategy bots (scripts/bots.js) write theirs
+// mechanically. scripts/paper.js replays every portfolio the same way against real NSE prices.
+let PAPER_DOC=null, PAPER_IDX=null, PAPER_SEL='claude', paperChart=null; const PAPER_CACHE={};
 const crore=x=>x==null||!isFinite(x)?'—':(x<0?'−':'')+'₹'+(Math.abs(x)/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' Cr';
 const lakh=x=>x==null||!isFinite(x)?'—':(x<0?'−':'')+'₹'+(Math.abs(x)/1e5).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1})+' L';
-function renderPaper(){
-  const box=$('paperBody'), P=PAPER_DOC;
-  if(!P){ box.innerHTML='<div class="panel"><h2>Claude’s ₹10 crore test portfolio</h2><p class="lead" style="margin:0">The test data (data/paper.json) has not loaded yet. It is rebuilt every weekday evening after the NSE data arrives.</p></div>'; return; }
-  const s=P.summary, n=P.nav.length;
+async function paperDoc(id){ if(id==='claude') return PAPER_DOC; if(PAPER_CACHE[id]) return PAPER_CACHE[id];
+  try{ const r=await fetch('data/bot-'+encodeURIComponent(id)+'.json',{cache:'no-store'}); if(r.ok){ PAPER_CACHE[id]=await r.json(); return PAPER_CACHE[id]; } }catch(e){} return null; }
+function leaderboard(){
+  const I=PAPER_IDX; if(!I||!I.strategies.length) return '';
+  const rows=I.strategies.slice().sort((a,b)=>(b.summary.retPct||0)-(a.summary.retPct||0));
+  const started=rows.some(r=>r.summary.sessions>0);
+  return `<div class="panel"><h2>Every portfolio, side by side</h2><p class="lead">₹10 crore paper money each, same fills, costs and benchmarks. Claude uses judgment and fundamentals; every other row is a rule-based strategy with no human or AI input. Tap a row for its positions and trades.</p>
+   <div class="tblwrap"><table><tr><th>Portfolio</th><th class="num">Return</th><th class="num">vs NIFTY</th><th class="num">vs Midcap</th><th class="num">vs Smallcap</th><th class="num">Worst fall</th><th class="num">Invested</th><th class="num">Positions</th><th class="num">Closed trades</th></tr>
+   ${rows.map(r=>{const s=r.summary; const d=k=>s[k]==null?'—':`<span class="${cls(s.retPct-s[k])}">${pct(s.retPct-s[k])}</span>`;
+     return `<tr class="click" data-psel="${esc(r.id)}" ${r.id===PAPER_SEL?'style="background:var(--accent-soft)"':''}><td style="white-space:normal;min-width:180px"><b>${esc(r.name)}</b>${r.id==='claude'?' <span class="pill bull">Claude</span>':` <span class="muted" style="font-size:12px">${esc(r.group||'')}</span>`}</td><td class="num ${cls(s.retPct)}"><b>${pct(s.retPct)}</b></td><td class="num">${d('NIFTY')}</td><td class="num">${d('MIDCAP')}</td><td class="num">${d('SMALLCAP')}</td><td class="num">${pct(s.maxDrawdownPct)}</td><td class="num">${nf(s.exposurePct,0)}%</td><td class="num">${r.positions}${r.pending?` <span class="muted">+${r.pending} pending</span>`:''}</td><td class="num">${s.closedTrades}${s.winRatePct!=null?` <span class="muted">(${nf(s.winRatePct,0)}% won)</span>`:''}</td></tr>`;}).join('')}
+   ${(()=>{const b=I.benchmarks&&I.benchmarks[I.benchmarks.length-1]; return b?`<tr><td class="muted">Benchmarks since the start</td><td colspan="8" class="muted">NIFTY ${pct(b[1])} · Midcap 100 ${pct(b[2])} · Smallcap 100 ${pct(b[3])}</td></tr>`:'';})()}
+   </table></div>${started?'':'<p class="muted" style="font-size:13px;margin:10px 0 0">All portfolios place their first orders on Friday 18 Dec’s data; they fill at Monday 21 Dec’s open.</p>'}
+   <p class="muted" style="font-size:12.5px;margin:8px 0 0">Data to ${esc(I.asOf)} · updated ${esc(fmtWhen(I.generated))}. A few weeks of results is mostly luck; compare after 3–6 months.</p></div>`; }
+async function renderPaper(){
+  const box=$('paperBody');
+  if(!PAPER_DOC&&!PAPER_IDX){ box.innerHTML='<div class="panel"><h2>Paper portfolios</h2><p class="lead" style="margin:0">The paper portfolio data has not loaded yet. It is rebuilt every weekday evening after the NSE data arrives.</p></div>'; return; }
+  const P=await paperDoc(PAPER_SEL)||PAPER_DOC; const isC=!P||P===PAPER_DOC;
+  box.innerHTML=leaderboard()+(P?paperDetail(P,isC):'<div class="panel" style="margin-top:14px"><p class="muted" style="margin:0">Could not load this portfolio.</p></div>');
+  box.querySelectorAll('[data-psel]').forEach(tr=>tr.onclick=()=>{ PAPER_SEL=tr.dataset.psel; renderPaper().then(()=>{ const d=$('paperDetail'); if(d&&d.scrollIntoView) d.scrollIntoView({block:'start',behavior:'smooth'}); }); });
+  bindRows(box);
+  if(P&&P.nav.length>=2&&window.LightweightCharts&&$('cPaper')){ if(paperChart){try{paperChart.remove();}catch(e){}} const L=window.LightweightCharts; paperChart=L.createChart($('cPaper'),chartOpts(280));
+    const add=(rows,key,color,w,name,style=0)=>{ const l=paperChart.addLineSeries({color,lineWidth:w,lineStyle:style,priceLineVisible:false,lastValueVisible:true,title:name}); l.setData(rows.filter(r=>r[key]!=null).map(r=>({time:r.date,value:r[key]}))); };
+    add(P.nav,'ret',cssv('--accent'),3,isC?'Claude':'This strategy');
+    if(!isC&&PAPER_DOC&&PAPER_DOC.nav.length) add(PAPER_DOC.nav,'ret',cssv('--up'),2,'Claude');
+    add(P.nav,'NIFTY',cssv('--ink'),1.5,'NIFTY',2); add(P.nav,'MIDCAP','#5B8DEF',1.5,'Midcap',2); add(P.nav,'SMALLCAP',cssv('--muted'),1.5,'Smallcap',2); paperChart.timeScale().fitContent(); }
+}
+function paperDetail(P,isC){
+  const s=P.summary, n=P.nav.length, started=n>0, title=isC?'Claude’s ₹10 crore test portfolio':P.name;
   const vs=(b)=>s[b]==null?'—':pct(s.retPct-s[b],2);
-  const started=n>0;
   const stat=(label,val,sub,c)=>`<div class="panel stat"><span>${label}</span><b class="${c||''}">${val}</b><span>${sub}</span></div>`;
   const ahead=['NIFTY','MIDCAP','SMALLCAP'].filter(k=>s[k]!=null&&s.retPct>s[k]).length;
-  box.innerHTML=`<div class="panel verdict ${!started?'':ahead===3?'bull':ahead===0?'bear':''}">
-    <b>${started?`Day ${s.sessions} of the test: Claude ${pct(s.retPct)} vs NIFTY ${pct(s.NIFTY)}, Midcap ${pct(s.MIDCAP)}, Smallcap ${pct(s.SMALLCAP)}.`:'The test starts at Monday’s open. Claude’s first orders are below and fill at the first session’s prices.'}</b>
+  return `<div id="paperDetail" style="scroll-margin-top:60px"><div class="panel verdict ${!started?'':ahead===3?'bull':ahead===0?'bear':''}" style="margin-top:14px">
+    <h2 style="margin:0 0 6px">${esc(title)}</h2>${!isC&&P.desc?`<p class="muted" style="margin:0 0 6px;font-size:13.5px">${esc(P.desc)}</p>`:''}
+    <b>${started?`Day ${s.sessions}: ${pct(s.retPct)} vs NIFTY ${pct(s.NIFTY)}, Midcap ${pct(s.MIDCAP)}, Smallcap ${pct(s.SMALLCAP)}.`:'Starts at Monday’s open. The first orders are below and fill at the first session’s prices.'}</b>
     <div class="muted" style="font-size:13px;margin-top:4px">Paper money, real NSE prices. Base: closing prices of ${esc(P.start)}${P.firstSession?' · first session '+esc(P.firstSession):''} · data to ${esc(P.asOf)} · updated ${esc(fmtWhen(P.generated))}</div></div>
    <div class="grid g4 statrow" style="margin-top:14px">
-    ${stat('Claude’s portfolio',crore(s.nav),`${pct(s.retPct)} · P&amp;L ${lakh(s.pnl)}`,cls(s.retPct))}
+    ${stat('Portfolio value',crore(s.nav),`${pct(s.retPct)} · P&amp;L ${lakh(s.pnl)}`,cls(s.retPct))}
     ${stat('vs NIFTY 50',vs('NIFTY'),`NIFTY ${pct(s.NIFTY)} since the start`,cls(s.retPct-s.NIFTY))}
     ${stat('vs Nifty Midcap 100',vs('MIDCAP'),`Midcap ${pct(s.MIDCAP)} since the start`,cls(s.retPct-s.MIDCAP))}
     ${stat('vs Nifty Smallcap 100',vs('SMALLCAP'),`Smallcap ${pct(s.SMALLCAP)} since the start`,cls(s.retPct-s.SMALLCAP))}
@@ -1895,21 +1920,18 @@ function renderPaper(){
    </div>
    <div class="panel" style="margin-top:14px"><h2>Return since the start (%)</h2>${n>=2?'<div class="chartbox" id="cPaper" style="height:280px"></div>':'<p class="muted" style="margin:0">The chart appears after the second session.</p>'}</div>
    <div class="panel" style="margin-top:14px"><h2>Positions</h2>${P.positions.length?`<div class="tblwrap"><table><tr><th>Stock</th><th class="num">Lots</th><th class="num">Avg price</th><th class="num">Last</th><th class="num">Weight</th><th class="num">P&amp;L</th><th class="num">Stop</th><th class="num">Risk to stop</th><th>Since</th></tr>${P.positions.map(p=>`<tr class="click" data-sym="${esc(p.sym)}"><td><b>${esc(p.sym)}</b></td><td class="num">${p.lots} × ${p.lot}</td><td class="num">${inr(p.avg)}</td><td class="num">${inr(p.last)}</td><td class="num">${nf(p.weightPct,1)}%</td><td class="num ${cls(p.pnl)}">${lakh(p.pnl)} (${pct(p.retPct,1)})</td><td class="num">${p.stop?inr(p.stop):'—'}</td><td class="num">${lakh(p.riskToStop)}</td><td>${esc(p.opened)}</td></tr>`).join('')}</table></div>`:'<p class="muted" style="margin:0">No positions yet.</p>'}</div>
-   <div class="panel" style="margin-top:14px"><h2>Claude’s orders</h2><p class="lead">Every order is written down with its reason before the prices that fill it are known. Market orders fill at the next session’s open; limits only if the price trades there.</p>
-    <div class="tblwrap"><table><tr><th>Placed</th><th>Stock</th><th>Order</th><th class="num">Lots</th><th class="num">Limit / stop</th><th>Status</th><th>Why</th></tr>${P.orders.slice(0,80).map(o=>`<tr><td>${esc(o.placed)}</td><td><b>${esc(o.sym)}</b></td><td>${esc(o.side==='stop'?'Move stop':(o.side==='buy'?'Buy':'Sell')+' · '+o.type)}</td><td class="num">${esc(o.lots==null?'':o.lots)}</td><td class="num">${o.limit?inr(o.limit):''}${o.limit&&o.stop?' / ':''}${o.stop?inr(o.stop):''}</td><td><span class="pill ${/^filled|^applied/.test(o.status)?'bull':/^rejected/.test(o.status)?'bear':'neu'}">${esc(o.status)}</span></td><td style="white-space:normal;min-width:220px">${esc(o.reason)}</td></tr>`).join('')}</table></div></div>
+   <div class="panel" style="margin-top:14px"><h2>Orders</h2><p class="lead">Each order is written down with its reason before the prices that fill it are known. Market orders fill at the next session’s open; limits only if the price trades there.</p>
+    <div class="tblwrap"><table><tr><th>Placed</th><th>Stock</th><th>Order</th><th class="num">Lots</th><th class="num">Limit / stop</th><th>Status</th><th>Why</th></tr>${P.orders.slice(0,80).map(o=>`<tr><td>${esc(o.placed)}</td><td><b>${esc(o.sym)}</b></td><td>${esc(o.side==='stop'?'Move stop':(o.side==='buy'?'Buy':'Sell')+' · '+o.type)}</td><td class="num">${esc(o.lots==null?'':o.lots)}</td><td class="num">${o.limit?inr(o.limit):''}${o.limit&&o.stop?' / ':''}${o.stop?inr(o.stop):''}</td><td><span class="pill ${/^filled|^applied/.test(o.status)?'bull':/^rejected/.test(o.status)?'bear':'neu'}">${esc(o.status)}</span></td><td style="white-space:normal;min-width:220px">${esc(o.reason)}</td></tr>`).join('')||'<tr><td class="muted">No orders yet.</td></tr>'}</table></div></div>
    ${P.closed.length?`<div class="panel" style="margin-top:14px"><h2>Closed trades</h2><div class="tblwrap"><table><tr><th>Stock</th><th>Held</th><th class="num">Lots</th><th class="num">Entry → exit</th><th class="num">Result (after costs)</th><th>How</th></tr>${P.closed.map(t=>`<tr><td><b>${esc(t.sym)}</b></td><td>${esc(t.opened)} → ${esc(t.closed)}</td><td class="num">${t.lots}</td><td class="num">${inr(t.entry)} → ${inr(t.exit)}</td><td class="num ${cls(t.pnl)}">${lakh(t.pnl)} (${pct(t.retPct,1)})</td><td style="white-space:normal">${esc(t.how)}${t.reason?' — '+esc(t.reason):''}</td></tr>`).join('')}</table></div></div>`:''}
-   <div class="panel" style="margin-top:14px"><h2>Claude’s decision log</h2>${P.log.length?P.log.map(l=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:baseline"><b>${esc(l.title||'Update')}</b><span class="muted" style="font-size:12.5px">${esc(l.date)}</span></div><p style="margin:4px 0 0;font-size:14px">${esc(l.text)}</p></div>`).join(''):'<p class="muted">No entries yet.</p>'}</div>
-   <div class="panel" style="margin-top:14px"><h2>What Claude changed</h2><p class="lead">Changes to DalalDesk and to the rules for this test, newest first.</p><ul class="notes">${P.changes.slice().reverse().map(c=>`<li><span class="muted">${esc(c.date)}</span> · ${esc(c.text)}</li>`).join('')}</ul></div>
-   <div class="panel" style="margin-top:14px"><h2>Should you copy this?</h2><ul class="notes">
-    <li><b>Not yet.</b> A few weeks of returns is mostly luck: one good stock can make any month look brilliant. Judge it after at least 3 months, and preferably 6 months that include a falling market.</li>
-    <li><b>The bar to beat is an index fund.</b> Copy it only if, after costs, it beats NIFTY <i>and</i> Nifty Midcap 100 over that period, with a worst fall no deeper than the Midcap index’s.</li>
-    <li><b>Check that the wins come from the stock picks</b>, not just from being more or less invested than the index. The closed-trade table and the decision log are there for this.</li>
-    <li><b>If it passes, start with a fraction</b> (for example a quarter of your capital) and scale up only if live results keep matching the paper ones. Real fills, futures rollovers and margin calls cost more than this test assumes.</li></ul></div>
-   <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">The rules of this test</summary><ul class="notes">${P.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="muted" style="font-size:12.5px">Educational test with paper money. Not investment advice.</p></details>`;
-  bindRows(box);
-  if(n>=2&&window.LightweightCharts){ if(paperChart){try{paperChart.remove();}catch(e){}} const L=window.LightweightCharts; paperChart=L.createChart($('cPaper'),chartOpts(280));
-    const add=(key,color,w,name)=>{ const l=paperChart.addLineSeries({color,lineWidth:w,priceLineVisible:false,lastValueVisible:true,title:name}); l.setData(P.nav.filter(r=>r[key]!=null).map(r=>({time:r.date,value:r[key]}))); };
-    add('ret',cssv('--accent'),3,'Claude'); add('NIFTY',cssv('--ink'),1.5,'NIFTY'); add('MIDCAP','#5B8DEF',1.5,'Midcap'); add('SMALLCAP',cssv('--muted'),1.5,'Smallcap'); paperChart.timeScale().fitContent(); }
+   ${isC?`<div class="panel" style="margin-top:14px"><h2>Claude’s decision log</h2>${P.log.length?P.log.map(l=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:baseline"><b>${esc(l.title||'Update')}</b><span class="muted" style="font-size:12.5px">${esc(l.date)}</span></div><p style="margin:4px 0 0;font-size:14px">${esc(l.text)}</p></div>`).join(''):'<p class="muted">No entries yet.</p>'}</div>
+   <div class="panel" style="margin-top:14px"><h2>What Claude changed</h2><p class="lead">Changes to DalalDesk and to the rules of these tests, newest first.</p><ul class="notes">${(P.changes||[]).slice().reverse().map(c=>`<li><span class="muted">${esc(c.date)}</span> · ${esc(c.text)}</li>`).join('')}</ul></div>`
+   :(P.log&&P.log.length?`<div class="panel" style="margin-top:14px"><h2>Activity</h2>${P.log.slice(0,30).map(l=>`<p style="margin:6px 0;font-size:13.5px"><span class="muted">${esc(l.date)}</span> · ${esc(l.text)}</p>`).join('')}</div>`:'')}
+   <div class="panel" style="margin-top:14px"><h2>Should you copy any of these?</h2><ul class="notes">
+    <li><b>Not yet.</b> A few weeks of returns is mostly luck: one good stock can make any month look brilliant. Judge after at least 3 months, and preferably 6 months that include a falling market.</li>
+    <li><b>The bar to beat is an index fund.</b> Copy a portfolio only if, after costs, it beats NIFTY <i>and</i> Nifty Midcap 100 over that period, with a worst fall no deeper than the Midcap index’s.</li>
+    <li><b>Check where the edge comes from.</b> Claude vs “Focus rules (technicals only)” shows whether the fundamental review adds anything; the strategies vs the indices show whether the indicators do.</li>
+    <li><b>If one passes, start with a fraction</b> (for example a quarter of your capital) and scale up only if live results keep matching the paper ones. Real fills, futures rollovers and margin calls cost more than this test assumes.</li></ul></div>
+   <details class="panel" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Rules of this portfolio</summary><ul class="notes">${(P.rules||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><p class="muted" style="font-size:12.5px">Educational test with paper money. Not investment advice.</p></details></div>`;
 }
 
 // ================= INIT =================

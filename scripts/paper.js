@@ -21,10 +21,9 @@
  */
 const fs = require('fs');
 const zlib = require('zlib');
-const [mPath = 'data/market.json', oPath = 'site-data/paper-orders.json', outPath = 'site-data/paper.json'] = process.argv.slice(2);
 const readJSON = p => { const b = fs.readFileSync(p); return JSON.parse(p.endsWith('.gz') ? zlib.gunzipSync(b).toString() : b.toString()); };
-const M = readJSON(mPath), O = readJSON(oPath);
 const r2 = x => Math.round(x * 100) / 100;
+function replay(M, O) {
 const CAP = O.capital, COST = (O.costPct ?? 0.05) / 100;
 const BENCH = { NIFTY: ['NIFTY', 'NIFTY 50'], MIDCAP: ['SECT:MIDCAP100', 'Nifty Midcap 100'], SMALLCAP: ['SECT:SMALLCAP100', 'Nifty Smallcap 100'] };
 
@@ -101,5 +100,13 @@ const out = {
   orders: orders.map(o => ({ id: o.id, placed: o.placed, sym: o.sym, side: o.side, lots: o.lots, type: o.type || (o.side === 'stop' ? 'stop' : 'market'), limit: o.limit ?? null, stop: o.stop ?? null, expires: o.expires || null, reason: o.reason || '', status: status[o.id] })).reverse(),
   rules: O.rules || [], log: (O.log || []).slice().reverse(), changes: O.changes || [],
 };
+return out;
+}
+module.exports = { replay, readJSON };
+if (require.main === module) {
+const [mPath = 'data/market.json', oPath = 'site-data/paper-orders.json', outPath = 'site-data/paper.json'] = process.argv.slice(2);
+const out = replay(readJSON(mPath), readJSON(oPath));
+const { summary: S } = out, v = S.nav, days = { length: S.sessions }, last = out.asOf, positions = out.positions;
 fs.writeFileSync(outPath, JSON.stringify(out, null, 1));
-console.log(`paper: ${days.length} sessions to ${last} · NAV ₹${(v / 1e7).toFixed(3)} Cr (${out.summary.retPct}%) · NIFTY ${out.summary.NIFTY}% · Midcap ${out.summary.MIDCAP}% · Smallcap ${out.summary.SMALLCAP}% · ${positions.length} positions · ${orders.filter(o => status[o.id] === 'pending').length} pending orders`);
+console.log(`paper: ${days.length} sessions to ${last} · NAV ₹${(v / 1e7).toFixed(3)} Cr (${out.summary.retPct}%) · NIFTY ${out.summary.NIFTY}% · Midcap ${out.summary.MIDCAP}% · Smallcap ${out.summary.SMALLCAP}% · ${positions.length} positions · ${out.orders.filter(o => o.status === 'pending').length} pending orders`);
+}

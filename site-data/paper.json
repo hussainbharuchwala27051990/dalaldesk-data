@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T10:33:23Z",
+ "generated": "2026-12-19T11:06:36Z",
  "asOf": "2026-12-18",
  "start": "2026-12-18",
  "firstSession": null,
@@ -186,6 +186,14 @@
   {
    "date": "2026-12-19",
    "text": "Rule changes versus your Focus book: 1.5% risk per full position on ₹10 crore (yours is 2% on ₹5 crore), up to 8 positions instead of 5 (the backtest showed 8 beat 5), staged entries for stretched names, and emerging leaders allowed at two-thirds size when fundamentals are Focus."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Added a ₹10 crore paper portfolio for every strategy built so far: Focus rules (technicals only, the control group for Claude), Momentum top 10 (weekly), and the 8 indicator strategies (EMA crossover, Supertrend, 20-day breakout, RSI(2) pullback, Bollinger squeeze, MACD, NR7, 52-week high). scripts/bots.js places their orders mechanically each evening; the same replay engine scores them all."
+  },
+  {
+   "date": "2026-12-19",
+   "text": "Renamed this tab to Paper portfolios, with a side-by-side table of every portfolio against NIFTY, Midcap 100 and Smallcap 100. Tap any row for its positions, orders and trades."
   }
  ]
 }
