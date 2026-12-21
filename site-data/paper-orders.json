@@ -115,6 +115,62 @@
    "expires": "2027-01-08",
    "stop": 9990.8,
    "reason": "Rest of the position on a dip to the 20-day average."
+  },
+  {
+   "id": "2026-12-21-01",
+   "placed": "2026-12-21",
+   "sym": "ANGELONE",
+   "side": "stop",
+   "lot": 2500,
+   "stop": 364.2,
+   "reason": "Raise stop from ₹348.9 to the trailing stop ₹364.2 (close ₹397.4)."
+  },
+  {
+   "id": "2026-12-21-02",
+   "placed": "2026-12-21",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "lot": 1350,
+   "stop": 639.1,
+   "reason": "Raise stop from ₹636.1 to the trailing stop ₹639.1 (close ₹684.35)."
+  },
+  {
+   "id": "2026-12-21-03",
+   "placed": "2026-12-21",
+   "sym": "COFORGE",
+   "side": "stop",
+   "lot": 475,
+   "stop": 2122.25,
+   "reason": "Raise stop from ₹2059.2 to the trailing stop ₹2122.25 (close ₹2309)."
+  },
+  {
+   "id": "2026-12-21-04",
+   "placed": "2026-12-21",
+   "sym": "BSE",
+   "side": "stop",
+   "lot": 200,
+   "stop": 3913.7,
+   "reason": "Raise stop from ₹3780.55 to the trailing stop ₹3913.7 (close ₹4288)."
+  },
+  {
+   "id": "2026-12-21-05",
+   "placed": "2026-12-21",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "lot": 75,
+   "stop": 11128.2,
+   "reason": "Raise stop from ₹9990.8 to the trailing stop ₹11128.2 (close ₹11736)."
+  },
+  {
+   "id": "2026-12-21-06",
+   "placed": "2026-12-21",
+   "sym": "KALYANKJIL",
+   "side": "buy",
+   "lots": 7,
+   "lot": 1350,
+   "type": "market",
+   "stop": 639.1,
+   "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered."
   }
  ],
  "log": [
@@ -122,6 +178,11 @@
    "date": "2026-12-19",
    "title": "Opening the ₹10 crore test portfolio",
    "text": "Market is Strong (cap 1×). I'm buying six names at Monday's open, about 43% invested, with three limit orders that take it to about 59% on dips. Open risk to stops is about ₹53 lakh (5.3%). Not taken: FORCEMOT, ATHERENERG, LAURUSLABS, GLENMARK, MOTILALOFS, BANKBARODA (fundamentals only Watch); DIVISLAB (Watch, cash flow weak); INDHOTEL and ICICIBANK (Focus, but futures show profit-taking and they are not leaders right now). I'm starting below full exposure on purpose: three of the strongest names are stretched, and the 5-year backtest showed the technical rules alone did not beat NIFTY, so the fundamental filter has to earn its place before I size up."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Stops up, topping up Kalyan",
+   "text": "Day 1: all six buys filled at the open; the book is down 1.22% vs NIFTY −0.65%, Midcap −1.29% and Smallcap −0.91%, and behind the best strategy portfolio (Supertrend, +0.12%) and the technicals-only Focus rules (−0.14%). Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels (BANKINDIA stays at ₹155.15 because its trail ₹162.2 is above its ₹160.8 close). KALYANKJIL pulled back to its 20-day average with an add signal, so I am topping it up from 8 to 15 lots at the next open, which takes invested exposure to about 49%. No new names: the other shortlisted and emerging leaders (KOTAKBANK, MCX, TECHM, HAL, 360ONE) have no Focus verdict yet, and the three dip-buy limits stay — note that when a limit fills, the engine resets that stock’s stop to the older initial stop, so I will re-raise it the same evening."
   }
  ],
  "changes": [
