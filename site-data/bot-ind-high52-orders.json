@@ -57,6 +57,28 @@
    "type": "market",
    "stop": 56537.85,
    "reason": "Signal at the 2026-12-18 close (score 67); stop 2 ATR below at ₹56537.85."
+  },
+  {
+   "id": "2026-12-21-01",
+   "placed": "2026-12-21",
+   "sym": "HAL",
+   "side": "buy",
+   "lots": 11,
+   "lot": 150,
+   "type": "market",
+   "stop": 5456.7,
+   "reason": "Signal at the 2026-12-21 close (score 74); stop 2 ATR below at ₹5456.7."
+  },
+  {
+   "id": "2026-12-21-02",
+   "placed": "2026-12-21",
+   "sym": "DATAPATTNS",
+   "side": "buy",
+   "lots": 15,
+   "lot": 125,
+   "type": "market",
+   "stop": 4786.45,
+   "reason": "Signal at the 2026-12-21 close (score 69); stop 2 ATR below at ₹4786.45."
   }
  ],
  "log": [
@@ -64,6 +86,11 @@
    "date": "2026-12-18",
    "title": "Orders",
    "text": "Buy ATHERENERG 12 lots, stop ₹2051.25; Buy CIPLA 14 lots, stop ₹1523.55; Buy SUNPHARMA 13 lots, stop ₹2073.6; Buy NYKAA 8 lots, stop ₹365.2; Buy BOSCHLTD 6 lots, stop ₹56537.85."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Orders",
+   "text": "Buy HAL 11 lots, stop ₹5456.7; Buy DATAPATTNS 15 lots, stop ₹4786.45."
   }
  ],
  "name": "52-week high momentum",

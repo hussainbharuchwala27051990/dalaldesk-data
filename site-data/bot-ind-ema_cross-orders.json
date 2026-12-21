@@ -2,8 +2,26 @@
  "capital": 100000000,
  "start": "2026-12-18",
  "costPct": 0.05,
- "orders": [],
- "log": [],
+ "orders": [
+  {
+   "id": "2026-12-21-01",
+   "placed": "2026-12-21",
+   "sym": "POLICYBZR",
+   "side": "buy",
+   "lots": 22,
+   "lot": 350,
+   "type": "market",
+   "stop": 1143.85,
+   "reason": "Signal at the 2026-12-21 close (score 21); stop 2 ATR below at ₹1143.85."
+  }
+ ],
+ "log": [
+  {
+   "date": "2026-12-21",
+   "title": "Orders",
+   "text": "Buy POLICYBZR 22 lots, stop ₹1143.85."
+  }
+ ],
  "name": "EMA 20/50 crossover",
  "rules": [
   "Entry: Enter when the 20 EMA crosses above the 50 EMA; exit on the reverse cross.",

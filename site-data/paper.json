@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-19T11:06:36Z",
- "asOf": "2026-12-18",
+ "generated": "2026-12-21T14:21:41Z",
+ "asOf": "2026-12-21",
  "start": "2026-12-18",
- "firstSession": null,
+ "firstSession": "2026-12-21",
  "capital": 100000000,
  "costPct": 0.05,
  "benchmarks": {
@@ -11,27 +11,195 @@
   "SMALLCAP": "Nifty Smallcap 100"
  },
  "summary": {
-  "nav": 100000000,
-  "retPct": 0,
-  "pnl": 0,
-  "NIFTY": 0,
-  "MIDCAP": 0,
-  "SMALLCAP": 0,
-  "maxDrawdownPct": 0,
-  "exposure": 0,
-  "exposurePct": 0,
-  "cash": 100000000,
-  "openRiskToStops": 0,
-  "sessions": 0,
+  "nav": 98778613,
+  "retPct": -1.22,
+  "pnl": -1221387,
+  "NIFTY": -0.65,
+  "MIDCAP": -1.29,
+  "SMALLCAP": -0.91,
+  "maxDrawdownPct": -1.22,
+  "exposure": 41667515,
+  "exposurePct": 42.18,
+  "cash": 57111098,
+  "openRiskToStops": 3903805,
+  "sessions": 1,
   "realized": 0,
-  "costs": 0,
+  "costs": 21434,
   "closedTrades": 0,
   "winRatePct": null
  },
- "nav": [],
- "positions": [],
+ "nav": [
+  {
+   "date": "2026-12-21",
+   "nav": 98778613,
+   "exposure": 41667515,
+   "NIFTY": -0.65,
+   "MIDCAP": -1.29,
+   "SMALLCAP": -0.91,
+   "ret": -1.22
+  }
+ ],
+ "positions": [
+  {
+   "sym": "ANGELONE",
+   "lots": 11,
+   "lot": 2500,
+   "qty": 27500,
+   "avg": 398.05,
+   "last": 397.4,
+   "value": 10928500,
+   "weightPct": 11.06,
+   "pnl": -17875,
+   "retPct": -0.16,
+   "stop": 348.9,
+   "riskToStop": 1333750,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "BANKINDIA",
+   "lots": 11,
+   "lot": 5200,
+   "qty": 57200,
+   "avg": 170.94,
+   "last": 160.8,
+   "value": 9197760,
+   "weightPct": 9.31,
+   "pnl": -580008,
+   "retPct": -5.93,
+   "stop": 155.15,
+   "riskToStop": 323180,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "KALYANKJIL",
+   "lots": 8,
+   "lot": 1350,
+   "qty": 10800,
+   "avg": 725,
+   "last": 684.35,
+   "value": 7390980,
+   "weightPct": 7.48,
+   "pnl": -439020,
+   "retPct": -5.61,
+   "stop": 636.1,
+   "riskToStop": 521100,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "COFORGE",
+   "lots": 5,
+   "lot": 475,
+   "qty": 2375,
+   "avg": 2315,
+   "last": 2309,
+   "value": 5483875,
+   "weightPct": 5.55,
+   "pnl": -14250,
+   "retPct": -0.26,
+   "stop": 2059.2,
+   "riskToStop": 593275,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "BSE",
+   "lots": 6,
+   "lot": 200,
+   "qty": 1200,
+   "avg": 4341,
+   "last": 4288,
+   "value": 5145600,
+   "weightPct": 5.21,
+   "pnl": -63600,
+   "retPct": -1.22,
+   "stop": 3780.55,
+   "riskToStop": 608940,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "NAVINFLUOR",
+   "lots": 4,
+   "lot": 75,
+   "qty": 300,
+   "avg": 12020,
+   "last": 11736,
+   "value": 3520800,
+   "weightPct": 3.56,
+   "pnl": -85200,
+   "retPct": -2.36,
+   "stop": 9990.8,
+   "riskToStop": 523560,
+   "opened": "2026-12-21"
+  }
+ ],
  "closed": [],
- "fills": [],
+ "fills": [
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-08",
+   "sym": "NAVINFLUOR",
+   "side": "Buy",
+   "lots": 4,
+   "qty": 300,
+   "price": 12020,
+   "how": "market at open",
+   "reason": "Under half size: rank 1 leader with Focus fundamentals (revenue +57%, profit +82%), but very stretched (RSI 79)."
+  },
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-06",
+   "sym": "BSE",
+   "side": "Buy",
+   "lots": 6,
+   "qty": 1200,
+   "price": 4341,
+   "how": "market at open",
+   "reason": "Half size: Focus fundamentals (PAT +45%, 69% margin), but stretched and recent short build-up."
+  },
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-04",
+   "sym": "COFORGE",
+   "side": "Buy",
+   "lots": 5,
+   "qty": 2375,
+   "price": 2315,
+   "how": "market at open",
+   "reason": "Half size: Focus fundamentals (order book +45%), healthy chart with long build-up, but stretched above its 20-day average."
+  },
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-03",
+   "sym": "KALYANKJIL",
+   "side": "Buy",
+   "lots": 8,
+   "qty": 10800,
+   "price": 725,
+   "how": "market at open",
+   "reason": "About two-thirds size: just became a leader (rank 18). Revenue +31%, same-store sales +20%, festive Q3 ahead of plan; in its entry zone."
+  },
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-02",
+   "sym": "BANKINDIA",
+   "side": "Buy",
+   "lots": 11,
+   "qty": 57200,
+   "price": 170.94,
+   "how": "market at open",
+   "reason": "About two-thirds size: just became a leader (rank 20). Profit +25%, loans +21%, NPAs falling; in its entry zone."
+  },
+  {
+   "date": "2026-12-21",
+   "id": "2026-12-19-01",
+   "sym": "ANGELONE",
+   "side": "Buy",
+   "lots": 11,
+   "qty": 27500,
+   "price": 398.05,
+   "how": "market at open",
+   "reason": "Full position. Leader (rank 5), in its entry zone, long build-up; fundamentals upgraded to Focus on Nov orders +25% YoY."
+  }
+ ],
  "orders": [
   {
    "id": "2026-12-19-09",
@@ -57,7 +225,7 @@
    "stop": 9990.8,
    "expires": null,
    "reason": "Under half size: rank 1 leader with Focus fundamentals (revenue +57%, profit +82%), but very stretched (RSI 79).",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 12020"
   },
   {
    "id": "2026-12-19-07",
@@ -83,7 +251,7 @@
    "stop": 3780.55,
    "expires": null,
    "reason": "Half size: Focus fundamentals (PAT +45%, 69% margin), but stretched and recent short build-up.",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 4341"
   },
   {
    "id": "2026-12-19-05",
@@ -109,7 +277,7 @@
    "stop": 2059.2,
    "expires": null,
    "reason": "Half size: Focus fundamentals (order book +45%), healthy chart with long build-up, but stretched above its 20-day average.",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 2315"
   },
   {
    "id": "2026-12-19-03",
@@ -122,7 +290,7 @@
    "stop": 636.1,
    "expires": null,
    "reason": "About two-thirds size: just became a leader (rank 18). Revenue +31%, same-store sales +20%, festive Q3 ahead of plan; in its entry zone.",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 725"
   },
   {
    "id": "2026-12-19-02",
@@ -135,7 +303,7 @@
    "stop": 155.15,
    "expires": null,
    "reason": "About two-thirds size: just became a leader (rank 20). Profit +25%, loans +21%, NPAs falling; in its entry zone.",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 170.94"
   },
   {
    "id": "2026-12-19-01",
@@ -148,7 +316,7 @@
    "stop": 348.9,
    "expires": null,
    "reason": "Full position. Leader (rank 5), in its entry zone, long build-up; fundamentals upgraded to Focus on Nov orders +25% YoY.",
-   "status": "pending"
+   "status": "filled 2026-12-21 at 398.05"
   }
  ],
  "rules": [

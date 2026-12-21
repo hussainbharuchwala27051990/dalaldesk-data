@@ -90,6 +90,70 @@
    "type": "market",
    "stop": 1158.2,
    "reason": "Shortlist rank 8, health green; stop ₹1158.2."
+  },
+  {
+   "id": "2026-12-21-01",
+   "placed": "2026-12-21",
+   "sym": "DIVISLAB",
+   "side": "stop",
+   "stop": 12027.6,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-02",
+   "placed": "2026-12-21",
+   "sym": "MOTILALOFS",
+   "side": "stop",
+   "stop": 1185.45,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-03",
+   "placed": "2026-12-21",
+   "sym": "LAURUSLABS",
+   "side": "stop",
+   "stop": 2578.05,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-04",
+   "placed": "2026-12-21",
+   "sym": "ANGELONE",
+   "side": "stop",
+   "stop": 364.2,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-05",
+   "placed": "2026-12-21",
+   "sym": "GLENMARK",
+   "side": "stop",
+   "stop": 2993.35,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-06",
+   "placed": "2026-12-21",
+   "sym": "FORCEMOT",
+   "side": "stop",
+   "stop": 23307.35,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-07",
+   "placed": "2026-12-21",
+   "sym": "ATHERENERG",
+   "side": "stop",
+   "stop": 1980.85,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-21-08",
+   "placed": "2026-12-21",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "stop": 11128.2,
+   "reason": "Raise the stop to the trailing stop."
   }
  ],
  "log": [
@@ -97,6 +161,11 @@
    "date": "2026-12-18",
    "title": "Orders",
    "text": "Buy NAVINFLUOR 9 lots, stop ₹9990.8; Buy FORCEMOT 13 lots, stop ₹20864.3; Buy ATHERENERG 10 lots, stop ₹1834.25; Buy LAURUSLABS 10 lots, stop ₹2393.7; Buy ANGELONE 11 lots, stop ₹348.9; Buy DIVISLAB 10 lots, stop ₹11177.55; Buy GLENMARK 7 lots, stop ₹2705.5; Buy MOTILALOFS 12 lots, stop ₹1158.2."
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Orders",
+   "text": "Stop DIVISLAB to ₹12027.6; Stop MOTILALOFS to ₹1185.45; Stop LAURUSLABS to ₹2578.05; Stop ANGELONE to ₹364.2; Stop GLENMARK to ₹2993.35; Stop FORCEMOT to ₹23307.35; Stop ATHERENERG to ₹1980.85; Stop NAVINFLUOR to ₹11128.2."
   }
  ],
  "name": "Focus rules (technicals only)",
