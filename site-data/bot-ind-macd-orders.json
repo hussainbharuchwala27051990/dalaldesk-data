@@ -68,6 +68,26 @@
    "type": "market",
    "stop": 1850.2,
    "reason": "Signal at the 2026-12-21 close (score 73); stop 2 ATR below at ₹1850.2."
+  },
+  {
+   "id": "2026-12-22-01",
+   "placed": "2026-12-22",
+   "sym": "KFINTECH",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-22 close."
+  },
+  {
+   "id": "2026-12-22-02",
+   "placed": "2026-12-22",
+   "sym": "TITAN",
+   "side": "buy",
+   "lots": 11,
+   "lot": 175,
+   "type": "market",
+   "stop": 4571.7,
+   "reason": "Signal at the 2026-12-22 close (score 33); stop 2 ATR below at ₹4571.7."
   }
  ],
  "log": [
@@ -80,6 +100,11 @@
    "date": "2026-12-21",
    "title": "Orders",
    "text": "Buy BSE 11 lots, stop ₹4019.05; Buy AUROPHARMA 9 lots, stop ₹1850.2."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Orders",
+   "text": "Sell KFINTECH all; Buy TITAN 11 lots, stop ₹4571.7."
   }
  ],
  "name": "MACD momentum in uptrend",

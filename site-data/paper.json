@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T15:38:31Z",
- "asOf": "2026-12-21",
+ "generated": "2026-12-22T14:19:08Z",
+ "asOf": "2026-12-22",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
  "capital": 100000000,
@@ -11,20 +11,20 @@
   "SMALLCAP": "Nifty Smallcap 100"
  },
  "summary": {
-  "nav": 98778613,
-  "retPct": -1.22,
-  "pnl": -1221387,
-  "NIFTY": -0.65,
-  "MIDCAP": -1.29,
-  "SMALLCAP": -0.91,
-  "maxDrawdownPct": -1.22,
-  "exposure": 41667515,
-  "exposurePct": 42.18,
-  "cash": 57111098,
-  "openRiskToStops": 3903805,
-  "sessions": 1,
+  "nav": 98598506,
+  "retPct": -1.4,
+  "pnl": -1401494,
+  "NIFTY": -1.02,
+  "MIDCAP": -1.91,
+  "SMALLCAP": -2.05,
+  "maxDrawdownPct": -1.4,
+  "exposure": 48030078,
+  "exposurePct": 48.71,
+  "cash": 50568428,
+  "openRiskToStops": 3122979,
+  "sessions": 2,
   "realized": 0,
-  "costs": 21434,
+  "costs": 24703,
   "closedTrades": 0,
   "winRatePct": null
  },
@@ -37,22 +37,46 @@
    "MIDCAP": -1.29,
    "SMALLCAP": -0.91,
    "ret": -1.22
+  },
+  {
+   "date": "2026-12-22",
+   "nav": 98598506,
+   "exposure": 48030078,
+   "NIFTY": -1.02,
+   "MIDCAP": -1.91,
+   "SMALLCAP": -2.05,
+   "ret": -1.4
   }
  ],
  "positions": [
+  {
+   "sym": "KALYANKJIL",
+   "lots": 15,
+   "lot": 1350,
+   "qty": 20250,
+   "avg": 709.6,
+   "last": 701,
+   "value": 14195250,
+   "weightPct": 14.4,
+   "pnl": -174150,
+   "retPct": -1.21,
+   "stop": 639.1,
+   "riskToStop": 1253475,
+   "opened": "2026-12-21"
+  },
   {
    "sym": "ANGELONE",
    "lots": 11,
    "lot": 2500,
    "qty": 27500,
    "avg": 398.05,
-   "last": 397.4,
-   "value": 10928500,
-   "weightPct": 11.06,
-   "pnl": -17875,
-   "retPct": -0.16,
-   "stop": 348.9,
-   "riskToStop": 1333750,
+   "last": 378.3,
+   "value": 10403250,
+   "weightPct": 10.55,
+   "pnl": -543125,
+   "retPct": -4.96,
+   "stop": 364.2,
+   "riskToStop": 387750,
    "opened": "2026-12-21"
   },
   {
@@ -61,28 +85,13 @@
    "lot": 5200,
    "qty": 57200,
    "avg": 170.94,
-   "last": 160.8,
-   "value": 9197760,
-   "weightPct": 9.31,
-   "pnl": -580008,
-   "retPct": -5.93,
+   "last": 162.8,
+   "value": 9312160,
+   "weightPct": 9.44,
+   "pnl": -465608,
+   "retPct": -4.76,
    "stop": 155.15,
-   "riskToStop": 323180,
-   "opened": "2026-12-21"
-  },
-  {
-   "sym": "KALYANKJIL",
-   "lots": 8,
-   "lot": 1350,
-   "qty": 10800,
-   "avg": 725,
-   "last": 684.35,
-   "value": 7390980,
-   "weightPct": 7.48,
-   "pnl": -439020,
-   "retPct": -5.61,
-   "stop": 636.1,
-   "riskToStop": 521100,
+   "riskToStop": 437580,
    "opened": "2026-12-21"
   },
   {
@@ -91,13 +100,13 @@
    "lot": 475,
    "qty": 2375,
    "avg": 2315,
-   "last": 2309,
-   "value": 5483875,
-   "weightPct": 5.55,
-   "pnl": -14250,
-   "retPct": -0.26,
-   "stop": 2059.2,
-   "riskToStop": 593275,
+   "last": 2309.7,
+   "value": 5485538,
+   "weightPct": 5.56,
+   "pnl": -12588,
+   "retPct": -0.23,
+   "stop": 2122.25,
+   "riskToStop": 445194,
    "opened": "2026-12-21"
   },
   {
@@ -106,13 +115,13 @@
    "lot": 200,
    "qty": 1200,
    "avg": 4341,
-   "last": 4288,
-   "value": 5145600,
-   "weightPct": 5.21,
-   "pnl": -63600,
-   "retPct": -1.22,
-   "stop": 3780.55,
-   "riskToStop": 608940,
+   "last": 4285.9,
+   "value": 5143080,
+   "weightPct": 5.22,
+   "pnl": -66120,
+   "retPct": -1.27,
+   "stop": 3913.7,
+   "riskToStop": 446640,
    "opened": "2026-12-21"
   },
   {
@@ -121,18 +130,29 @@
    "lot": 75,
    "qty": 300,
    "avg": 12020,
-   "last": 11736,
-   "value": 3520800,
-   "weightPct": 3.56,
-   "pnl": -85200,
-   "retPct": -2.36,
-   "stop": 9990.8,
-   "riskToStop": 523560,
+   "last": 11636,
+   "value": 3490800,
+   "weightPct": 3.54,
+   "pnl": -115200,
+   "retPct": -3.19,
+   "stop": 11128.2,
+   "riskToStop": 152340,
    "opened": "2026-12-21"
   }
  ],
  "closed": [],
  "fills": [
+  {
+   "date": "2026-12-22",
+   "id": "2026-12-21-06",
+   "sym": "KALYANKJIL",
+   "side": "Buy",
+   "lots": 7,
+   "qty": 9450,
+   "price": 692,
+   "how": "market at open",
+   "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered."
+  },
   {
    "date": "2026-12-21",
    "id": "2026-12-19-08",
@@ -212,7 +232,7 @@
    "stop": 639.1,
    "expires": null,
    "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered.",
-   "status": "pending"
+   "status": "filled 2026-12-22 at 692"
   },
   {
    "id": "2026-12-21-05",
@@ -224,7 +244,7 @@
    "stop": 11128.2,
    "expires": null,
    "reason": "Raise stop from ₹9990.8 to the trailing stop ₹11128.2 (close ₹11736).",
-   "status": "pending"
+   "status": "applied 2026-12-22"
   },
   {
    "id": "2026-12-21-04",
@@ -236,7 +256,7 @@
    "stop": 3913.7,
    "expires": null,
    "reason": "Raise stop from ₹3780.55 to the trailing stop ₹3913.7 (close ₹4288).",
-   "status": "pending"
+   "status": "applied 2026-12-22"
   },
   {
    "id": "2026-12-21-03",
@@ -248,7 +268,7 @@
    "stop": 2122.25,
    "expires": null,
    "reason": "Raise stop from ₹2059.2 to the trailing stop ₹2122.25 (close ₹2309).",
-   "status": "pending"
+   "status": "applied 2026-12-22"
   },
   {
    "id": "2026-12-21-02",
@@ -260,7 +280,7 @@
    "stop": 639.1,
    "expires": null,
    "reason": "Raise stop from ₹636.1 to the trailing stop ₹639.1 (close ₹684.35).",
-   "status": "pending"
+   "status": "applied 2026-12-22"
   },
   {
    "id": "2026-12-21-01",
@@ -272,7 +292,7 @@
    "stop": 364.2,
    "expires": null,
    "reason": "Raise stop from ₹348.9 to the trailing stop ₹364.2 (close ₹397.4).",
-   "status": "pending"
+   "status": "applied 2026-12-22"
   },
   {
    "id": "2026-12-19-09",

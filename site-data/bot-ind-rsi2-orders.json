@@ -121,6 +121,17 @@
    "type": "market",
    "stop": 4012.7,
    "reason": "Signal at the 2026-12-21 close (score -30); stop 2 ATR below at ₹4012.7."
+  },
+  {
+   "id": "2026-12-22-01",
+   "placed": "2026-12-22",
+   "sym": "ETERNAL",
+   "side": "buy",
+   "lots": 10,
+   "lot": 2425,
+   "type": "market",
+   "stop": 378.7,
+   "reason": "Signal at the 2026-12-22 close (score 46); stop 2 ATR below at ₹378.7."
   }
  ],
  "log": [
@@ -133,6 +144,11 @@
    "date": "2026-12-21",
    "title": "Orders",
    "text": "Sell TITAN all; Buy BHARATFORG 10 lots, stop ₹1770.8; Buy MOTHERSON 9 lots, stop ₹153.95; Buy TVSMOTOR 13 lots, stop ₹4012.7."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Orders",
+   "text": "Buy ETERNAL 10 lots, stop ₹378.7."
   }
  ],
  "name": "RSI(2) pullback in uptrend",

@@ -112,6 +112,17 @@
    "type": "market",
    "stop": 209.25,
    "reason": "Signal at the 2026-12-21 close (score 28); stop 2 ATR below at ₹209.25."
+  },
+  {
+   "id": "2026-12-22-01",
+   "placed": "2026-12-22",
+   "sym": "LAURUSLABS",
+   "side": "buy",
+   "lots": 8,
+   "lot": 425,
+   "type": "market",
+   "stop": 2682,
+   "reason": "Signal at the 2026-12-22 close (score 76); stop 2 ATR below at ₹2682."
   }
  ],
  "log": [
@@ -124,6 +135,11 @@
    "date": "2026-12-21",
    "title": "Orders",
    "text": "Buy HAL 11 lots, stop ₹5456.7; Buy CROMPTON 20 lots, stop ₹209.25."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Orders",
+   "text": "Buy LAURUSLABS 8 lots, stop ₹2682."
   }
  ],
  "name": "20-day breakout + volume",
