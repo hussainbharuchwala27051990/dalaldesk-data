@@ -171,6 +171,42 @@
    "type": "market",
    "stop": 639.1,
    "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered."
+  },
+  {
+   "id": "2026-12-22-01",
+   "placed": "2026-12-22",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "lot": 1350,
+   "stop": 641.4,
+   "reason": "Raise stop from ₹639.1 to the trailing stop ₹641.4 (close ₹701)."
+  },
+  {
+   "id": "2026-12-22-02",
+   "placed": "2026-12-22",
+   "sym": "BANKINDIA",
+   "side": "stop",
+   "lot": 5200,
+   "stop": 162.5,
+   "reason": "Raise stop from ₹155.15 to the trailing stop ₹162.5 (close ₹162.8)."
+  },
+  {
+   "id": "2026-12-22-03",
+   "placed": "2026-12-22",
+   "sym": "COFORGE",
+   "side": "stop",
+   "lot": 475,
+   "stop": 2124.85,
+   "reason": "Raise stop from ₹2122.25 to the trailing stop ₹2124.85 (close ₹2309.7)."
+  },
+  {
+   "id": "2026-12-22-04",
+   "placed": "2026-12-22",
+   "sym": "BSE",
+   "side": "stop",
+   "lot": 200,
+   "stop": 3927.65,
+   "reason": "Raise stop from ₹3913.7 to the trailing stop ₹3927.65 (close ₹4285.9)."
   }
  ],
  "log": [
@@ -183,6 +219,11 @@
    "date": "2026-12-21",
    "title": "Stops up, topping up Kalyan",
    "text": "Day 1: all six buys filled at the open; the book is down 1.22% vs NIFTY −0.65%, Midcap −1.29% and Smallcap −0.91%, and behind the best strategy portfolio (Supertrend, +0.12%) and the technicals-only Focus rules (−0.14%). Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels (BANKINDIA stays at ₹155.15 because its trail ₹162.2 is above its ₹160.8 close). KALYANKJIL pulled back to its 20-day average with an add signal, so I am topping it up from 8 to 15 lots at the next open, which takes invested exposure to about 49%. No new names: the other shortlisted and emerging leaders (KOTAKBANK, MCX, TECHM, HAL, 360ONE) have no Focus verdict yet, and the three dip-buy limits stay — note that when a limit fills, the engine resets that stock’s stop to the older initial stop, so I will re-raise it the same evening."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Stops up, no new names",
+   "text": "Day 2: the book is −1.40% vs NIFTY −1.02%, Midcap −1.91% and Smallcap −2.05%, behind the best strategy portfolio (Focus rules, +0.27%); the Kalyan top-up filled at ₹692 and exposure is 48.7%, or about 65% counting the three dip-buy limits, inside the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels (KALYANKJIL ₹641.4, BANKINDIA ₹162.5, COFORGE ₹2124.85, BSE ₹3927.65), which puts BANKINDIA’s stop just 0.2% under its close. ANGELONE has an add signal and a Focus verdict, but I am not averaging up a position that is −5% with futures showing short build-up on 3 of 5 days; I’ll add only once it reclaims its 20-day average. No new entries: every other leader is either Watch on fundamentals or has no thesis yet."
   }
  ],
  "changes": [
