@@ -132,6 +132,42 @@
    "type": "market",
    "stop": 378.7,
    "reason": "Signal at the 2026-12-22 close (score 46); stop 2 ATR below at ₹378.7."
+  },
+  {
+   "id": "2026-12-23-01",
+   "placed": "2026-12-23",
+   "sym": "ETERNAL",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-23 close."
+  },
+  {
+   "id": "2026-12-23-02",
+   "placed": "2026-12-23",
+   "sym": "PRESTIGE",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-23 close."
+  },
+  {
+   "id": "2026-12-23-03",
+   "placed": "2026-12-23",
+   "sym": "RADICO",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-23 close."
+  },
+  {
+   "id": "2026-12-23-04",
+   "placed": "2026-12-23",
+   "sym": "ADANIPORTS",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-23 close."
   }
  ],
  "log": [
@@ -149,6 +185,11 @@
    "date": "2026-12-22",
    "title": "Orders",
    "text": "Buy ETERNAL 10 lots, stop ₹378.7."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Orders",
+   "text": "Sell ETERNAL all; Sell PRESTIGE all; Sell RADICO all; Sell ADANIPORTS all."
   }
  ],
  "name": "RSI(2) pullback in uptrend",

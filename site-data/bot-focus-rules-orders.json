@@ -195,6 +195,46 @@
    "lots": "all",
    "type": "market",
    "reason": "Market regime Neutral: cut exposure to 0.75× capital, weakest rank first."
+  },
+  {
+   "id": "2026-12-23-01",
+   "placed": "2026-12-23",
+   "sym": "LAURUSLABS",
+   "side": "stop",
+   "stop": 2618.55,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-23-02",
+   "placed": "2026-12-23",
+   "sym": "MOTILALOFS",
+   "side": "stop",
+   "stop": 1190.3,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-23-03",
+   "placed": "2026-12-23",
+   "sym": "GLENMARK",
+   "side": "stop",
+   "stop": 3047.15,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-23-04",
+   "placed": "2026-12-23",
+   "sym": "FORCEMOT",
+   "side": "stop",
+   "stop": 23962.35,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-23-05",
+   "placed": "2026-12-23",
+   "sym": "ATHERENERG",
+   "side": "stop",
+   "stop": 1981.5,
+   "reason": "Raise the stop to the trailing stop."
   }
  ],
  "log": [
@@ -212,6 +252,11 @@
    "date": "2026-12-22",
    "title": "Orders",
    "text": "Stop LAURUSLABS to ₹2593; Stop MOTILALOFS to ₹1186.3; Stop GLENMARK to ₹3036.15; Stop FORCEMOT to ₹23577.5; Sell ANGELONE all."
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Orders",
+   "text": "Stop LAURUSLABS to ₹2618.55; Stop MOTILALOFS to ₹1190.3; Stop GLENMARK to ₹3047.15; Stop FORCEMOT to ₹23962.35; Stop ATHERENERG to ₹1981.5."
   }
  ],
  "name": "Focus rules (technicals only)",

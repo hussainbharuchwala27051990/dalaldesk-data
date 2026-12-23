@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22T15:38:31Z",
- "asOf": "2026-12-22",
+ "generated": "2026-12-23T14:20:01Z",
+ "asOf": "2026-12-23",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
  "capital": 100000000,
@@ -11,22 +11,22 @@
   "SMALLCAP": "Nifty Smallcap 100"
  },
  "summary": {
-  "nav": 98598506,
-  "retPct": -1.4,
-  "pnl": -1401494,
-  "NIFTY": -1.02,
-  "MIDCAP": -1.91,
-  "SMALLCAP": -2.05,
+  "nav": 98920176,
+  "retPct": -1.08,
+  "pnl": -1079824,
+  "NIFTY": -0.79,
+  "MIDCAP": -1.62,
+  "SMALLCAP": -0.86,
   "maxDrawdownPct": -1.4,
-  "exposure": 48030078,
-  "exposurePct": 48.71,
-  "cash": 50568428,
-  "openRiskToStops": 3122979,
-  "sessions": 2,
-  "realized": 0,
-  "costs": 24703,
-  "closedTrades": 0,
-  "winRatePct": null
+  "exposure": 39061395,
+  "exposurePct": 39.49,
+  "cash": 59858781,
+  "openRiskToStops": 2959386,
+  "sessions": 3,
+  "realized": -482768,
+  "costs": 29351,
+  "closedTrades": 1,
+  "winRatePct": 0
  },
  "nav": [
   {
@@ -46,6 +46,15 @@
    "MIDCAP": -1.91,
    "SMALLCAP": -2.05,
    "ret": -1.4
+  },
+  {
+   "date": "2026-12-23",
+   "nav": 98920176,
+   "exposure": 39061395,
+   "NIFTY": -0.79,
+   "MIDCAP": -1.62,
+   "SMALLCAP": -0.86,
+   "ret": -1.08
   }
  ],
  "positions": [
@@ -55,13 +64,13 @@
    "lot": 1350,
    "qty": 20250,
    "avg": 709.6,
-   "last": 701,
-   "value": 14195250,
-   "weightPct": 14.4,
-   "pnl": -174150,
-   "retPct": -1.21,
-   "stop": 639.1,
-   "riskToStop": 1253475,
+   "last": 715.9,
+   "value": 14496975,
+   "weightPct": 14.66,
+   "pnl": 127575,
+   "retPct": 0.89,
+   "stop": 641.4,
+   "riskToStop": 1508625,
    "opened": "2026-12-21"
   },
   {
@@ -70,28 +79,13 @@
    "lot": 2500,
    "qty": 27500,
    "avg": 398.05,
-   "last": 378.3,
-   "value": 10403250,
-   "weightPct": 10.55,
-   "pnl": -543125,
-   "retPct": -4.96,
+   "last": 379,
+   "value": 10422500,
+   "weightPct": 10.54,
+   "pnl": -523875,
+   "retPct": -4.79,
    "stop": 364.2,
-   "riskToStop": 387750,
-   "opened": "2026-12-21"
-  },
-  {
-   "sym": "BANKINDIA",
-   "lots": 11,
-   "lot": 5200,
-   "qty": 57200,
-   "avg": 170.94,
-   "last": 162.8,
-   "value": 9312160,
-   "weightPct": 9.44,
-   "pnl": -465608,
-   "retPct": -4.76,
-   "stop": 155.15,
-   "riskToStop": 437580,
+   "riskToStop": 407000,
    "opened": "2026-12-21"
   },
   {
@@ -100,13 +94,13 @@
    "lot": 475,
    "qty": 2375,
    "avg": 2315,
-   "last": 2309.7,
-   "value": 5485538,
-   "weightPct": 5.56,
-   "pnl": -12588,
-   "retPct": -0.23,
-   "stop": 2122.25,
-   "riskToStop": 445194,
+   "last": 2288,
+   "value": 5434000,
+   "weightPct": 5.49,
+   "pnl": -64125,
+   "retPct": -1.17,
+   "stop": 2124.85,
+   "riskToStop": 387481,
    "opened": "2026-12-21"
   },
   {
@@ -115,13 +109,13 @@
    "lot": 200,
    "qty": 1200,
    "avg": 4341,
-   "last": 4285.9,
-   "value": 5143080,
-   "weightPct": 5.22,
-   "pnl": -66120,
-   "retPct": -1.27,
-   "stop": 3913.7,
-   "riskToStop": 446640,
+   "last": 4312.1,
+   "value": 5174520,
+   "weightPct": 5.23,
+   "pnl": -34680,
+   "retPct": -0.67,
+   "stop": 3927.65,
+   "riskToStop": 461340,
    "opened": "2026-12-21"
   },
   {
@@ -130,18 +124,43 @@
    "lot": 75,
    "qty": 300,
    "avg": 12020,
-   "last": 11636,
-   "value": 3490800,
-   "weightPct": 3.54,
-   "pnl": -115200,
-   "retPct": -3.19,
+   "last": 11778,
+   "value": 3533400,
+   "weightPct": 3.57,
+   "pnl": -72600,
+   "retPct": -2.01,
    "stop": 11128.2,
-   "riskToStop": 152340,
+   "riskToStop": 194940,
    "opened": "2026-12-21"
   }
  ],
- "closed": [],
+ "closed": [
+  {
+   "sym": "BANKINDIA",
+   "opened": "2026-12-21",
+   "closed": "2026-12-23",
+   "lots": 11,
+   "qty": 57200,
+   "entry": 170.94,
+   "exit": 162.5,
+   "pnl": -492304,
+   "retPct": -4.94,
+   "how": "stop ₹162.5",
+   "reason": "Protective stop hit"
+  }
+ ],
  "fills": [
+  {
+   "date": "2026-12-23",
+   "id": null,
+   "sym": "BANKINDIA",
+   "side": "Sell",
+   "lots": 11,
+   "qty": 57200,
+   "price": 162.5,
+   "how": "stop ₹162.5",
+   "reason": "Protective stop hit"
+  },
   {
    "date": "2026-12-22",
    "id": "2026-12-21-06",
@@ -231,7 +250,7 @@
    "stop": 3927.65,
    "expires": null,
    "reason": "Raise stop from ₹3913.7 to the trailing stop ₹3927.65 (close ₹4285.9).",
-   "status": "pending"
+   "status": "applied 2026-12-23"
   },
   {
    "id": "2026-12-22-03",
@@ -243,7 +262,7 @@
    "stop": 2124.85,
    "expires": null,
    "reason": "Raise stop from ₹2122.25 to the trailing stop ₹2124.85 (close ₹2309.7).",
-   "status": "pending"
+   "status": "applied 2026-12-23"
   },
   {
    "id": "2026-12-22-02",
@@ -255,7 +274,7 @@
    "stop": 162.5,
    "expires": null,
    "reason": "Raise stop from ₹155.15 to the trailing stop ₹162.5 (close ₹162.8).",
-   "status": "pending"
+   "status": "applied 2026-12-23"
   },
   {
    "id": "2026-12-22-01",
@@ -267,7 +286,7 @@
    "stop": 641.4,
    "expires": null,
    "reason": "Raise stop from ₹639.1 to the trailing stop ₹641.4 (close ₹701).",
-   "status": "pending"
+   "status": "applied 2026-12-23"
   },
   {
    "id": "2026-12-21-06",
