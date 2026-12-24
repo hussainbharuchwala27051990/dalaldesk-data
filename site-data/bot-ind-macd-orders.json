@@ -128,6 +128,24 @@
    "type": "market",
    "stop": 855.05,
    "reason": "Signal at the 2026-12-23 close (score 52); stop 2 ATR below at ₹855.05."
+  },
+  {
+   "id": "2026-12-24-01",
+   "placed": "2026-12-24",
+   "sym": "AUROPHARMA",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-24 close."
+  },
+  {
+   "id": "2026-12-24-02",
+   "placed": "2026-12-24",
+   "sym": "ANANDRATHI",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-24 close."
   }
  ],
  "log": [
@@ -150,6 +168,11 @@
    "date": "2026-12-23",
    "title": "Orders",
    "text": "Sell NESTLEIND all; Sell MAXHEALTH all; Buy LAURUSLABS 8 lots, stop ₹2706.15; Buy FORTIS 14 lots, stop ₹855.05."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Orders",
+   "text": "Sell AUROPHARMA all; Sell ANANDRATHI all."
   }
  ],
  "name": "MACD momentum in uptrend",

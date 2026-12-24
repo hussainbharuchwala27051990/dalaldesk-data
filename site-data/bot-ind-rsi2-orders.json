@@ -168,6 +168,61 @@
    "lots": "all",
    "type": "market",
    "reason": "Exit rule triggered at the 2026-12-23 close."
+  },
+  {
+   "id": "2026-12-24-01",
+   "placed": "2026-12-24",
+   "sym": "BIOCON",
+   "side": "buy",
+   "lots": 9,
+   "lot": 2500,
+   "type": "market",
+   "stop": 398.45,
+   "reason": "Signal at the 2026-12-24 close (score 54); stop 2 ATR below at ₹398.45."
+  },
+  {
+   "id": "2026-12-24-02",
+   "placed": "2026-12-24",
+   "sym": "APOLLOHOSP",
+   "side": "buy",
+   "lots": 8,
+   "lot": 125,
+   "type": "market",
+   "stop": 9099.25,
+   "reason": "Signal at the 2026-12-24 close (score 33); stop 2 ATR below at ₹9099.25."
+  },
+  {
+   "id": "2026-12-24-03",
+   "placed": "2026-12-24",
+   "sym": "HDFCBANK",
+   "side": "buy",
+   "lots": 17,
+   "lot": 650,
+   "type": "market",
+   "stop": 827.2,
+   "reason": "Signal at the 2026-12-24 close (score 30); stop 2 ATR below at ₹827.2."
+  },
+  {
+   "id": "2026-12-24-04",
+   "placed": "2026-12-24",
+   "sym": "MAXHEALTH",
+   "side": "buy",
+   "lots": 17,
+   "lot": 525,
+   "type": "market",
+   "stop": 1033.7,
+   "reason": "Signal at the 2026-12-24 close (score 25); stop 2 ATR below at ₹1033.7."
+  },
+  {
+   "id": "2026-12-24-05",
+   "placed": "2026-12-24",
+   "sym": "COFORGE",
+   "side": "buy",
+   "lots": 9,
+   "lot": 475,
+   "type": "market",
+   "stop": 2033.7,
+   "reason": "Signal at the 2026-12-24 close (score 22); stop 2 ATR below at ₹2033.7."
   }
  ],
  "log": [
@@ -190,6 +245,11 @@
    "date": "2026-12-23",
    "title": "Orders",
    "text": "Sell ETERNAL all; Sell PRESTIGE all; Sell RADICO all; Sell ADANIPORTS all."
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Orders",
+   "text": "Buy BIOCON 9 lots, stop ₹398.45; Buy APOLLOHOSP 8 lots, stop ₹9099.25; Buy HDFCBANK 17 lots, stop ₹827.2; Buy MAXHEALTH 17 lots, stop ₹1033.7; Buy COFORGE 9 lots, stop ₹2033.7."
   }
  ],
  "name": "RSI(2) pullback in uptrend",
