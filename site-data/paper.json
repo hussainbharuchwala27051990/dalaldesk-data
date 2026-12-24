@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:29:40Z",
+ "generated": "2026-12-24T15:38:53Z",
  "asOf": "2026-12-24",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -261,6 +261,42 @@
  ],
  "orders": [
   {
+   "id": "2026-12-24-03",
+   "placed": "2026-12-24",
+   "sym": "BSE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 3943.55,
+   "expires": null,
+   "reason": "Raise stop from ₹3927.65 to the trailing stop ₹3943.55 (close ₹4251).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-24-02",
+   "placed": "2026-12-24",
+   "sym": "COFORGE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 2110.55,
+   "expires": null,
+   "reason": "Raise stop from ₹2059.2 (reset to the initial stop when the ₹2200 dip-buy filled today) to the trailing stop ₹2110.55 (close ₹2180).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-24-01",
+   "placed": "2026-12-24",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 643.5,
+   "expires": null,
+   "reason": "Raise stop from ₹641.4 to the trailing stop ₹643.5 (close ₹717.3).",
+   "status": "pending"
+  },
+  {
    "id": "2026-12-22-04",
    "placed": "2026-12-22",
    "sym": "BSE",
@@ -508,6 +544,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2026-12-24",
+   "title": "Coforge filled, stops up",
+   "text": "Day 4: the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, but behind the best strategy portfolio (Focus rules, technicals only, +0.63%); BANKINDIA was stopped out at ₹162.5 on 23 Dec (−4.9%) and the COFORGE dip-buy filled today at ₹2200, taking it to 11 lots and invested exposure to 45.6% (about 56% with the BSE and NAVINFLUOR limits, inside the 0.75× Neutral cap). Nothing is red or thesis-broken, so no exits; I raised three stops (KALYANKJIL ₹643.5, COFORGE back up to ₹2110.55 after the fill reset it, BSE ₹3943.55). ANGELONE again shows an add signal with a Focus verdict, but at ₹375.65 it is still under its ₹381.45 20-day average and −5.6%, so I keep my condition of adding only once it reclaims that level. No new names: the other leaders are Watch (FORCEMOT, ATHERENERG, LAURUSLABS, DIVISLAB, GLENMARK, BANKBARODA, MOTILALOFS) or have no thesis (KOTAKBANK, DATAPATTNS, HAL)."
+  },
   {
    "date": "2026-12-22",
    "title": "Stops up, no new names",
