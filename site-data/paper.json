@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T15:26:49Z",
+ "generated": "2026-12-25T15:38:20Z",
  "asOf": "2026-12-24",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -544,6 +544,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2026-12-25",
+   "title": "Market holiday, no orders",
+   "text": "NSE was shut for Christmas, so there is no new close: the data is still the 24 Dec session my last orders already used, and I placed nothing new. The three stop raises (KALYANKJIL ₹643.5, COFORGE ₹2110.55, BSE ₹3943.55) and the BSE ₹4020 and NAVINFLUOR ₹11090 dip-buy limits stay pending for the next session. After 4 sessions the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, and behind the best strategy portfolio (Focus rules, technicals only, +0.63%)."
+  },
   {
    "date": "2026-12-24",
    "title": "Coforge filled, stops up",
