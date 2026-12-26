@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-19T04:12:04Z",
- "reviewedFor": "2026-12-18",
+ "generated": "2026-12-26T04:13:34Z",
+ "reviewedFor": "2026-12-24",
  "note": "Figures gathered from public reports. Verify before trading.",
  "items": {
   "COFORGE": {
    "verdict": "Focus",
-   "summary": "Strong Q2: a record 8 large deals, 12-month order book up 45%, margin guidance raised. Part of the growth is from the Encora acquisition, and borrowings and the P/E (about 81×) are high.",
+   "summary": "Strong Q2: a record 8 large deals, 12-month order book up 45%, margin guidance raised. Part of the growth is from Encora; borrowings, the P/E and a possible Advent stake sale (up to 10%, reported 26 Nov) are the overhangs.",
    "points": [
-    "Q2 FY27 revenue +53.6% YoY to ₹6,171 Cr; organic constant-currency +3.8% QoQ",
-    "Net profit +56.5% YoY to ₹588 Cr; EBITDA margin 20.6% (+168 bps)",
+    "Q2 FY27 revenue +53.6% YoY to ₹6,171 Cr; net profit +56.5% to ₹588 Cr; organic constant-currency +3.8% QoQ",
     "12-month executable order book +45% YoY to about $2.38B",
     "FY27 EBIT margin guidance raised to 16% from 15.5%",
-    "Borrowings ₹5,602 Cr (Sep 2026) vs ₹244 Cr (Mar 2026), after Encora"
+    "Borrowings ₹5,602 Cr (Sep 2026) vs ₹244 Cr (Mar 2026), after Encora",
+    "26 Nov 2026: reports that Advent-linked holders (~20%) may sell up to 10% via block deals after their lock-in ended 30 Nov; not confirmed"
    ],
    "breakers": [
     "Organic constant-currency growth below ~2% QoQ",
@@ -29,15 +29,15 @@
      "url": "https://www.investywise.com/coforge-financial-results-guidance-increase/"
     },
     {
-     "title": "Screener: Coforge",
-     "url": "https://www.screener.in/company/COFORGE/"
+     "title": "Kotak Neo: Coforge falls on Advent block-deal reports (26 Nov 2026)",
+     "url": "https://www.kotakneo.com/news/stocks/coforge-share-price-advent-international-block-deal-stake-sale-2026"
     },
     {
      "title": "PSU Connect: Coforge named Leader in Everest Group hi-tech report (16 Dec 2026)",
      "url": "https://www.psuconnect.in/corporate-news/coforge-named-leader-in-everest-group-hi-tech-report/69507"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "DIVISLAB": {
    "verdict": "Watch",
@@ -68,7 +68,7 @@
      "url": "https://www.screener.in/company/DIVISLAB/"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "LAURUSLABS": {
    "verdict": "Watch",
@@ -77,7 +77,8 @@
     "Q2 FY27 revenue +33% YoY to ₹2,206 Cr; net profit +126% to ₹441 Cr",
     "CDMO revenue +86% YoY to ₹875 Cr",
     "EBITDA margin 34.5% vs 26% a year ago",
-    "P/E about 141 vs peer median about 77"
+    "P/E about 141 vs peer median about 77",
+    "24 Dec 2026: all-time high ₹2,908.9, up about 168% in a year; no USFDA or block-deal news found"
    ],
    "breakers": [
     "CDMO growth slows or a key molecule is lost",
@@ -93,9 +94,13 @@
     {
      "title": "Screener: Laurus",
      "url": "https://www.screener.in/company/LAURUSLABS/"
+    },
+    {
+     "title": "MarketsMojo: Laurus Labs at 52-week high (24 Dec 2026)",
+     "url": "https://www.marketsmojo.com/news/laurus-labs-1002699"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "NAVINFLUOR": {
    "verdict": "Focus",
@@ -123,11 +128,11 @@
      "url": "https://www.screener.in/company/NAVINFLUOR/"
     },
     {
-     "title": "IndiaIPO: Navin Fluorine announces stock split (11 Dec 2026)",
-     "url": "https://www.indiaipo.in/news/detail/93-rally-in-2026-so-far-navin-fluorine-international-announces-stock-split-check-ratio-record-date-other-details"
+     "title": "Univest: Navin Fluorine 1:2 stock split (11 Dec 2026)",
+     "url": "https://univest.in/blogs/navin-fluorine-stock-split-1-2-ratio-record-date-shares-up-93-percent-in-2026"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "FORCEMOT": {
    "verdict": "Watch",
@@ -137,7 +142,7 @@
     "Net profit −16.6% YoY to ₹291 Cr (year-ago had a ₹85 Cr tax benefit)",
     "EBITDA margin 14.8% vs 17.4% a year ago",
     "Debt-free, cash ₹985 Cr; P/E about 31.5",
-    "Nov 2026 domestic wholesales 3,418 units (+24% YoY)"
+    "Nov 2026 sales 3,501 units (+21.4% YoY): domestic 3,418 (+23.6%), exports 83 (−29.7%)"
    ],
    "breakers": [
     "H2 margin stays below 15%",
@@ -155,11 +160,11 @@
      "url": "https://www.screener.in/company/FORCEMOT/"
     },
     {
-     "title": "Autocar Pro: Force Motors November domestic sales +24%",
-     "url": "https://www.autocarpro.in/news/force-motors-reports-24-percent-increase-in-november-domestic-sales-to-3418-units-136248"
+     "title": "Kotak Neo: Force Motors November sales, exports fall (2 Dec 2026)",
+     "url": "https://www.kotakneo.com/news/stocks/force-motors-shares-in-focus-sales-rise-in-november-on-domestic-growth-exports-fall"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "ANGELONE": {
    "verdict": "Focus",
@@ -190,7 +195,7 @@
      "url": "https://www.businesstoday.in/markets/stocks/story/angel-one-logs-highest-order-volume-in-25-months-as-commodity-turnover-hits-record-high-in-november-571523-2026-12-07"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "ATHERENERG": {
    "verdict": "Watch",
@@ -217,7 +222,7 @@
      "url": "https://inc42.com/buzz/ather-cracks-profitability-in-q2-but-can-it-sustain-the-momentum/"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "NYKAA": {
    "verdict": "Watch",
@@ -248,7 +253,7 @@
      "url": "https://yourstory.com/2026/12/nykaa-acquires-55-stake-in-deepika-padukones-startup-for-rs-404-crore"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "INDHOTEL": {
    "verdict": "Focus",
@@ -445,9 +450,13 @@
     {
      "title": "PSU Connect: Bank of Baroda raises deposit rates by up to 35 bps (Dec 2026)",
      "url": "https://www.psuconnect.in/bank-news/bank-of-baroda-increases-interest-rates-by-up-to-35-basis-points-on-select-retail-term-deposit-schemes"
+    },
+    {
+     "title": "India Blooms: Bank of Baroda raises term-deposit rates by up to 35 bps (15 Dec 2026)",
+     "url": "https://www.indiablooms.com/finance/bank-of-baroda-increases-interest-rates-by-up-to-35-basis-points-on-select-retail-term-deposit-schemes/details"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "GLENMARK": {
    "verdict": "Watch",
@@ -479,7 +488,7 @@
      "url": "https://www.multibagg.ai/market-pulse/articles/glenmark-isb-2001-clinical-data"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "MOTILALOFS": {
    "verdict": "Watch",
@@ -511,7 +520,7 @@
      "url": "https://www.sovrenn.com/knowledge/motilal-oswal-financial-services-q2-fy27-concall-rs-1-61-lakh-cr-amc-aum-outlook"
     }
    ],
-   "reviewed": "2026-12-19"
+   "reviewed": "2026-12-26"
   },
   "KALYANKJIL": {
    "verdict": "Focus",
@@ -544,6 +553,102 @@
     }
    ],
    "reviewed": "2026-12-19"
+  },
+  "KOTAKBANK": {
+   "verdict": "Focus",
+   "summary": "Q2 FY27 profit +29% on 25% loan growth, falling NPAs and lower credit cost, at a moderate ~23.6× P/E. Margin compression and the CEO change on 1 Jan 2027 are the things to watch.",
+   "points": [
+    "Q2 FY27 standalone PAT ₹4,212 Cr, +29.5% YoY; NII ₹8,459 Cr, +15.7%; fees +21%",
+    "NIM 4.31% vs 4.53% in Q1 and 4.54% a year ago (FCNR deposit mobilisation)",
+    "Net advances ₹5.77 lakh Cr, +25% YoY (19% ex-FCNR/KMIL); deposits +23% (13% ex-FCNR); CASA 38.2%",
+    "GNPA 1.04% / NNPA 0.24% vs 1.39% / 0.32% a year ago; credit cost 0.35% vs 0.79%",
+    "18 Dec 2026: RBI approval to hold up to 9.99% of IndusInd Bank; P/E about 23.6×, P/B 2.6, RoE 11.7%"
+   ],
+   "breakers": [
+    "NIM falls below about 4.2% or core (ex-FCNR) deposit growth stalls",
+    "Rocky CEO handover (Anup Saha from 1 Jan 2027) or more senior exits",
+    "Credit cost or slippages reverse from 0.35%"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Finology Ticker: Kotak Mahindra Bank Q2 FY27 results analysis",
+     "url": "https://ticker.finology.in/discover/market-update/kotak-mahindra-bank-q2-fy27-results-analysis"
+    },
+    {
+     "title": "Business Standard: RBI approves Anup Kumar Saha as MD & CEO (1 Oct 2026)",
+     "url": "https://www.business-standard.com/industry/banking/kotak-mahindra-bank-anup-kumar-saha-md-ceo-rbi-approval-126100100123_1.html"
+    },
+    {
+     "title": "Free Press Journal: RBI caps Kotak's IndusInd holding at 9.99% (19 Dec 2026)",
+     "url": "https://freepressjournal.in/business/rbi-paves-way-for-kotaks-stake-acquisition-in-indusind-bank-caps-holding-at-999"
+    }
+   ],
+   "reviewed": "2026-12-26"
+  },
+  "DATAPATTNS": {
+   "verdict": "Watch",
+   "summary": "Orders are strong (H1 inflow about 3×, L1 on the AMCA prototype tender), but Q2 revenue fell 57% and profit 55%. At about 101× earnings, the FY27 case rests entirely on H2 delivery.",
+   "points": [
+    "Q2 FY27 revenue ₹133 Cr (−56.7% YoY), PAT ₹22 Cr (−55%), EBITDA margin 23.6%",
+    "H1 FY27 revenue ₹249 Cr vs ₹407 Cr; H1 order inflow ₹1,046 Cr, about 3× last year",
+    "Order book about ₹1,742 Cr plus ₹956 Cr under negotiation",
+    "FY27 guidance kept at revenue +20–25% and margin 35–40% (H1 margin 25.2%)",
+    "About 101× trailing P/E; debt-free; promoter 42.4%, no pledge"
+   ],
+   "breakers": [
+    "Q3 FY27 shows no sharp revenue rebound",
+    "AMCA award slips or negotiated orders don't convert",
+    "Margins stay near 23–25% vs 35–40% guided"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Investywise: Data Patterns Q2 FY27 results and order book (6 Nov 2026)",
+     "url": "https://www.investywise.com/data-patterns-india-q2-fy27-financial-results-order-book-update/"
+    },
+    {
+     "title": "Upstox: Data Patterns positive H2 FY27 outlook (9 Nov 2026)",
+     "url": "https://upstox.com/news/market-news/stocks/data-patterns-shares-rally-8-on-positive-outlook-for-h2-fy-27-firm-sees-muted-q2-results/article-203204/"
+    },
+    {
+     "title": "Business Standard: order pipeline to drive gains for Data Patterns (23 Dec 2026)",
+     "url": "https://www.business-standard.com/markets/news/strong-order-pipeline-better-execution-to-drive-gains-for-data-patterns-126122301070_1.html"
+    }
+   ],
+   "reviewed": "2026-12-26"
+  },
+  "HAL": {
+   "verdict": "Focus",
+   "summary": "Steady mid-teens growth, an order book of about ₹2.55 lakh Cr, and the IAF's Tejas Mk1A clearance (18 Dec) removes the biggest execution overhang. Q2 margin missed and P/E has re-rated to about 41×.",
+   "points": [
+    "Q2 FY27 revenue ₹7,613 Cr, +14.9% YoY; consolidated PAT ₹1,936 Cr, +16%",
+    "Q2 operating EBITDA margin 22.8% (−66 bps YoY) vs FY27 guidance of 30–31%",
+    "Order book ₹2.54–2.55 lakh Cr (Mar 2026), +34% YoY; Tejas Mk1A is 40–45% of it",
+    "18 Dec 2026: IAF cleared Tejas Mk1A for induction, radar concessions to be closed by Mar 2027",
+    "Debt-free, about ₹47,449 Cr cash; P/E about 41× vs 33× at end-2025"
+   ],
+   "breakers": [
+    "Tejas deliveries slip past Jan 2027 or engine supply issues return",
+    "H2 margins fail to approach the 30–31% guidance",
+    "Price revision settles below provisional prices booked"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "CompoundingAI: HAL Q2 FY27 results analysis (12 Nov 2026)",
+     "url": "https://compoundingai.in/market-news/hal-q2-fy27-results-analysis"
+    },
+    {
+     "title": "Goodreturns: HAL hits 52-week high, brokerages bullish (21 Dec 2026)",
+     "url": "https://www.goodreturns.in/news/hal-share-price-new-52-week-high-jefferies-emkay-bullish-defence-psu-stock-hindustan-aeronautics-buy-1555489.html"
+    },
+    {
+     "title": "Univest: HAL jumps on Tejas Mk1A IAF clearance (21 Dec 2026)",
+     "url": "https://univest.in/blogs/hal-share-price-jumps-tejas-mk1a-iaf-clearance-brokerage-targets-21-december"
+    }
+   ],
+   "reviewed": "2026-12-26"
   }
  }
 }
