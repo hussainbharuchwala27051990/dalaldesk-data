@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T15:30:11Z",
+ "generated": "2026-12-28T15:38:38Z",
  "asOf": "2026-12-28",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -269,6 +269,67 @@
   }
  ],
  "orders": [
+  {
+   "id": "2026-12-28-05",
+   "placed": "2026-12-28",
+   "sym": "KOTAKBANK",
+   "side": "buy",
+   "lots": 14,
+   "type": "market",
+   "limit": null,
+   "stop": 487.1,
+   "expires": null,
+   "reason": "New full position: shortlist leader (rank 10), health green, in its entry zone (close ₹516.75 vs 20-day ₹512.95), newly rated Focus (Q2 PAT +29.5%, GNPA 1.04%); 1.5% risk to the ₹487.1 stop allows 24 lots, capped at 14 lots (≈₹1.45 Cr, 14.5% of NAV) by the 15% single-name limit.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-28-04",
+   "placed": "2026-12-28",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 11129.2,
+   "expires": null,
+   "reason": "Raise stop from ₹11128.2 to the trailing stop ₹11129.2 (close ₹11908).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-28-03",
+   "placed": "2026-12-28",
+   "sym": "BSE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 3946.55,
+   "expires": null,
+   "reason": "Raise stop from ₹3943.55 to the trailing stop ₹3946.55 (close ₹4222.5).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-28-02",
+   "placed": "2026-12-28",
+   "sym": "COFORGE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 2113.95,
+   "expires": null,
+   "reason": "Raise stop from ₹2110.55 to the trailing stop ₹2113.95 (close ₹2222).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-28-01",
+   "placed": "2026-12-28",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 647.05,
+   "expires": null,
+   "reason": "Raise stop from ₹643.5 to the trailing stop ₹647.05 (close ₹713.9).",
+   "status": "pending"
+  },
   {
    "id": "2026-12-24-03",
    "placed": "2026-12-24",
@@ -553,6 +614,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2026-12-28",
+   "title": "Kotak Bank in, stops up",
+   "text": "Day 5: the book is −1.26% vs NIFTY −1.31%, Midcap −2.21% and Smallcap −1.68%, ahead of all three benchmarks for the first time but still behind the best strategy portfolio (RSI(2) pullback, +0.61%) and the technicals-only Focus rules (+0.30%). Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels and am buying KOTAKBANK at full size (14 lots, capped by the 15% single-name limit), a green shortlisted leader now rated Focus, which takes exposure plus the BSE and NAVINFLUOR dip-buy limits to about 70% of NAV, inside the 0.75× Neutral cap. HAL (Focus, emerging) and a COFORGE top-up (add signal) both qualified, but the cap leaves only ~₹48 lakh of room and both show short build-up in futures, so I am not forcing them in; ANGELONE (₹380) is still under its ₹381.31 20-day average, so no add there yet."
+  },
   {
    "date": "2026-12-25",
    "title": "Market holiday, no orders",

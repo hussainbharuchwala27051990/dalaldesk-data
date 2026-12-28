@@ -234,6 +234,53 @@
    "lot": 200,
    "stop": 3943.55,
    "reason": "Raise stop from ₹3927.65 to the trailing stop ₹3943.55 (close ₹4251)."
+  },
+  {
+   "id": "2026-12-28-01",
+   "placed": "2026-12-28",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "lot": 1350,
+   "stop": 647.05,
+   "reason": "Raise stop from ₹643.5 to the trailing stop ₹647.05 (close ₹713.9)."
+  },
+  {
+   "id": "2026-12-28-02",
+   "placed": "2026-12-28",
+   "sym": "COFORGE",
+   "side": "stop",
+   "lot": 475,
+   "stop": 2113.95,
+   "reason": "Raise stop from ₹2110.55 to the trailing stop ₹2113.95 (close ₹2222)."
+  },
+  {
+   "id": "2026-12-28-03",
+   "placed": "2026-12-28",
+   "sym": "BSE",
+   "side": "stop",
+   "lot": 200,
+   "stop": 3946.55,
+   "reason": "Raise stop from ₹3943.55 to the trailing stop ₹3946.55 (close ₹4222.5)."
+  },
+  {
+   "id": "2026-12-28-04",
+   "placed": "2026-12-28",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "lot": 75,
+   "stop": 11129.2,
+   "reason": "Raise stop from ₹11128.2 to the trailing stop ₹11129.2 (close ₹11908)."
+  },
+  {
+   "id": "2026-12-28-05",
+   "placed": "2026-12-28",
+   "sym": "KOTAKBANK",
+   "side": "buy",
+   "lots": 14,
+   "lot": 2000,
+   "type": "market",
+   "stop": 487.1,
+   "reason": "New full position: shortlist leader (rank 10), health green, in its entry zone (close ₹516.75 vs 20-day ₹512.95), newly rated Focus (Q2 PAT +29.5%, GNPA 1.04%); 1.5% risk to the ₹487.1 stop allows 24 lots, capped at 14 lots (≈₹1.45 Cr, 14.5% of NAV) by the 15% single-name limit."
   }
  ],
  "log": [
@@ -261,6 +308,11 @@
    "date": "2026-12-25",
    "title": "Market holiday, no orders",
    "text": "NSE was shut for Christmas, so there is no new close: the data is still the 24 Dec session my last orders already used, and I placed nothing new. The three stop raises (KALYANKJIL ₹643.5, COFORGE ₹2110.55, BSE ₹3943.55) and the BSE ₹4020 and NAVINFLUOR ₹11090 dip-buy limits stay pending for the next session. After 4 sessions the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, and behind the best strategy portfolio (Focus rules, technicals only, +0.63%)."
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Kotak Bank in, stops up",
+   "text": "Day 5: the book is −1.26% vs NIFTY −1.31%, Midcap −2.21% and Smallcap −1.68%, ahead of all three benchmarks for the first time but still behind the best strategy portfolio (RSI(2) pullback, +0.61%) and the technicals-only Focus rules (+0.30%). Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels and am buying KOTAKBANK at full size (14 lots, capped by the 15% single-name limit), a green shortlisted leader now rated Focus, which takes exposure plus the BSE and NAVINFLUOR dip-buy limits to about 70% of NAV, inside the 0.75× Neutral cap. HAL (Focus, emerging) and a COFORGE top-up (add signal) both qualified, but the cap leaves only ~₹48 lakh of room and both show short build-up in futures, so I am not forcing them in; ANGELONE (₹380) is still under its ₹381.31 20-day average, so no add there yet."
   }
  ],
  "changes": [
