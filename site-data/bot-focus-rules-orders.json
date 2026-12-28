@@ -283,6 +283,54 @@
    "side": "stop",
    "stop": 1988.1,
    "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-01",
+   "placed": "2026-12-28",
+   "sym": "DIVISLAB",
+   "side": "stop",
+   "stop": 12089.35,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-02",
+   "placed": "2026-12-28",
+   "sym": "MOTILALOFS",
+   "side": "stop",
+   "stop": 1196.3,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-03",
+   "placed": "2026-12-28",
+   "sym": "FORCEMOT",
+   "side": "stop",
+   "stop": 24095.5,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-04",
+   "placed": "2026-12-28",
+   "sym": "GLENMARK",
+   "side": "stop",
+   "stop": 3058.65,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-05",
+   "placed": "2026-12-28",
+   "sym": "ATHERENERG",
+   "side": "stop",
+   "stop": 1990.1,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-28-06",
+   "placed": "2026-12-28",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "stop": 11129.2,
+   "reason": "Raise the stop to the trailing stop."
   }
  ],
  "log": [
@@ -310,6 +358,11 @@
    "date": "2026-12-24",
    "title": "Orders",
    "text": "Stop DIVISLAB to ₹12052.3; Stop LAURUSLABS to ₹2659.15; Stop MOTILALOFS to ₹1194.2; Stop GLENMARK to ₹3050.7; Stop FORCEMOT to ₹24043.6; Stop ATHERENERG to ₹1988.1."
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Orders",
+   "text": "Stop DIVISLAB to ₹12089.35; Stop MOTILALOFS to ₹1196.3; Stop FORCEMOT to ₹24095.5; Stop GLENMARK to ₹3058.65; Stop ATHERENERG to ₹1990.1; Stop NAVINFLUOR to ₹11129.2."
   }
  ],
  "name": "Focus rules (technicals only)",
