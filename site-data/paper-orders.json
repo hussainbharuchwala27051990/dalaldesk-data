@@ -1,348 +1,409 @@
 {
- "capital": 100000000,
- "start": "2026-12-18",
- "costPct": 0.05,
- "rules": [
-  "Claude makes every decision; the replay engine (scripts/paper.js) only fills the orders against real NSE prices, from the next session onwards, so no decision can use prices it did not know.",
-  "What I buy: F&O stocks that are momentum leaders (on the shortlist, or just emerging) AND whose fundamentals I rate Focus in the Saturday review.",
-  "How much: a full position risks 1.5% of capital (₹15 lakh) to its initial stop, and no single name exceeds 15% of the portfolio. Stretched names start at half size, with the rest as a limit order at the 20-day average. Names that have only just become leaders start at about two-thirds.",
-  "Limits: at most 8 positions and 2 per sector. Total exposure stays within the market regime cap (strong 1×, neutral 0.75×, weak 0.4×, very weak 0.2× of capital), never leveraged. Cash earns nothing in this test.",
-  "Exits: every position has a stop from day one. Each evening I raise it to the trailing stop (3 ATR below the highest close of the last 20 sessions) and never lower it. I exit at the next open when a stock's health turns red or its thesis breaks (verdict Avoid), and cut half when momentum fades while fundamentals are only Watch.",
-  "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
- ],
- "orders": [
-  {
-   "id": "2026-12-19-01",
-   "placed": "2026-12-19",
-   "sym": "ANGELONE",
-   "side": "buy",
-   "lots": 11,
-   "lot": 2500,
-   "type": "market",
-   "stop": 348.9,
-   "reason": "Full position. Leader (rank 5), in its entry zone, long build-up; fundamentals upgraded to Focus on Nov orders +25% YoY."
-  },
-  {
-   "id": "2026-12-19-02",
-   "placed": "2026-12-19",
-   "sym": "BANKINDIA",
-   "side": "buy",
-   "lots": 11,
-   "lot": 5200,
-   "type": "market",
-   "stop": 155.15,
-   "reason": "About two-thirds size: just became a leader (rank 20). Profit +25%, loans +21%, NPAs falling; in its entry zone."
-  },
-  {
-   "id": "2026-12-19-03",
-   "placed": "2026-12-19",
-   "sym": "KALYANKJIL",
-   "side": "buy",
-   "lots": 8,
-   "lot": 1350,
-   "type": "market",
-   "stop": 636.1,
-   "reason": "About two-thirds size: just became a leader (rank 18). Revenue +31%, same-store sales +20%, festive Q3 ahead of plan; in its entry zone."
-  },
-  {
-   "id": "2026-12-19-04",
-   "placed": "2026-12-19",
-   "sym": "COFORGE",
-   "side": "buy",
-   "lots": 5,
-   "lot": 475,
-   "type": "market",
-   "stop": 2059.2,
-   "reason": "Half size: Focus fundamentals (order book +45%), healthy chart with long build-up, but stretched above its 20-day average."
-  },
-  {
-   "id": "2026-12-19-05",
-   "placed": "2026-12-19",
-   "sym": "COFORGE",
-   "side": "buy",
-   "lots": 6,
-   "lot": 475,
-   "type": "limit",
-   "limit": 2200,
-   "expires": "2027-01-08",
-   "stop": 2059.2,
-   "reason": "Second half on a dip to the 20-day average."
-  },
-  {
-   "id": "2026-12-19-06",
-   "placed": "2026-12-19",
-   "sym": "BSE",
-   "side": "buy",
-   "lots": 6,
-   "lot": 200,
-   "type": "market",
-   "stop": 3780.55,
-   "reason": "Half size: Focus fundamentals (PAT +45%, 69% margin), but stretched and recent short build-up."
-  },
-  {
-   "id": "2026-12-19-07",
-   "placed": "2026-12-19",
-   "sym": "BSE",
-   "side": "buy",
-   "lots": 7,
-   "lot": 200,
-   "type": "limit",
-   "limit": 4020,
-   "expires": "2027-01-08",
-   "stop": 3780.55,
-   "reason": "Second half on a dip to the 20-day average."
-  },
-  {
-   "id": "2026-12-19-08",
-   "placed": "2026-12-19",
-   "sym": "NAVINFLUOR",
-   "side": "buy",
-   "lots": 4,
-   "lot": 75,
-   "type": "market",
-   "stop": 9990.8,
-   "reason": "Under half size: rank 1 leader with Focus fundamentals (revenue +57%, profit +82%), but very stretched (RSI 79)."
-  },
-  {
-   "id": "2026-12-19-09",
-   "placed": "2026-12-19",
-   "sym": "NAVINFLUOR",
-   "side": "buy",
-   "lots": 5,
-   "lot": 75,
-   "type": "limit",
-   "limit": 11090,
-   "expires": "2027-01-08",
-   "stop": 9990.8,
-   "reason": "Rest of the position on a dip to the 20-day average."
-  },
-  {
-   "id": "2026-12-21-01",
-   "placed": "2026-12-21",
-   "sym": "ANGELONE",
-   "side": "stop",
-   "lot": 2500,
-   "stop": 364.2,
-   "reason": "Raise stop from ₹348.9 to the trailing stop ₹364.2 (close ₹397.4)."
-  },
-  {
-   "id": "2026-12-21-02",
-   "placed": "2026-12-21",
-   "sym": "KALYANKJIL",
-   "side": "stop",
-   "lot": 1350,
-   "stop": 639.1,
-   "reason": "Raise stop from ₹636.1 to the trailing stop ₹639.1 (close ₹684.35)."
-  },
-  {
-   "id": "2026-12-21-03",
-   "placed": "2026-12-21",
-   "sym": "COFORGE",
-   "side": "stop",
-   "lot": 475,
-   "stop": 2122.25,
-   "reason": "Raise stop from ₹2059.2 to the trailing stop ₹2122.25 (close ₹2309)."
-  },
-  {
-   "id": "2026-12-21-04",
-   "placed": "2026-12-21",
-   "sym": "BSE",
-   "side": "stop",
-   "lot": 200,
-   "stop": 3913.7,
-   "reason": "Raise stop from ₹3780.55 to the trailing stop ₹3913.7 (close ₹4288)."
-  },
-  {
-   "id": "2026-12-21-05",
-   "placed": "2026-12-21",
-   "sym": "NAVINFLUOR",
-   "side": "stop",
-   "lot": 75,
-   "stop": 11128.2,
-   "reason": "Raise stop from ₹9990.8 to the trailing stop ₹11128.2 (close ₹11736)."
-  },
-  {
-   "id": "2026-12-21-06",
-   "placed": "2026-12-21",
-   "sym": "KALYANKJIL",
-   "side": "buy",
-   "lots": 7,
-   "lot": 1350,
-   "type": "market",
-   "stop": 639.1,
-   "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered."
-  },
-  {
-   "id": "2026-12-22-01",
-   "placed": "2026-12-22",
-   "sym": "KALYANKJIL",
-   "side": "stop",
-   "lot": 1350,
-   "stop": 641.4,
-   "reason": "Raise stop from ₹639.1 to the trailing stop ₹641.4 (close ₹701)."
-  },
-  {
-   "id": "2026-12-22-02",
-   "placed": "2026-12-22",
-   "sym": "BANKINDIA",
-   "side": "stop",
-   "lot": 5200,
-   "stop": 162.5,
-   "reason": "Raise stop from ₹155.15 to the trailing stop ₹162.5 (close ₹162.8)."
-  },
-  {
-   "id": "2026-12-22-03",
-   "placed": "2026-12-22",
-   "sym": "COFORGE",
-   "side": "stop",
-   "lot": 475,
-   "stop": 2124.85,
-   "reason": "Raise stop from ₹2122.25 to the trailing stop ₹2124.85 (close ₹2309.7)."
-  },
-  {
-   "id": "2026-12-22-04",
-   "placed": "2026-12-22",
-   "sym": "BSE",
-   "side": "stop",
-   "lot": 200,
-   "stop": 3927.65,
-   "reason": "Raise stop from ₹3913.7 to the trailing stop ₹3927.65 (close ₹4285.9)."
-  },
-  {
-   "id": "2026-12-24-01",
-   "placed": "2026-12-24",
-   "sym": "KALYANKJIL",
-   "side": "stop",
-   "lot": 1350,
-   "stop": 643.5,
-   "reason": "Raise stop from ₹641.4 to the trailing stop ₹643.5 (close ₹717.3)."
-  },
-  {
-   "id": "2026-12-24-02",
-   "placed": "2026-12-24",
-   "sym": "COFORGE",
-   "side": "stop",
-   "lot": 475,
-   "stop": 2110.55,
-   "reason": "Raise stop from ₹2059.2 (reset to the initial stop when the ₹2200 dip-buy filled today) to the trailing stop ₹2110.55 (close ₹2180)."
-  },
-  {
-   "id": "2026-12-24-03",
-   "placed": "2026-12-24",
-   "sym": "BSE",
-   "side": "stop",
-   "lot": 200,
-   "stop": 3943.55,
-   "reason": "Raise stop from ₹3927.65 to the trailing stop ₹3943.55 (close ₹4251)."
-  },
-  {
-   "id": "2026-12-28-01",
-   "placed": "2026-12-28",
-   "sym": "KALYANKJIL",
-   "side": "stop",
-   "lot": 1350,
-   "stop": 647.05,
-   "reason": "Raise stop from ₹643.5 to the trailing stop ₹647.05 (close ₹713.9)."
-  },
-  {
-   "id": "2026-12-28-02",
-   "placed": "2026-12-28",
-   "sym": "COFORGE",
-   "side": "stop",
-   "lot": 475,
-   "stop": 2113.95,
-   "reason": "Raise stop from ₹2110.55 to the trailing stop ₹2113.95 (close ₹2222)."
-  },
-  {
-   "id": "2026-12-28-03",
-   "placed": "2026-12-28",
-   "sym": "BSE",
-   "side": "stop",
-   "lot": 200,
-   "stop": 3946.55,
-   "reason": "Raise stop from ₹3943.55 to the trailing stop ₹3946.55 (close ₹4222.5)."
-  },
-  {
-   "id": "2026-12-28-04",
-   "placed": "2026-12-28",
-   "sym": "NAVINFLUOR",
-   "side": "stop",
-   "lot": 75,
-   "stop": 11129.2,
-   "reason": "Raise stop from ₹11128.2 to the trailing stop ₹11129.2 (close ₹11908)."
-  },
-  {
-   "id": "2026-12-28-05",
-   "placed": "2026-12-28",
-   "sym": "KOTAKBANK",
-   "side": "buy",
-   "lots": 14,
-   "lot": 2000,
-   "type": "market",
-   "stop": 487.1,
-   "reason": "New full position: shortlist leader (rank 10), health green, in its entry zone (close ₹516.75 vs 20-day ₹512.95), newly rated Focus (Q2 PAT +29.5%, GNPA 1.04%); 1.5% risk to the ₹487.1 stop allows 24 lots, capped at 14 lots (≈₹1.45 Cr, 14.5% of NAV) by the 15% single-name limit."
-  }
- ],
- "log": [
-  {
-   "date": "2026-12-19",
-   "title": "Opening the ₹10 crore test portfolio",
-   "text": "Market is Strong (cap 1×). I'm buying six names at Monday's open, about 43% invested, with three limit orders that take it to about 59% on dips. Open risk to stops is about ₹53 lakh (5.3%). Not taken: FORCEMOT, ATHERENERG, LAURUSLABS, GLENMARK, MOTILALOFS, BANKBARODA (fundamentals only Watch); DIVISLAB (Watch, cash flow weak); INDHOTEL and ICICIBANK (Focus, but futures show profit-taking and they are not leaders right now). I'm starting below full exposure on purpose: three of the strongest names are stretched, and the 5-year backtest showed the technical rules alone did not beat NIFTY, so the fundamental filter has to earn its place before I size up."
-  },
-  {
-   "date": "2026-12-21",
-   "title": "Stops up, topping up Kalyan",
-   "text": "Day 1: all six buys filled at the open; the book is down 1.22% vs NIFTY −0.65%, Midcap −1.29% and Smallcap −0.91%, and behind the best strategy portfolio (Supertrend, +0.12%) and the technicals-only Focus rules (−0.14%). Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels (BANKINDIA stays at ₹155.15 because its trail ₹162.2 is above its ₹160.8 close). KALYANKJIL pulled back to its 20-day average with an add signal, so I am topping it up from 8 to 15 lots at the next open, which takes invested exposure to about 49%. No new names: the other shortlisted and emerging leaders (KOTAKBANK, MCX, TECHM, HAL, 360ONE) have no Focus verdict yet, and the three dip-buy limits stay — note that when a limit fills, the engine resets that stock’s stop to the older initial stop, so I will re-raise it the same evening."
-  },
-  {
-   "date": "2026-12-22",
-   "title": "Stops up, no new names",
-   "text": "Day 2: the book is −1.40% vs NIFTY −1.02%, Midcap −1.91% and Smallcap −2.05%, behind the best strategy portfolio (Focus rules, +0.27%); the Kalyan top-up filled at ₹692 and exposure is 48.7%, or about 65% counting the three dip-buy limits, inside the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels (KALYANKJIL ₹641.4, BANKINDIA ₹162.5, COFORGE ₹2124.85, BSE ₹3927.65), which puts BANKINDIA’s stop just 0.2% under its close. ANGELONE has an add signal and a Focus verdict, but I am not averaging up a position that is −5% with futures showing short build-up on 3 of 5 days; I’ll add only once it reclaims its 20-day average. No new entries: every other leader is either Watch on fundamentals or has no thesis yet."
-  },
-  {
-   "date": "2026-12-24",
-   "title": "Coforge filled, stops up",
-   "text": "Day 4: the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, but behind the best strategy portfolio (Focus rules, technicals only, +0.63%); BANKINDIA was stopped out at ₹162.5 on 23 Dec (−4.9%) and the COFORGE dip-buy filled today at ₹2200, taking it to 11 lots and invested exposure to 45.6% (about 56% with the BSE and NAVINFLUOR limits, inside the 0.75× Neutral cap). Nothing is red or thesis-broken, so no exits; I raised three stops (KALYANKJIL ₹643.5, COFORGE back up to ₹2110.55 after the fill reset it, BSE ₹3943.55). ANGELONE again shows an add signal with a Focus verdict, but at ₹375.65 it is still under its ₹381.45 20-day average and −5.6%, so I keep my condition of adding only once it reclaims that level. No new names: the other leaders are Watch (FORCEMOT, ATHERENERG, LAURUSLABS, DIVISLAB, GLENMARK, BANKBARODA, MOTILALOFS) or have no thesis (KOTAKBANK, DATAPATTNS, HAL)."
-  },
-  {
-   "date": "2026-12-25",
-   "title": "Market holiday, no orders",
-   "text": "NSE was shut for Christmas, so there is no new close: the data is still the 24 Dec session my last orders already used, and I placed nothing new. The three stop raises (KALYANKJIL ₹643.5, COFORGE ₹2110.55, BSE ₹3943.55) and the BSE ₹4020 and NAVINFLUOR ₹11090 dip-buy limits stay pending for the next session. After 4 sessions the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, and behind the best strategy portfolio (Focus rules, technicals only, +0.63%)."
-  },
-  {
-   "date": "2026-12-28",
-   "title": "Kotak Bank in, stops up",
-   "text": "Day 5: the book is −1.26% vs NIFTY −1.31%, Midcap −2.21% and Smallcap −1.68%, ahead of all three benchmarks for the first time but still behind the best strategy portfolio (RSI(2) pullback, +0.61%) and the technicals-only Focus rules (+0.30%). Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels and am buying KOTAKBANK at full size (14 lots, capped by the 15% single-name limit), a green shortlisted leader now rated Focus, which takes exposure plus the BSE and NAVINFLUOR dip-buy limits to about 70% of NAV, inside the 0.75× Neutral cap. HAL (Focus, emerging) and a COFORGE top-up (add signal) both qualified, but the cap leaves only ~₹48 lakh of room and both show short build-up in futures, so I am not forcing them in; ANGELONE (₹380) is still under its ₹381.31 20-day average, so no add there yet."
-  }
- ],
- "changes": [
-  {
-   "date": "2026-12-19",
-   "text": "Added this Claude portfolio tab: a ₹10 crore paper portfolio where Claude makes every decision, compared daily with NIFTY 50, Nifty Midcap 100 and Nifty Smallcap 100."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Added scripts/paper.js, which replays Claude's orders against real NSE prices with next-session fills, stops, 0.05% costs per side and a no-leverage cap, so the results can't be edited after the fact."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Added site-data/paper-orders.json: every order and decision is written down with its reason before the prices that fill it are known. Git history keeps the timestamps."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Added a weekday evening scheduled task (21:07 IST) that runs the replay, manages the portfolio (stops, exits, new entries) and updates this page and the phone app."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Rule changes versus your Focus book: 1.5% risk per full position on ₹10 crore (yours is 2% on ₹5 crore), up to 8 positions instead of 5 (the backtest showed 8 beat 5), staged entries for stretched names, and emerging leaders allowed at two-thirds size when fundamentals are Focus."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Added a ₹10 crore paper portfolio for every strategy built so far: Focus rules (technicals only, the control group for Claude), Momentum top 10 (weekly), and the 8 indicator strategies (EMA crossover, Supertrend, 20-day breakout, RSI(2) pullback, Bollinger squeeze, MACD, NR7, 52-week high). scripts/bots.js places their orders mechanically each evening; the same replay engine scores them all."
-  },
-  {
-   "date": "2026-12-19",
-   "text": "Renamed this tab to Paper portfolios, with a side-by-side table of every portfolio against NIFTY, Midcap 100 and Smallcap 100. Tap any row for its positions, orders and trades."
-  }
- ]
+  "capital": 100000000,
+  "start": "2026-12-18",
+  "costPct": 0.05,
+  "rules": [
+    "Claude makes every decision; the replay engine (scripts/paper.js) only fills the orders against real NSE prices, from the next session onwards, so no decision can use prices it did not know.",
+    "What I buy: F&O stocks that are momentum leaders (on the shortlist, or just emerging) AND whose fundamentals I rate Focus in the Saturday review.",
+    "How much: a full position risks 1.5% of capital (₹15 lakh) to its initial stop, and no single name exceeds 15% of the portfolio. Stretched names start at half size, with the rest as a limit order at the 20-day average. Names that have only just become leaders start at about two-thirds.",
+    "Limits: at most 8 positions and 2 per sector. Total exposure stays within the market regime cap (strong 1×, neutral 0.75×, weak 0.4×, very weak 0.2× of capital), never leveraged. Cash earns nothing in this test.",
+    "Exits: every position has a stop from day one. Each evening I raise it to the trailing stop (3 ATR below the highest close of the last 20 sessions) and never lower it. I exit at the next open when a stock's health turns red or its thesis breaks (verdict Avoid), and cut half when momentum fades while fundamentals are only Watch.",
+    "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
+  ],
+  "orders": [
+    {
+      "id": "2026-12-19-01",
+      "placed": "2026-12-19",
+      "sym": "ANGELONE",
+      "side": "buy",
+      "lots": 11,
+      "lot": 2500,
+      "type": "market",
+      "stop": 348.9,
+      "reason": "Full position. Leader (rank 5), in its entry zone, long build-up; fundamentals upgraded to Focus on Nov orders +25% YoY."
+    },
+    {
+      "id": "2026-12-19-02",
+      "placed": "2026-12-19",
+      "sym": "BANKINDIA",
+      "side": "buy",
+      "lots": 11,
+      "lot": 5200,
+      "type": "market",
+      "stop": 155.15,
+      "reason": "About two-thirds size: just became a leader (rank 20). Profit +25%, loans +21%, NPAs falling; in its entry zone."
+    },
+    {
+      "id": "2026-12-19-03",
+      "placed": "2026-12-19",
+      "sym": "KALYANKJIL",
+      "side": "buy",
+      "lots": 8,
+      "lot": 1350,
+      "type": "market",
+      "stop": 636.1,
+      "reason": "About two-thirds size: just became a leader (rank 18). Revenue +31%, same-store sales +20%, festive Q3 ahead of plan; in its entry zone."
+    },
+    {
+      "id": "2026-12-19-04",
+      "placed": "2026-12-19",
+      "sym": "COFORGE",
+      "side": "buy",
+      "lots": 5,
+      "lot": 475,
+      "type": "market",
+      "stop": 2059.2,
+      "reason": "Half size: Focus fundamentals (order book +45%), healthy chart with long build-up, but stretched above its 20-day average."
+    },
+    {
+      "id": "2026-12-19-05",
+      "placed": "2026-12-19",
+      "sym": "COFORGE",
+      "side": "buy",
+      "lots": 6,
+      "lot": 475,
+      "type": "limit",
+      "limit": 2200,
+      "expires": "2027-01-08",
+      "stop": 2059.2,
+      "reason": "Second half on a dip to the 20-day average."
+    },
+    {
+      "id": "2026-12-19-06",
+      "placed": "2026-12-19",
+      "sym": "BSE",
+      "side": "buy",
+      "lots": 6,
+      "lot": 200,
+      "type": "market",
+      "stop": 3780.55,
+      "reason": "Half size: Focus fundamentals (PAT +45%, 69% margin), but stretched and recent short build-up."
+    },
+    {
+      "id": "2026-12-19-07",
+      "placed": "2026-12-19",
+      "sym": "BSE",
+      "side": "buy",
+      "lots": 7,
+      "lot": 200,
+      "type": "limit",
+      "limit": 4020,
+      "expires": "2027-01-08",
+      "stop": 3780.55,
+      "reason": "Second half on a dip to the 20-day average."
+    },
+    {
+      "id": "2026-12-19-08",
+      "placed": "2026-12-19",
+      "sym": "NAVINFLUOR",
+      "side": "buy",
+      "lots": 4,
+      "lot": 75,
+      "type": "market",
+      "stop": 9990.8,
+      "reason": "Under half size: rank 1 leader with Focus fundamentals (revenue +57%, profit +82%), but very stretched (RSI 79)."
+    },
+    {
+      "id": "2026-12-19-09",
+      "placed": "2026-12-19",
+      "sym": "NAVINFLUOR",
+      "side": "buy",
+      "lots": 5,
+      "lot": 75,
+      "type": "limit",
+      "limit": 11090,
+      "expires": "2027-01-08",
+      "stop": 9990.8,
+      "reason": "Rest of the position on a dip to the 20-day average."
+    },
+    {
+      "id": "2026-12-21-01",
+      "placed": "2026-12-21",
+      "sym": "ANGELONE",
+      "side": "stop",
+      "lot": 2500,
+      "stop": 364.2,
+      "reason": "Raise stop from ₹348.9 to the trailing stop ₹364.2 (close ₹397.4)."
+    },
+    {
+      "id": "2026-12-21-02",
+      "placed": "2026-12-21",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 639.1,
+      "reason": "Raise stop from ₹636.1 to the trailing stop ₹639.1 (close ₹684.35)."
+    },
+    {
+      "id": "2026-12-21-03",
+      "placed": "2026-12-21",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2122.25,
+      "reason": "Raise stop from ₹2059.2 to the trailing stop ₹2122.25 (close ₹2309)."
+    },
+    {
+      "id": "2026-12-21-04",
+      "placed": "2026-12-21",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3913.7,
+      "reason": "Raise stop from ₹3780.55 to the trailing stop ₹3913.7 (close ₹4288)."
+    },
+    {
+      "id": "2026-12-21-05",
+      "placed": "2026-12-21",
+      "sym": "NAVINFLUOR",
+      "side": "stop",
+      "lot": 75,
+      "stop": 11128.2,
+      "reason": "Raise stop from ₹9990.8 to the trailing stop ₹11128.2 (close ₹11736)."
+    },
+    {
+      "id": "2026-12-21-06",
+      "placed": "2026-12-21",
+      "sym": "KALYANKJIL",
+      "side": "buy",
+      "lots": 7,
+      "lot": 1350,
+      "type": "market",
+      "stop": 639.1,
+      "reason": "Top up from 8 to full size of 15 lots: add signal on the dip to the 20-day average (close ₹684.35 vs ₹685.37), verdict Focus; 1.5% risk to the ₹612.1 initial stop = 15 lots (14% of NAV). Stop kept at the raised ₹639.1, not lowered."
+    },
+    {
+      "id": "2026-12-22-01",
+      "placed": "2026-12-22",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 641.4,
+      "reason": "Raise stop from ₹639.1 to the trailing stop ₹641.4 (close ₹701)."
+    },
+    {
+      "id": "2026-12-22-02",
+      "placed": "2026-12-22",
+      "sym": "BANKINDIA",
+      "side": "stop",
+      "lot": 5200,
+      "stop": 162.5,
+      "reason": "Raise stop from ₹155.15 to the trailing stop ₹162.5 (close ₹162.8)."
+    },
+    {
+      "id": "2026-12-22-03",
+      "placed": "2026-12-22",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2124.85,
+      "reason": "Raise stop from ₹2122.25 to the trailing stop ₹2124.85 (close ₹2309.7)."
+    },
+    {
+      "id": "2026-12-22-04",
+      "placed": "2026-12-22",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3927.65,
+      "reason": "Raise stop from ₹3913.7 to the trailing stop ₹3927.65 (close ₹4285.9)."
+    },
+    {
+      "id": "2026-12-24-01",
+      "placed": "2026-12-24",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 643.5,
+      "reason": "Raise stop from ₹641.4 to the trailing stop ₹643.5 (close ₹717.3)."
+    },
+    {
+      "id": "2026-12-24-02",
+      "placed": "2026-12-24",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2110.55,
+      "reason": "Raise stop from ₹2059.2 (reset to the initial stop when the ₹2200 dip-buy filled today) to the trailing stop ₹2110.55 (close ₹2180)."
+    },
+    {
+      "id": "2026-12-24-03",
+      "placed": "2026-12-24",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3943.55,
+      "reason": "Raise stop from ₹3927.65 to the trailing stop ₹3943.55 (close ₹4251)."
+    },
+    {
+      "id": "2026-12-28-01",
+      "placed": "2026-12-28",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 647.05,
+      "reason": "Raise stop from ₹643.5 to the trailing stop ₹647.05 (close ₹713.9)."
+    },
+    {
+      "id": "2026-12-28-02",
+      "placed": "2026-12-28",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2113.95,
+      "reason": "Raise stop from ₹2110.55 to the trailing stop ₹2113.95 (close ₹2222)."
+    },
+    {
+      "id": "2026-12-28-03",
+      "placed": "2026-12-28",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3946.55,
+      "reason": "Raise stop from ₹3943.55 to the trailing stop ₹3946.55 (close ₹4222.5)."
+    },
+    {
+      "id": "2026-12-28-04",
+      "placed": "2026-12-28",
+      "sym": "NAVINFLUOR",
+      "side": "stop",
+      "lot": 75,
+      "stop": 11129.2,
+      "reason": "Raise stop from ₹11128.2 to the trailing stop ₹11129.2 (close ₹11908)."
+    },
+    {
+      "id": "2026-12-28-05",
+      "placed": "2026-12-28",
+      "sym": "KOTAKBANK",
+      "side": "buy",
+      "lots": 14,
+      "lot": 2000,
+      "type": "market",
+      "stop": 487.1,
+      "reason": "New full position: shortlist leader (rank 10), health green, in its entry zone (close ₹516.75 vs 20-day ₹512.95), newly rated Focus (Q2 PAT +29.5%, GNPA 1.04%); 1.5% risk to the ₹487.1 stop allows 24 lots, capped at 14 lots (≈₹1.45 Cr, 14.5% of NAV) by the 15% single-name limit."
+    },
+    {
+      "id": "2026-12-29-01",
+      "placed": "2026-12-29",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 648.6,
+      "reason": "Raise stop from ₹647.05 to the trailing stop ₹648.6 (close ₹726)."
+    },
+    {
+      "id": "2026-12-29-02",
+      "placed": "2026-12-29",
+      "sym": "KOTAKBANK",
+      "side": "stop",
+      "lot": 2000,
+      "stop": 498.55,
+      "reason": "Raise stop from ₹487.1 to the trailing stop ₹498.55 (close ₹516)."
+    },
+    {
+      "id": "2026-12-29-03",
+      "placed": "2026-12-29",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2119.4,
+      "reason": "Raise stop from ₹2113.95 to the trailing stop ₹2119.4 (close ₹2248)."
+    },
+    {
+      "id": "2026-12-29-04",
+      "placed": "2026-12-29",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3953.6,
+      "reason": "Raise stop from ₹3946.55 to the trailing stop ₹3953.6 (close ₹4232.7)."
+    },
+    {
+      "id": "2026-12-29-05",
+      "placed": "2026-12-29",
+      "sym": "NAVINFLUOR",
+      "side": "stop",
+      "lot": 75,
+      "stop": 11136.1,
+      "reason": "Raise stop from ₹11129.2 to the trailing stop ₹11136.1 (close ₹11730)."
+    },
+    {
+      "id": "2026-12-29-06",
+      "placed": "2026-12-29",
+      "sym": "ANGELONE",
+      "side": "buy",
+      "lots": 4,
+      "lot": 2500,
+      "type": "market",
+      "stop": 364.2,
+      "reason": "Top up from 11 to 15 lots: add signal with a Focus verdict, and it has now reclaimed its 20-day average (close ₹388 vs ₹381.95) with long build-up in futures; 1.5% risk to the ₹352.8 initial stop allows 16 lots, capped at 15 (≈₹1.46 Cr, 14.7% of NAV) by the 15% single-name limit. Stop kept at the raised ₹364.2, not lowered."
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-12-19",
+      "title": "Opening the ₹10 crore test portfolio",
+      "text": "Market is Strong (cap 1×). I'm buying six names at Monday's open, about 43% invested, with three limit orders that take it to about 59% on dips. Open risk to stops is about ₹53 lakh (5.3%). Not taken: FORCEMOT, ATHERENERG, LAURUSLABS, GLENMARK, MOTILALOFS, BANKBARODA (fundamentals only Watch); DIVISLAB (Watch, cash flow weak); INDHOTEL and ICICIBANK (Focus, but futures show profit-taking and they are not leaders right now). I'm starting below full exposure on purpose: three of the strongest names are stretched, and the 5-year backtest showed the technical rules alone did not beat NIFTY, so the fundamental filter has to earn its place before I size up."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Stops up, topping up Kalyan",
+      "text": "Day 1: all six buys filled at the open; the book is down 1.22% vs NIFTY −0.65%, Midcap −1.29% and Smallcap −0.91%, and behind the best strategy portfolio (Supertrend, +0.12%) and the technicals-only Focus rules (−0.14%). Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels (BANKINDIA stays at ₹155.15 because its trail ₹162.2 is above its ₹160.8 close). KALYANKJIL pulled back to its 20-day average with an add signal, so I am topping it up from 8 to 15 lots at the next open, which takes invested exposure to about 49%. No new names: the other shortlisted and emerging leaders (KOTAKBANK, MCX, TECHM, HAL, 360ONE) have no Focus verdict yet, and the three dip-buy limits stay — note that when a limit fills, the engine resets that stock’s stop to the older initial stop, so I will re-raise it the same evening."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Stops up, no new names",
+      "text": "Day 2: the book is −1.40% vs NIFTY −1.02%, Midcap −1.91% and Smallcap −2.05%, behind the best strategy portfolio (Focus rules, +0.27%); the Kalyan top-up filled at ₹692 and exposure is 48.7%, or about 65% counting the three dip-buy limits, inside the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels (KALYANKJIL ₹641.4, BANKINDIA ₹162.5, COFORGE ₹2124.85, BSE ₹3927.65), which puts BANKINDIA’s stop just 0.2% under its close. ANGELONE has an add signal and a Focus verdict, but I am not averaging up a position that is −5% with futures showing short build-up on 3 of 5 days; I’ll add only once it reclaims its 20-day average. No new entries: every other leader is either Watch on fundamentals or has no thesis yet."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Coforge filled, stops up",
+      "text": "Day 4: the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, but behind the best strategy portfolio (Focus rules, technicals only, +0.63%); BANKINDIA was stopped out at ₹162.5 on 23 Dec (−4.9%) and the COFORGE dip-buy filled today at ₹2200, taking it to 11 lots and invested exposure to 45.6% (about 56% with the BSE and NAVINFLUOR limits, inside the 0.75× Neutral cap). Nothing is red or thesis-broken, so no exits; I raised three stops (KALYANKJIL ₹643.5, COFORGE back up to ₹2110.55 after the fill reset it, BSE ₹3943.55). ANGELONE again shows an add signal with a Focus verdict, but at ₹375.65 it is still under its ₹381.45 20-day average and −5.6%, so I keep my condition of adding only once it reclaims that level. No new names: the other leaders are Watch (FORCEMOT, ATHERENERG, LAURUSLABS, DIVISLAB, GLENMARK, BANKBARODA, MOTILALOFS) or have no thesis (KOTAKBANK, DATAPATTNS, HAL)."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Market holiday, no orders",
+      "text": "NSE was shut for Christmas, so there is no new close: the data is still the 24 Dec session my last orders already used, and I placed nothing new. The three stop raises (KALYANKJIL ₹643.5, COFORGE ₹2110.55, BSE ₹3943.55) and the BSE ₹4020 and NAVINFLUOR ₹11090 dip-buy limits stay pending for the next session. After 4 sessions the book is −1.47% vs NIFTY −1.74%, Midcap −2.55% and Smallcap −1.31%, and behind the best strategy portfolio (Focus rules, technicals only, +0.63%)."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Kotak Bank in, stops up",
+      "text": "Day 5: the book is −1.26% vs NIFTY −1.31%, Midcap −2.21% and Smallcap −1.68%, ahead of all three benchmarks for the first time but still behind the best strategy portfolio (RSI(2) pullback, +0.61%) and the technicals-only Focus rules (+0.30%). Nothing is red or thesis-broken, so no exits; I raised four stops to their trailing levels and am buying KOTAKBANK at full size (14 lots, capped by the 15% single-name limit), a green shortlisted leader now rated Focus, which takes exposure plus the BSE and NAVINFLUOR dip-buy limits to about 70% of NAV, inside the 0.75× Neutral cap. HAL (Focus, emerging) and a COFORGE top-up (add signal) both qualified, but the cap leaves only ~₹48 lakh of room and both show short build-up in futures, so I am not forcing them in; ANGELONE (₹380) is still under its ₹381.31 20-day average, so no add there yet."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Angel One topped up, stops up",
+      "text": "Day 6: the book is −0.83% vs NIFTY −1.76%, Midcap −2.42% and Smallcap −1.82%, ahead of all three, but behind the best strategy portfolio (Focus rules, technicals only, +1.09%); KOTAKBANK filled today at ₹520.6 (14 lots) and invested exposure is 60.7%. Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels, including KOTAKBANK to ₹498.55. ANGELONE has now reclaimed its 20-day average (₹388 vs ₹381.95) with long build-up, meeting the condition I set, so I am topping it up from 11 to 15 lots (15% cap), taking exposure plus the BSE and NAVINFLUOR dip-buy limits to about 74% of NAV, just inside the 0.75× Neutral cap. No new names (every Focus leader on the shortlist is already held; 360ONE and SUNPHARMA have no thesis), and I am still not adding to COFORGE while futures show short build-up."
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-19",
+      "text": "Added this Claude portfolio tab: a ₹10 crore paper portfolio where Claude makes every decision, compared daily with NIFTY 50, Nifty Midcap 100 and Nifty Smallcap 100."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Added scripts/paper.js, which replays Claude's orders against real NSE prices with next-session fills, stops, 0.05% costs per side and a no-leverage cap, so the results can't be edited after the fact."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Added site-data/paper-orders.json: every order and decision is written down with its reason before the prices that fill it are known. Git history keeps the timestamps."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Added a weekday evening scheduled task (21:07 IST) that runs the replay, manages the portfolio (stops, exits, new entries) and updates this page and the phone app."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Rule changes versus your Focus book: 1.5% risk per full position on ₹10 crore (yours is 2% on ₹5 crore), up to 8 positions instead of 5 (the backtest showed 8 beat 5), staged entries for stretched names, and emerging leaders allowed at two-thirds size when fundamentals are Focus."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Added a ₹10 crore paper portfolio for every strategy built so far: Focus rules (technicals only, the control group for Claude), Momentum top 10 (weekly), and the 8 indicator strategies (EMA crossover, Supertrend, 20-day breakout, RSI(2) pullback, Bollinger squeeze, MACD, NR7, 52-week high). scripts/bots.js places their orders mechanically each evening; the same replay engine scores them all."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Renamed this tab to Paper portfolios, with a side-by-side table of every portfolio against NIFTY, Midcap 100 and Smallcap 100. Tap any row for its positions, orders and trades."
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T15:31:42Z",
+ "generated": "2026-12-29T15:38:50Z",
  "asOf": "2026-12-29",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -304,6 +304,79 @@
   }
  ],
  "orders": [
+  {
+   "id": "2026-12-29-06",
+   "placed": "2026-12-29",
+   "sym": "ANGELONE",
+   "side": "buy",
+   "lots": 4,
+   "type": "market",
+   "limit": null,
+   "stop": 364.2,
+   "expires": null,
+   "reason": "Top up from 11 to 15 lots: add signal with a Focus verdict, and it has now reclaimed its 20-day average (close ₹388 vs ₹381.95) with long build-up in futures; 1.5% risk to the ₹352.8 initial stop allows 16 lots, capped at 15 (≈₹1.46 Cr, 14.7% of NAV) by the 15% single-name limit. Stop kept at the raised ₹364.2, not lowered.",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-29-05",
+   "placed": "2026-12-29",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 11136.1,
+   "expires": null,
+   "reason": "Raise stop from ₹11129.2 to the trailing stop ₹11136.1 (close ₹11730).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-29-04",
+   "placed": "2026-12-29",
+   "sym": "BSE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 3953.6,
+   "expires": null,
+   "reason": "Raise stop from ₹3946.55 to the trailing stop ₹3953.6 (close ₹4232.7).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-29-03",
+   "placed": "2026-12-29",
+   "sym": "COFORGE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 2119.4,
+   "expires": null,
+   "reason": "Raise stop from ₹2113.95 to the trailing stop ₹2119.4 (close ₹2248).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-29-02",
+   "placed": "2026-12-29",
+   "sym": "KOTAKBANK",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 498.55,
+   "expires": null,
+   "reason": "Raise stop from ₹487.1 to the trailing stop ₹498.55 (close ₹516).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-29-01",
+   "placed": "2026-12-29",
+   "sym": "KALYANKJIL",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 648.6,
+   "expires": null,
+   "reason": "Raise stop from ₹647.05 to the trailing stop ₹648.6 (close ₹726).",
+   "status": "pending"
+  },
   {
    "id": "2026-12-28-05",
    "placed": "2026-12-28",
@@ -649,6 +722,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2026-12-29",
+   "title": "Angel One topped up, stops up",
+   "text": "Day 6: the book is −0.83% vs NIFTY −1.76%, Midcap −2.42% and Smallcap −1.82%, ahead of all three, but behind the best strategy portfolio (Focus rules, technicals only, +1.09%); KOTAKBANK filled today at ₹520.6 (14 lots) and invested exposure is 60.7%. Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels, including KOTAKBANK to ₹498.55. ANGELONE has now reclaimed its 20-day average (₹388 vs ₹381.95) with long build-up, meeting the condition I set, so I am topping it up from 11 to 15 lots (15% cap), taking exposure plus the BSE and NAVINFLUOR dip-buy limits to about 74% of NAV, just inside the 0.75× Neutral cap. No new names (every Focus leader on the shortlist is already held; 360ONE and SUNPHARMA have no thesis), and I am still not adding to COFORGE while futures show short build-up."
+  },
   {
    "date": "2026-12-28",
    "title": "Kotak Bank in, stops up",
