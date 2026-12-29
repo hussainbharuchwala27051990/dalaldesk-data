@@ -57,6 +57,28 @@
    "type": "market",
    "stop": 2228.35,
    "reason": "Signal at the 2026-12-28 close (score 58); stop 2 ATR below at ₹2228.35."
+  },
+  {
+   "id": "2026-12-29-01",
+   "placed": "2026-12-29",
+   "sym": "DIVISLAB",
+   "side": "buy",
+   "lots": 7,
+   "lot": 100,
+   "type": "market",
+   "stop": 12662.6,
+   "reason": "Signal at the 2026-12-29 close (score 72); stop 2 ATR below at ₹12662.6."
+  },
+  {
+   "id": "2026-12-29-02",
+   "placed": "2026-12-29",
+   "sym": "POLICYBZR",
+   "side": "buy",
+   "lots": 22,
+   "lot": 350,
+   "type": "market",
+   "stop": 1174.1,
+   "reason": "Signal at the 2026-12-29 close (score 31); stop 2 ATR below at ₹1174.1."
   }
  ],
  "log": [
@@ -69,6 +91,11 @@
    "date": "2026-12-28",
    "title": "Orders",
    "text": "Buy PHOENIXLTD 12 lots, stop ₹2228.35."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Orders",
+   "text": "Buy DIVISLAB 7 lots, stop ₹12662.6; Buy POLICYBZR 22 lots, stop ₹1174.1."
   }
  ],
  "name": "Bollinger squeeze breakout",

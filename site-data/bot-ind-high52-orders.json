@@ -101,6 +101,17 @@
    "type": "market",
    "stop": 2682,
    "reason": "Signal at the 2026-12-22 close (score 76); stop 2 ATR below at ₹2682."
+  },
+  {
+   "id": "2026-12-29-01",
+   "placed": "2026-12-29",
+   "sym": "DIVISLAB",
+   "side": "buy",
+   "lots": 7,
+   "lot": 100,
+   "type": "market",
+   "stop": 12662.6,
+   "reason": "Signal at the 2026-12-29 close (score 72); stop 2 ATR below at ₹12662.6."
   }
  ],
  "log": [
@@ -118,6 +129,11 @@
    "date": "2026-12-22",
    "title": "Orders",
    "text": "Buy GLENMARK 7 lots, stop ₹3134.4; Buy LAURUSLABS 8 lots, stop ₹2682."
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Orders",
+   "text": "Buy DIVISLAB 7 lots, stop ₹12662.6."
   }
  ],
  "name": "52-week high momentum",
