@@ -337,6 +337,33 @@
       "type": "market",
       "stop": 364.2,
       "reason": "Top up from 11 to 15 lots: add signal with a Focus verdict, and it has now reclaimed its 20-day average (close ₹388 vs ₹381.95) with long build-up in futures; 1.5% risk to the ₹352.8 initial stop allows 16 lots, capped at 15 (≈₹1.46 Cr, 14.7% of NAV) by the 15% single-name limit. Stop kept at the raised ₹364.2, not lowered."
+    },
+    {
+      "id": "2026-12-30-01",
+      "placed": "2026-12-30",
+      "sym": "KALYANKJIL",
+      "side": "stop",
+      "lot": 1350,
+      "stop": 650.5,
+      "reason": "Raise stop from ₹648.6 to the trailing stop ₹650.5 (close ₹715)."
+    },
+    {
+      "id": "2026-12-30-02",
+      "placed": "2026-12-30",
+      "sym": "BSE",
+      "side": "stop",
+      "lot": 200,
+      "stop": 3921.95,
+      "reason": "Raise stop from ₹3780.55 (reset to the initial stop when the ₹4020 dip-buy filled today) to the trailing stop ₹3921.95 (close ₹3966)."
+    },
+    {
+      "id": "2026-12-30-03",
+      "placed": "2026-12-30",
+      "sym": "NAVINFLUOR",
+      "side": "stop",
+      "lot": 75,
+      "stop": 11143.8,
+      "reason": "Raise stop from ₹11136.1 to the trailing stop ₹11143.8 (close ₹11665)."
     }
   ],
   "log": [
@@ -374,6 +401,11 @@
       "date": "2026-12-29",
       "title": "Angel One topped up, stops up",
       "text": "Day 6: the book is −0.83% vs NIFTY −1.76%, Midcap −2.42% and Smallcap −1.82%, ahead of all three, but behind the best strategy portfolio (Focus rules, technicals only, +1.09%); KOTAKBANK filled today at ₹520.6 (14 lots) and invested exposure is 60.7%. Nothing is red or thesis-broken, so no exits; I raised five stops to their trailing levels, including KOTAKBANK to ₹498.55. ANGELONE has now reclaimed its 20-day average (₹388 vs ₹381.95) with long build-up, meeting the condition I set, so I am topping it up from 11 to 15 lots (15% cap), taking exposure plus the BSE and NAVINFLUOR dip-buy limits to about 74% of NAV, just inside the 0.75× Neutral cap. No new names (every Focus leader on the shortlist is already held; 360ONE and SUNPHARMA have no thesis), and I am still not adding to COFORGE while futures show short build-up."
+    },
+    {
+      "date": "2026-12-30",
+      "title": "BSE and Angel One fills, stops up",
+      "text": "Day 7: the book is −2.04% vs NIFTY −2.53%, Midcap −3.27% and Smallcap −3.72%, still ahead of all three on a broad down day, but behind the best strategy portfolio (Bollinger squeeze breakout, +0.97%). The BSE ₹4020 dip-buy (7 lots) and the Angel One top-up (4 lots at ₹388) filled today, taking invested exposure to 69.9%, or about 74% with the pending NAVINFLUOR ₹11090 limit, just inside the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised three stops to their trailing levels, including BSE back up to ₹3921.95 after the fill reset it to ₹3780.55. No new names (every Focus leader on the shortlist is already held) and no adds: ANGELONE has an add signal but is already at the 15% single-name limit (14.3% of NAV at ₹374.25), and the exposure cap leaves under 1% of room."
     }
   ],
   "changes": [
