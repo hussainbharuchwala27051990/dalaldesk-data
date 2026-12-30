@@ -79,6 +79,39 @@
    "type": "market",
    "stop": 1174.1,
    "reason": "Signal at the 2026-12-29 close (score 31); stop 2 ATR below at ₹1174.1."
+  },
+  {
+   "id": "2026-12-30-01",
+   "placed": "2026-12-30",
+   "sym": "BAJFINANCE",
+   "side": "buy",
+   "lots": 12,
+   "lot": 750,
+   "type": "market",
+   "stop": 1060.25,
+   "reason": "Signal at the 2026-12-30 close (score 52); stop 2 ATR below at ₹1060.25."
+  },
+  {
+   "id": "2026-12-30-02",
+   "placed": "2026-12-30",
+   "sym": "POWERGRID",
+   "side": "buy",
+   "lots": 19,
+   "lot": 1900,
+   "type": "market",
+   "stop": 262.35,
+   "reason": "Signal at the 2026-12-30 close (score 45); stop 2 ATR below at ₹262.35."
+  },
+  {
+   "id": "2026-12-30-03",
+   "placed": "2026-12-30",
+   "sym": "AUBANK",
+   "side": "buy",
+   "lots": 20,
+   "lot": 500,
+   "type": "market",
+   "stop": 931.6,
+   "reason": "Signal at the 2026-12-30 close (score 30); stop 2 ATR below at ₹931.6."
   }
  ],
  "log": [
@@ -96,6 +129,11 @@
    "date": "2026-12-29",
    "title": "Orders",
    "text": "Buy DIVISLAB 7 lots, stop ₹12662.6; Buy POLICYBZR 22 lots, stop ₹1174.1."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Orders",
+   "text": "Buy BAJFINANCE 12 lots, stop ₹1060.25; Buy POWERGRID 19 lots, stop ₹262.35; Buy AUBANK 20 lots, stop ₹931.6."
   }
  ],
  "name": "Bollinger squeeze breakout",

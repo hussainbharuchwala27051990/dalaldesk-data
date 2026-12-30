@@ -206,6 +206,59 @@
    "type": "market",
    "stop": 255.05,
    "reason": "Signal at the 2026-12-29 close (score -8); stop 2 ATR below at ₹255.05."
+  },
+  {
+   "id": "2026-12-30-01",
+   "placed": "2026-12-30",
+   "sym": "FORTIS",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-30 close."
+  },
+  {
+   "id": "2026-12-30-02",
+   "placed": "2026-12-30",
+   "sym": "SONACOMS",
+   "side": "buy",
+   "lots": 7,
+   "lot": 1225,
+   "type": "market",
+   "stop": 982.25,
+   "reason": "Signal at the 2026-12-30 close (score 89); stop 2 ATR below at ₹982.25."
+  },
+  {
+   "id": "2026-12-30-03",
+   "placed": "2026-12-30",
+   "sym": "POWERGRID",
+   "side": "buy",
+   "lots": 18,
+   "lot": 1900,
+   "type": "market",
+   "stop": 262.35,
+   "reason": "Signal at the 2026-12-30 close (score 45); stop 2 ATR below at ₹262.35."
+  },
+  {
+   "id": "2026-12-30-04",
+   "placed": "2026-12-30",
+   "sym": "GRASIM",
+   "side": "buy",
+   "lots": 12,
+   "lot": 250,
+   "type": "market",
+   "stop": 3036.3,
+   "reason": "Signal at the 2026-12-30 close (score 40); stop 2 ATR below at ₹3036.3."
+  },
+  {
+   "id": "2026-12-30-05",
+   "placed": "2026-12-30",
+   "sym": "AUBANK",
+   "side": "buy",
+   "lots": 20,
+   "lot": 500,
+   "type": "market",
+   "stop": 931.6,
+   "reason": "Signal at the 2026-12-30 close (score 30); stop 2 ATR below at ₹931.6."
   }
  ],
  "log": [
@@ -243,6 +296,11 @@
    "date": "2026-12-29",
    "title": "Orders",
    "text": "Sell LAURUSLABS all; Sell POWERGRID all; Sell BSE all; Buy PHOENIXLTD 11 lots, stop ₹2209.9; Buy LTF 16 lots, stop ₹255.05."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Orders",
+   "text": "Sell FORTIS all; Buy SONACOMS 7 lots, stop ₹982.25; Buy POWERGRID 18 lots, stop ₹262.35; Buy GRASIM 12 lots, stop ₹3036.3; Buy AUBANK 20 lots, stop ₹931.6."
   }
  ],
  "name": "MACD momentum in uptrend",

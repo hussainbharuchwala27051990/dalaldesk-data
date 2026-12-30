@@ -321,6 +321,37 @@
    "lots": "all",
    "type": "market",
    "reason": "Exit rule triggered at the 2026-12-29 close."
+  },
+  {
+   "id": "2026-12-30-01",
+   "placed": "2026-12-30",
+   "sym": "PETRONET",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2026-12-30 close."
+  },
+  {
+   "id": "2026-12-30-02",
+   "placed": "2026-12-30",
+   "sym": "PHOENIXLTD",
+   "side": "buy",
+   "lots": 11,
+   "lot": 350,
+   "type": "market",
+   "stop": 2244.2,
+   "reason": "Signal at the 2026-12-30 close (score 77); stop 2 ATR below at ₹2244.2."
+  },
+  {
+   "id": "2026-12-30-03",
+   "placed": "2026-12-30",
+   "sym": "BIOCON",
+   "side": "buy",
+   "lots": 8,
+   "lot": 2500,
+   "type": "market",
+   "stop": 426.15,
+   "reason": "Signal at the 2026-12-30 close (score 76); stop 2 ATR below at ₹426.15."
   }
  ],
  "log": [
@@ -358,6 +389,11 @@
    "date": "2026-12-29",
    "title": "Orders",
    "text": "Sell POWERGRID all; Sell CIPLA all."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Orders",
+   "text": "Sell PETRONET all; Buy PHOENIXLTD 11 lots, stop ₹2244.2; Buy BIOCON 8 lots, stop ₹426.15."
   }
  ],
  "name": "NR7 breakout",

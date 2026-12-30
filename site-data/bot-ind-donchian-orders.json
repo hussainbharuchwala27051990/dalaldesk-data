@@ -145,6 +145,39 @@
    "type": "market",
    "stop": 12662.6,
    "reason": "Signal at the 2026-12-29 close (score 72); stop 2 ATR below at ₹12662.6."
+  },
+  {
+   "id": "2026-12-30-01",
+   "placed": "2026-12-30",
+   "sym": "SONACOMS",
+   "side": "buy",
+   "lots": 7,
+   "lot": 1225,
+   "type": "market",
+   "stop": 982.25,
+   "reason": "Signal at the 2026-12-30 close (score 89); stop 2 ATR below at ₹982.25."
+  },
+  {
+   "id": "2026-12-30-02",
+   "placed": "2026-12-30",
+   "sym": "GLENMARK",
+   "side": "buy",
+   "lots": 7,
+   "lot": 375,
+   "type": "market",
+   "stop": 3227.1,
+   "reason": "Signal at the 2026-12-30 close (score 84); stop 2 ATR below at ₹3227.1."
+  },
+  {
+   "id": "2026-12-30-03",
+   "placed": "2026-12-30",
+   "sym": "BAJFINANCE",
+   "side": "buy",
+   "lots": 11,
+   "lot": 750,
+   "type": "market",
+   "stop": 1060.25,
+   "reason": "Signal at the 2026-12-30 close (score 52); stop 2 ATR below at ₹1060.25."
   }
  ],
  "log": [
@@ -172,6 +205,11 @@
    "date": "2026-12-29",
    "title": "Orders",
    "text": "Buy DIVISLAB 7 lots, stop ₹12662.6."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Orders",
+   "text": "Buy SONACOMS 7 lots, stop ₹982.25; Buy GLENMARK 7 lots, stop ₹3227.1; Buy BAJFINANCE 11 lots, stop ₹1060.25."
   }
  ],
  "name": "20-day breakout + volume",

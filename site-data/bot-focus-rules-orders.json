@@ -387,6 +387,57 @@
    "side": "stop",
    "stop": 11136.1,
    "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-01",
+   "placed": "2026-12-30",
+   "sym": "DIVISLAB",
+   "side": "stop",
+   "stop": 12385.35,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-02",
+   "placed": "2026-12-30",
+   "sym": "MOTILALOFS",
+   "side": "stop",
+   "stop": 1203.5,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-03",
+   "placed": "2026-12-30",
+   "sym": "GLENMARK",
+   "side": "stop",
+   "stop": 3134.4,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-04",
+   "placed": "2026-12-30",
+   "sym": "FORCEMOT",
+   "side": "stop",
+   "stop": 24440.6,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-05",
+   "placed": "2026-12-30",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "stop": 11143.8,
+   "reason": "Raise the stop to the trailing stop."
+  },
+  {
+   "id": "2026-12-30-06",
+   "placed": "2026-12-30",
+   "sym": "ANGELONE",
+   "side": "buy",
+   "lots": 16,
+   "lot": 2500,
+   "type": "market",
+   "stop": 338.75,
+   "reason": "Shortlist rank 6, health amber; stop ₹338.75."
   }
  ],
  "log": [
@@ -424,6 +475,11 @@
    "date": "2026-12-29",
    "title": "Orders",
    "text": "Stop DIVISLAB to ₹12367.4; Stop MOTILALOFS to ₹1203.45; Stop LAURUSLABS to ₹2662.7; Stop FORCEMOT to ₹24362.95; Stop GLENMARK to ₹3061.4; Stop ATHERENERG to ₹1991.75; Stop NAVINFLUOR to ₹11136.1."
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Orders",
+   "text": "Stop DIVISLAB to ₹12385.35; Stop MOTILALOFS to ₹1203.5; Stop GLENMARK to ₹3134.4; Stop FORCEMOT to ₹24440.6; Stop NAVINFLUOR to ₹11143.8; Buy ANGELONE 16 lots, stop ₹338.75."
   }
  ],
  "name": "Focus rules (technicals only)",
