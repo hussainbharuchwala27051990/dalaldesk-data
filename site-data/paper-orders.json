@@ -364,6 +364,24 @@
       "lot": 75,
       "stop": 11143.8,
       "reason": "Raise stop from ₹11136.1 to the trailing stop ₹11143.8 (close ₹11665)."
+    },
+    {
+      "id": "2026-12-31-01",
+      "placed": "2026-12-31",
+      "sym": "COFORGE",
+      "side": "stop",
+      "lot": 475,
+      "stop": 2120.05,
+      "reason": "Raise stop from ₹2119.4 to the trailing stop ₹2120.05 (close ₹2290)."
+    },
+    {
+      "id": "2026-12-31-02",
+      "placed": "2026-12-31",
+      "sym": "NAVINFLUOR",
+      "side": "stop",
+      "lot": 75,
+      "stop": 11047.7,
+      "reason": "Raise stop from ₹9990.8 (reset to the initial stop when the ₹11090 dip-buy filled today) to the trailing stop ₹11047.7 (close ₹11193)."
     }
   ],
   "log": [
@@ -406,6 +424,11 @@
       "date": "2026-12-30",
       "title": "BSE and Angel One fills, stops up",
       "text": "Day 7: the book is −2.04% vs NIFTY −2.53%, Midcap −3.27% and Smallcap −3.72%, still ahead of all three on a broad down day, but behind the best strategy portfolio (Bollinger squeeze breakout, +0.97%). The BSE ₹4020 dip-buy (7 lots) and the Angel One top-up (4 lots at ₹388) filled today, taking invested exposure to 69.9%, or about 74% with the pending NAVINFLUOR ₹11090 limit, just inside the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised three stops to their trailing levels, including BSE back up to ₹3921.95 after the fill reset it to ₹3780.55. No new names (every Focus leader on the shortlist is already held) and no adds: ANGELONE has an add signal but is already at the 15% single-name limit (14.3% of NAV at ₹374.25), and the exposure cap leaves under 1% of room."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Navin Fluorine fill, stops up",
+      "text": "Day 8: the book is −1.11% vs NIFTY −1.63%, Midcap −2.54% and Smallcap −3.41%, ahead of all three, but behind the best strategy portfolio (RSI(2) pullback, +0.77%) and the technicals-only Focus rules (+0.37%). The NAVINFLUOR ₹11090 dip-buy (5 lots) filled today, completing the position and taking invested exposure to 74.4%, right at the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised COFORGE to ₹2120.05 and NAVINFLUOR back up to its ₹11047.7 trailing stop after the fill reset it to ₹9990.8. INDHOTEL (Focus, newly shortlisted) qualifies, and BSE has an add signal, but the cap leaves only about ₹6 lakh of room, less than one lot of either (₹9.25 lakh and ₹8.3 lakh), so no new buys; ANGELONE is already at the 15% limit and KALYANKJIL at full size."
     }
   ],
   "changes": [

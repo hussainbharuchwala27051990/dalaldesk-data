@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T15:30:00Z",
+ "generated": "2026-12-31T15:39:00Z",
  "asOf": "2026-12-31",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -355,6 +355,30 @@
   }
  ],
  "orders": [
+  {
+   "id": "2026-12-31-02",
+   "placed": "2026-12-31",
+   "sym": "NAVINFLUOR",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 11047.7,
+   "expires": null,
+   "reason": "Raise stop from ₹9990.8 (reset to the initial stop when the ₹11090 dip-buy filled today) to the trailing stop ₹11047.7 (close ₹11193).",
+   "status": "pending"
+  },
+  {
+   "id": "2026-12-31-01",
+   "placed": "2026-12-31",
+   "sym": "COFORGE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 2120.05,
+   "expires": null,
+   "reason": "Raise stop from ₹2119.4 to the trailing stop ₹2120.05 (close ₹2290).",
+   "status": "pending"
+  },
   {
    "id": "2026-12-30-03",
    "placed": "2026-12-30",
@@ -809,6 +833,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2026-12-31",
+   "title": "Navin Fluorine fill, stops up",
+   "text": "Day 8: the book is −1.11% vs NIFTY −1.63%, Midcap −2.54% and Smallcap −3.41%, ahead of all three, but behind the best strategy portfolio (RSI(2) pullback, +0.77%) and the technicals-only Focus rules (+0.37%). The NAVINFLUOR ₹11090 dip-buy (5 lots) filled today, completing the position and taking invested exposure to 74.4%, right at the 0.75× Neutral cap. Nothing is red or thesis-broken, so no exits; I raised COFORGE to ₹2120.05 and NAVINFLUOR back up to its ₹11047.7 trailing stop after the fill reset it to ₹9990.8. INDHOTEL (Focus, newly shortlisted) qualifies, and BSE has an add signal, but the cap leaves only about ₹6 lakh of room, less than one lot of either (₹9.25 lakh and ₹8.3 lakh), so no new buys; ANGELONE is already at the 15% limit and KALYANKJIL at full size."
+  },
   {
    "date": "2026-12-30",
    "title": "BSE and Angel One fills, stops up",
