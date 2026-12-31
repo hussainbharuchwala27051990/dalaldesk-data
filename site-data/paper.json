@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-30T15:38:37Z",
- "asOf": "2026-12-30",
+ "generated": "2026-12-31T14:19:40Z",
+ "asOf": "2026-12-31",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
  "capital": 100000000,
@@ -11,20 +11,20 @@
   "SMALLCAP": "Nifty Smallcap 100"
  },
  "summary": {
-  "nav": 97959904,
-  "retPct": -2.04,
-  "pnl": -2040096,
-  "NIFTY": -2.53,
-  "MIDCAP": -3.27,
-  "SMALLCAP": -3.72,
+  "nav": 98894527,
+  "retPct": -1.11,
+  "pnl": -1105473,
+  "NIFTY": -1.63,
+  "MIDCAP": -2.54,
+  "SMALLCAP": -3.41,
   "maxDrawdownPct": -2.04,
-  "exposure": 68471100,
-  "exposurePct": 69.9,
-  "cash": 29488804,
-  "openRiskToStops": 3475925,
-  "sessions": 7,
+  "exposure": 73566553,
+  "exposurePct": 74.39,
+  "cash": 25327974,
+  "openRiskToStops": 4762303,
+  "sessions": 8,
   "realized": -482768,
-  "costs": 44528,
+  "costs": 46608,
   "closedTrades": 1,
   "winRatePct": 0
  },
@@ -91,37 +91,31 @@
    "MIDCAP": -3.27,
    "SMALLCAP": -3.72,
    "ret": -2.04
+  },
+  {
+   "date": "2026-12-31",
+   "nav": 98894527,
+   "exposure": 73566553,
+   "NIFTY": -1.63,
+   "MIDCAP": -2.54,
+   "SMALLCAP": -3.41,
+   "ret": -1.11
   }
  ],
  "positions": [
-  {
-   "sym": "KALYANKJIL",
-   "lots": 15,
-   "lot": 1350,
-   "qty": 20250,
-   "avg": 709.6,
-   "last": 715,
-   "value": 14478750,
-   "weightPct": 14.78,
-   "pnl": 109350,
-   "retPct": 0.76,
-   "stop": 648.6,
-   "riskToStop": 1344600,
-   "opened": "2026-12-21"
-  },
   {
    "sym": "KOTAKBANK",
    "lots": 14,
    "lot": 2000,
    "qty": 28000,
    "avg": 520.6,
-   "last": 506.3,
-   "value": 14176400,
-   "weightPct": 14.47,
-   "pnl": -400400,
-   "retPct": -2.75,
+   "last": 521.7,
+   "value": 14607600,
+   "weightPct": 14.77,
+   "pnl": 30800,
+   "retPct": 0.21,
    "stop": 498.55,
-   "riskToStop": 217000,
+   "riskToStop": 648200,
    "opened": "2026-12-29"
   },
   {
@@ -130,13 +124,28 @@
    "lot": 2500,
    "qty": 37500,
    "avg": 395.37,
-   "last": 374.25,
-   "value": 14034375,
-   "weightPct": 14.33,
-   "pnl": -792000,
-   "retPct": -5.34,
+   "last": 388.8,
+   "value": 14580000,
+   "weightPct": 14.74,
+   "pnl": -246375,
+   "retPct": -1.66,
    "stop": 364.2,
-   "riskToStop": 376875,
+   "riskToStop": 922500,
+   "opened": "2026-12-21"
+  },
+  {
+   "sym": "KALYANKJIL",
+   "lots": 15,
+   "lot": 1350,
+   "qty": 20250,
+   "avg": 709.6,
+   "last": 694.75,
+   "value": 14068688,
+   "weightPct": 14.23,
+   "pnl": -300713,
+   "retPct": -2.09,
+   "stop": 650.5,
+   "riskToStop": 896063,
    "opened": "2026-12-21"
   },
   {
@@ -145,13 +154,13 @@
    "lot": 475,
    "qty": 5225,
    "avg": 2252.27,
-   "last": 2291,
-   "value": 11970475,
-   "weightPct": 12.22,
-   "pnl": 202350,
-   "retPct": 1.72,
+   "last": 2290,
+   "value": 11965250,
+   "weightPct": 12.1,
+   "pnl": 197125,
+   "retPct": 1.68,
    "stop": 2119.4,
-   "riskToStop": 896610,
+   "riskToStop": 891385,
    "opened": "2026-12-21"
   },
   {
@@ -160,28 +169,28 @@
    "lot": 200,
    "qty": 2600,
    "avg": 4168.15,
-   "last": 3966,
-   "value": 10311600,
-   "weightPct": 10.53,
-   "pnl": -525600,
-   "retPct": -4.85,
-   "stop": 3780.55,
-   "riskToStop": 482170,
+   "last": 4149.9,
+   "value": 10789740,
+   "weightPct": 10.91,
+   "pnl": -47460,
+   "retPct": -0.44,
+   "stop": 3921.95,
+   "riskToStop": 592670,
    "opened": "2026-12-21"
   },
   {
    "sym": "NAVINFLUOR",
-   "lots": 4,
+   "lots": 9,
    "lot": 75,
-   "qty": 300,
-   "avg": 12020,
-   "last": 11665,
-   "value": 3499500,
-   "weightPct": 3.57,
-   "pnl": -106500,
-   "retPct": -2.95,
-   "stop": 11136.1,
-   "riskToStop": 158670,
+   "qty": 675,
+   "avg": 11503.33,
+   "last": 11193,
+   "value": 7555275,
+   "weightPct": 7.64,
+   "pnl": -209475,
+   "retPct": -2.7,
+   "stop": 9990.8,
+   "riskToStop": 811485,
    "opened": "2026-12-21"
   }
  ],
@@ -201,6 +210,17 @@
   }
  ],
  "fills": [
+  {
+   "date": "2026-12-31",
+   "id": "2026-12-19-09",
+   "sym": "NAVINFLUOR",
+   "side": "Buy",
+   "lots": 5,
+   "qty": 375,
+   "price": 11090,
+   "how": "limit ₹11090",
+   "reason": "Rest of the position on a dip to the 20-day average."
+  },
   {
    "date": "2026-12-30",
    "id": "2026-12-19-07",
@@ -345,7 +365,7 @@
    "stop": 11143.8,
    "expires": null,
    "reason": "Raise stop from ₹11136.1 to the trailing stop ₹11143.8 (close ₹11665).",
-   "status": "pending"
+   "status": "applied 2026-12-31"
   },
   {
    "id": "2026-12-30-02",
@@ -357,7 +377,7 @@
    "stop": 3921.95,
    "expires": null,
    "reason": "Raise stop from ₹3780.55 (reset to the initial stop when the ₹4020 dip-buy filled today) to the trailing stop ₹3921.95 (close ₹3966).",
-   "status": "pending"
+   "status": "applied 2026-12-31"
   },
   {
    "id": "2026-12-30-01",
@@ -369,7 +389,7 @@
    "stop": 650.5,
    "expires": null,
    "reason": "Raise stop from ₹648.6 to the trailing stop ₹650.5 (close ₹715).",
-   "status": "pending"
+   "status": "applied 2026-12-31"
   },
   {
    "id": "2026-12-29-06",
@@ -673,7 +693,7 @@
    "stop": 9990.8,
    "expires": "2027-01-08",
    "reason": "Rest of the position on a dip to the 20-day average.",
-   "status": "pending"
+   "status": "filled 2026-12-31 at 11090"
   },
   {
    "id": "2026-12-19-08",

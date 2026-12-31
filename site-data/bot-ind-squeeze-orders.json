@@ -112,6 +112,28 @@
    "type": "market",
    "stop": 931.6,
    "reason": "Signal at the 2026-12-30 close (score 30); stop 2 ATR below at ₹931.6."
+  },
+  {
+   "id": "2026-12-31-01",
+   "placed": "2026-12-31",
+   "sym": "ICICIGI",
+   "side": "buy",
+   "lots": 16,
+   "lot": 350,
+   "type": "market",
+   "stop": 1658.35,
+   "reason": "Signal at the 2026-12-31 close (score 53); stop 2 ATR below at ₹1658.35."
+  },
+  {
+   "id": "2026-12-31-02",
+   "placed": "2026-12-31",
+   "sym": "BAJAJ-AUTO",
+   "side": "buy",
+   "lots": 12,
+   "lot": 75,
+   "type": "market",
+   "stop": 10355.8,
+   "reason": "Signal at the 2026-12-31 close (score 39); stop 2 ATR below at ₹10355.8."
   }
  ],
  "log": [
@@ -134,6 +156,11 @@
    "date": "2026-12-30",
    "title": "Orders",
    "text": "Buy BAJFINANCE 12 lots, stop ₹1060.25; Buy POWERGRID 19 lots, stop ₹262.35; Buy AUBANK 20 lots, stop ₹931.6."
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Orders",
+   "text": "Buy ICICIGI 16 lots, stop ₹1658.35; Buy BAJAJ-AUTO 12 lots, stop ₹10355.8."
   }
  ],
  "name": "Bollinger squeeze breakout",
