@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T15:32:14Z",
+ "generated": "2027-01-01T15:38:43Z",
  "asOf": "2027-01-01",
  "start": "2026-12-18",
  "firstSession": "2026-12-21",
@@ -373,6 +373,18 @@
   }
  ],
  "orders": [
+  {
+   "id": "2027-01-01-01",
+   "placed": "2027-01-01",
+   "sym": "COFORGE",
+   "side": "stop",
+   "type": "stop",
+   "limit": null,
+   "stop": 2129.1,
+   "expires": null,
+   "reason": "Raise stop from ₹2120.05 to the trailing stop ₹2129.1 (close ₹2271.2).",
+   "status": "pending"
+  },
   {
    "id": "2026-12-31-02",
    "placed": "2026-12-31",
@@ -851,6 +863,11 @@
   "Costs: 0.05% per side on every fill for brokerage, STT, fees and slippage. Prices are cash-market closes sized as futures lots; futures basis and rollover costs are ignored."
  ],
  "log": [
+  {
+   "date": "2027-01-01",
+   "title": "Navin Fluorine stopped out, Coforge stop up",
+   "text": "Day 9: the book is −1.10% vs NIFTY −1.76%, Midcap −2.66% and Smallcap −3.34%, still ahead of all three, but well behind the best strategy portfolio (Focus rules, technicals only, +1.32%). NAVINFLUOR hit its ₹11047.7 trailing stop today (9 lots, −3.96% on the trade), taking invested exposure down to 66.9% across five positions; nothing else is red or thesis-broken, and I raised COFORGE to its ₹2129.1 trailing stop. NAVINFLUOR is still a Focus name on the shortlist, but I am not buying it back the same day it was stopped out while it sits below its 20-day average (₹11189 vs ₹11391) with short build-up in futures; I will reconsider once it reclaims that average. BSE, COFORGE, KOTAKBANK and KALYANKJIL show add signals, but KOTAKBANK and KALYANKJIL are already near the 15% limit and I am not adding to BSE or COFORGE while futures show short build-up, so about 8% of NAV stays in cash."
+  },
   {
    "date": "2026-12-31",
    "title": "Navin Fluorine fill, stops up",
