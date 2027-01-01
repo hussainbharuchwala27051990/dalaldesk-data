@@ -134,6 +134,17 @@
    "type": "market",
    "stop": 10355.8,
    "reason": "Signal at the 2026-12-31 close (score 39); stop 2 ATR below at ₹10355.8."
+  },
+  {
+   "id": "2027-01-01-01",
+   "placed": "2027-01-01",
+   "sym": "EICHERMOT",
+   "side": "buy",
+   "lots": 11,
+   "lot": 100,
+   "type": "market",
+   "stop": 8467.2,
+   "reason": "Signal at the 2027-01-01 close (score 79); stop 2 ATR below at ₹8467.2."
   }
  ],
  "log": [
@@ -161,6 +172,11 @@
    "date": "2026-12-31",
    "title": "Orders",
    "text": "Buy ICICIGI 16 lots, stop ₹1658.35; Buy BAJAJ-AUTO 12 lots, stop ₹10355.8."
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Orders",
+   "text": "Buy EICHERMOT 11 lots, stop ₹8467.2."
   }
  ],
  "name": "Bollinger squeeze breakout",

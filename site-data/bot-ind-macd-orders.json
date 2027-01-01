@@ -321,6 +321,37 @@
    "type": "market",
    "stop": 1177.3,
    "reason": "Signal at the 2026-12-31 close (score 43); stop 2 ATR below at ₹1177.3."
+  },
+  {
+   "id": "2027-01-01-01",
+   "placed": "2027-01-01",
+   "sym": "IOC",
+   "side": "sell",
+   "lots": "all",
+   "type": "market",
+   "reason": "Exit rule triggered at the 2027-01-01 close."
+  },
+  {
+   "id": "2027-01-01-02",
+   "placed": "2027-01-01",
+   "sym": "FORCEMOT",
+   "side": "buy",
+   "lots": 11,
+   "lot": 30,
+   "type": "market",
+   "stop": 26375.1,
+   "reason": "Signal at the 2027-01-01 close (score 85); stop 2 ATR below at ₹26375.1."
+  },
+  {
+   "id": "2027-01-01-03",
+   "placed": "2027-01-01",
+   "sym": "MOTILALOFS",
+   "side": "buy",
+   "lots": 9,
+   "lot": 775,
+   "type": "market",
+   "stop": 1304.55,
+   "reason": "Signal at the 2027-01-01 close (score 80); stop 2 ATR below at ₹1304.55."
   }
  ],
  "log": [
@@ -368,6 +399,11 @@
    "date": "2026-12-31",
    "title": "Orders",
    "text": "Sell GRASIM all; Sell TITAN all; Buy BAJFINANCE 11 lots, stop ₹1047.35; Buy IOC 13 lots, stop ₹141.9; Buy TRENT 12 lots, stop ₹3208.3; Buy POLICYBZR 22 lots, stop ₹1177.3."
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Orders",
+   "text": "Sell IOC all; Buy FORCEMOT 11 lots, stop ₹26375.1; Buy MOTILALOFS 9 lots, stop ₹1304.55."
   }
  ],
  "name": "MACD momentum in uptrend",

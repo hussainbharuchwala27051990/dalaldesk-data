@@ -134,6 +134,28 @@
    "type": "market",
    "stop": 426.15,
    "reason": "Signal at the 2026-12-30 close (score 76); stop 2 ATR below at ₹426.15."
+  },
+  {
+   "id": "2027-01-01-01",
+   "placed": "2027-01-01",
+   "sym": "FORCEMOT",
+   "side": "buy",
+   "lots": 11,
+   "lot": 30,
+   "type": "market",
+   "stop": 26375.1,
+   "reason": "Signal at the 2027-01-01 close (score 85); stop 2 ATR below at ₹26375.1."
+  },
+  {
+   "id": "2027-01-01-02",
+   "placed": "2027-01-01",
+   "sym": "EICHERMOT",
+   "side": "buy",
+   "lots": 10,
+   "lot": 100,
+   "type": "market",
+   "stop": 8467.2,
+   "reason": "Signal at the 2027-01-01 close (score 79); stop 2 ATR below at ₹8467.2."
   }
  ],
  "log": [
@@ -161,6 +183,11 @@
    "date": "2026-12-30",
    "title": "Orders",
    "text": "Buy SONACOMS 7 lots, stop ₹982.25; Buy BIOCON 8 lots, stop ₹426.15."
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Orders",
+   "text": "Buy FORCEMOT 11 lots, stop ₹26375.1; Buy EICHERMOT 10 lots, stop ₹8467.2."
   }
  ],
  "name": "52-week high momentum",
