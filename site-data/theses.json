@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T04:13:34Z",
- "reviewedFor": "2026-12-24",
+ "generated": "2027-01-02T04:12:06Z",
+ "reviewedFor": "2027-01-01",
  "note": "Figures gathered from public reports. Verify before trading.",
  "items": {
   "COFORGE": {
@@ -11,7 +11,7 @@
     "12-month executable order book +45% YoY to about $2.38B",
     "FY27 EBIT margin guidance raised to 16% from 15.5%",
     "Borrowings ₹5,602 Cr (Sep 2026) vs ₹244 Cr (Mar 2026), after Encora",
-    "26 Nov 2026: reports that Advent-linked holders (~20%) may sell up to 10% via block deals after their lock-in ended 30 Nov; not confirmed"
+    "27 Nov 2026: Advent called reports of an imminent block sale \"unfounded\"; lock-in ended 30 Nov and no block deal reported by 2 Jan 2027. Q3 results due 22 Jan 2027"
    ],
    "breakers": [
     "Organic constant-currency growth below ~2% QoQ",
@@ -37,7 +37,7 @@
      "url": "https://www.psuconnect.in/corporate-news/coforge-named-leader-in-everest-group-hi-tech-report/69507"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "DIVISLAB": {
    "verdict": "Watch",
@@ -46,7 +46,8 @@
     "Q2 FY27 net profit +64% YoY to ₹1,127 Cr; profit up 3 quarters in a row",
     "Operating margin 42.6% vs 32.7% a year ago",
     "H1 FY27 operating cash flow ₹384 Cr vs ₹1,645 Cr; inventory ₹5,540 Cr",
-    "Debt-free; P/E about 98 vs peer median about 62"
+    "Debt-free; P/E about 98 vs peer median about 62",
+    "29 Dec 2026: 52-week high ₹13,285; up about 101% in 6 months at about 100× trailing earnings; no news on cash flow or contracts"
    ],
    "breakers": [
     "Inventory doesn't convert to sales; cash flow stays weak in H2",
@@ -66,9 +67,13 @@
     {
      "title": "Screener: Divi's",
      "url": "https://www.screener.in/company/DIVISLAB/"
+    },
+    {
+     "title": "Divi's Laboratories shares hit 52-week high (Dec 2026) – IndiaIPO",
+     "url": "https://www.indiaipo.in/news/detail/101-return-in-6-months-divis-laboratories-shares-hit-52-week-high-whats-fuelling-the-pharma-stock-rally-outlook"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "LAURUSLABS": {
    "verdict": "Watch",
@@ -100,7 +105,7 @@
      "url": "https://www.marketsmojo.com/news/laurus-labs-1002699"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "NAVINFLUOR": {
    "verdict": "Focus",
@@ -132,11 +137,11 @@
      "url": "https://univest.in/blogs/navin-fluorine-stock-split-1-2-ratio-record-date-shares-up-93-percent-in-2026"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "FORCEMOT": {
    "verdict": "Watch",
-   "summary": "Revenue is growing fast (+41%) and the company is debt-free at a moderate ~31× P/E, but margins fell about 260 bps, profit was down YoY and exports are falling. The price has run far ahead (RSI 84).",
+   "summary": "Revenue is growing fast (+41%) and the company is debt-free at a moderate ~31× P/E, but margins fell about 260 bps, profit was down YoY and exports are falling. The price has run far ahead (RSI 84). December 2026 sales were not yet found this week.",
    "points": [
     "Q2 FY27 revenue +40.5% YoY to ₹2,925 Cr",
     "Net profit −16.6% YoY to ₹291 Cr (year-ago had a ₹85 Cr tax benefit)",
@@ -164,11 +169,11 @@
      "url": "https://www.kotakneo.com/news/stocks/force-motors-shares-in-focus-sales-rise-in-november-on-domestic-growth-exports-fall"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "ANGELONE": {
    "verdict": "Focus",
-   "summary": "Upgraded: Q2 profit rebounded 58% with margins above guidance, and November 2026 activity confirms the recovery (average daily orders +25% YoY, the highest in 25 months). SEBI derivatives rules remain the main risk.",
+   "summary": "Q2 profit rebounded 58% with margins above guidance, and November 2026 activity confirms the recovery (average daily orders +25% YoY, highest in 25 months). SEBI derivatives rules remain the main risk; Q3 results on 14 Jan 2027.",
    "points": [
     "Q2 FY27 PAT ₹335 Cr (+58% YoY); revenue ₹1,432 Cr (+19%)",
     "Operating (EBDAT) margin 45.1%; guidance about 45%",
@@ -195,7 +200,7 @@
      "url": "https://www.businesstoday.in/markets/stocks/story/angel-one-logs-highest-order-volume-in-25-months-as-commodity-turnover-hits-record-high-in-november-571523-2026-12-07"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "ATHERENERG": {
    "verdict": "Watch",
@@ -203,7 +208,7 @@
    "points": [
     "Q2 FY27 revenue ₹1,464 Cr (+63% YoY); PAT ₹1.3 Cr vs ₹154 Cr loss",
     "EBITDA margin 4.9%, only ~1% excluding other income",
-    "Volumes 93,211 units (+42%); Nov 2026 share 14.65%, 3rd",
+    "Volumes 93,211 units (+42%) in Q2; Jan–Nov 2026 3,28,737 units (+66% YoY), 16.3% share; 1–15 Dec 2026 Vahan share about 18.2%, 3rd",
     "Valuation about 11–12× annualised revenue"
    ],
    "breakers": [
@@ -220,9 +225,13 @@
     {
      "title": "Inc42: can it sustain?",
      "url": "https://inc42.com/buzz/ather-cracks-profitability-in-q2-but-can-it-sustain-the-momentum/"
+    },
+    {
+     "title": "India's electric two-wheeler market in 2026 – Autocar Pro (30 Dec 2026)",
+     "url": "https://autocarpro.in/analysis/indias-electric-two-wheeler-market-shifts-towards-established-manufacturers-in-2026-136900"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "NYKAA": {
    "verdict": "Watch",
@@ -231,7 +240,8 @@
     "Q2 FY27 revenue ₹3,006 Cr (+28%); PAT ₹101 Cr (about 3×)",
     "GMV ₹6,151 Cr (+30%), slower than Q1's +34%",
     "EBITDA margin 8.75% vs 6.75%",
-    "Fashion NSV +47%"
+    "Fashion NSV +47%",
+    "16 Dec 2026: bought 55% of 82 East for ₹40.4 Cr in cash, a small deal; no block sales found since"
    ],
    "breakers": [
     "GMV growth falls to the low 20s",
@@ -253,7 +263,7 @@
      "url": "https://yourstory.com/2026/12/nykaa-acquires-55-stake-in-deepika-padukones-startup-for-rs-404-crore"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "INDHOTEL": {
    "verdict": "Focus",
@@ -488,7 +498,7 @@
      "url": "https://www.multibagg.ai/market-pulse/articles/glenmark-isb-2001-clinical-data"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "MOTILALOFS": {
    "verdict": "Watch",
@@ -520,7 +530,7 @@
      "url": "https://www.sovrenn.com/knowledge/motilal-oswal-financial-services-q2-fy27-concall-rs-1-61-lakh-cr-amc-aum-outlook"
     }
    ],
-   "reviewed": "2026-12-26"
+   "reviewed": "2027-01-02"
   },
   "KALYANKJIL": {
    "verdict": "Focus",
@@ -649,6 +659,97 @@
     }
    ],
    "reviewed": "2026-12-26"
+  },
+  "ETERNAL": {
+   "verdict": "Watch",
+   "summary": "Growth is real (revenue +78%, Blinkit now EBITDA-positive), but the profit base is tiny, Q2 profit missed consensus by more than half and the stock trades above the median analyst target at a very rich valuation.",
+   "points": [
+    "Q2 FY27 revenue ₹24,138 Cr (+77.6% YoY); PAT ₹125 Cr (+92%) vs LSEG consensus ₹271 Cr; adjusted EBITDA ₹666 Cr (+197% YoY)",
+    "Blinkit Q2 NOV ₹20,940 Cr (+79% YoY); adjusted EBITDA ₹184 Cr vs ₹102 Cr in Q1, sixth straight quarter of margin gains; 2,751 stores",
+    "Food delivery NOV ₹11,445 Cr (+21.5% YoY), margin 5.5% vs 5.6% in Q1; District lost ₹64 Cr",
+    "3 Dec 2026: stock ~₹412 vs Bloomberg median target ₹393; up 32% in 2026; trailing P/E in the hundreds"
+   ],
+   "breakers": [
+    "Blinkit adjusted EBITDA slips back to a loss or NOV growth falls below ~50% in Q3 FY27",
+    "Food delivery NOV growth below ~20% or margin keeps falling from 5.5%",
+    "Another profit miss against consensus"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "Eternal Q2 FY27 results analysis – Finology Ticker",
+     "url": "https://ticker.finology.in/discover/market-update/eternal-q2-fy27-results-analysis"
+    },
+    {
+     "title": "Eternal shares: Jefferies on AI ventures, stock up 32% in 2026 – Business Today",
+     "url": "https://www.businesstoday.in/markets/stocks/story/eternal-shares-jefferies-says-ai-ventures-can-offer-asymmetric-upside-stock-up-32-in-2026-570886-2026-12-03"
+    }
+   ],
+   "reviewed": "2027-01-02"
+  },
+  "360ONE": {
+   "verdict": "Watch",
+   "summary": "Recurring revenue and flows are strong, but reported profit fell YoY in Q2 and the FY27 profit guidance looks hard to hit; the stock sits at a 52-week high at about 45× earnings.",
+   "points": [
+    "Q2 FY27 revenue from operations ₹896 Cr (+17.4% YoY); PAT ₹302 Cr (−4.4% YoY) after a ~₹44 Cr treasury mark-to-market hit",
+    "ARR revenue ₹706 Cr (+27.4% YoY); ARR net flows ₹12,482 Cr vs ₹10,815 Cr in Q1; total AUM ~₹8.99 lakh Cr (+31%)",
+    "Transactional revenue ₹190 Cr (−9.1% YoY); cost-to-income higher than a year ago",
+    "FY27 guidance of 22–24% profit growth needs H2 PAT of ~₹865–888 Cr vs H1 ₹631 Cr",
+    "10 Dec 2026: P/E about 44.7× vs industry median about 34.7×"
+   ],
+   "breakers": [
+    "Q3 FY27 PAT flat or down YoY, or profit guidance cut",
+    "ARR net flows below ~₹10,000 Cr a quarter",
+    "Large block sale by Bain/BC Asia (~18% holder)"
+   ],
+   "latestQuarter": "Q2 FY27 (Oct 2026)",
+   "sources": [
+    {
+     "title": "360ONE Q2 FY27 results analysis – CompoundingAI",
+     "url": "https://compoundingai.in/market-news/360one-q2-fy27-results-analysis"
+    },
+    {
+     "title": "360 ONE concall Q2 FY27 – Sovrenn",
+     "url": "https://www.sovrenn.com/knowledge/360-one-concall-q2-fy27-results-compass-ai-live-ubs-flows-target-600-650m-outlook-strong"
+    },
+    {
+     "title": "Why 360 ONE WAM hit consecutive 52-week highs – Univest",
+     "url": "https://univest.in/blogs/why-360-one-wam-ltd-share-52-week-consecutive-high-2026"
+    }
+   ],
+   "reviewed": "2027-01-02"
+  },
+  "EICHERMOT": {
+   "verdict": "Focus",
+   "summary": "Record Royal Enfield volumes (December 2026 +46%) and steady mid-teens profit growth back the momentum. The wrinkle is a slight margin squeeze from commodity costs.",
+   "points": [
+    "Q2 FY27 revenue ₹7,422 Cr (+20.3% YoY); EBITDA ₹1,760 Cr (+16.4%); PAT ₹1,573 Cr (+14.9%)",
+    "EBITDA margin 23.7% vs 24.5% a year ago; gross margin down 171 bps on commodity costs",
+    "Royal Enfield Dec 2026: record 1,51,474 units (+46% YoY); domestic 1,38,556 (+49%), exports 12,918 (+24%)",
+    "Apr–Dec FY27 Royal Enfield volumes 11,04,781 (+20%); VECV Q2 volumes 28,071 (+28.2%)",
+    "No debt, pledge or governance red flags found; Nomura Neutral (target ₹8,022) on valuation after Q2"
+   ],
+   "breakers": [
+    "Q3 FY27 EBITDA margin below ~23%",
+    "Royal Enfield monthly growth back to ~10% or lower after December (check 1 Feb)",
+    "Exports stay weak or CAFE/ICE regulatory costs bite"
+   ],
+   "latestQuarter": "Q2 FY27 (Nov 2026)",
+   "sources": [
+    {
+     "title": "Eicher Motors Q2 FY27: record sales, margins to watch – Ventura",
+     "url": "https://www.venturasecurities.com/news/stocks/fundamental-stock-analysis/eicher-motors-q2-fy27-record-motorcycle-sales-but-margins-are-something-to-watch-out-for/"
+    },
+    {
+     "title": "Royal Enfield December 2026 sales: 1,51,474 units, up 46% – Business Upturn",
+     "url": "https://businessupturn.com/business/corporates/royal-enfield-posts-record-monthly-sales-of-1-51-474-motorcycles-in-december-2026-up-46-bigger-bikes-nearly-double/"
+    },
+    {
+     "title": "Eicher Motors: Nomura cuts target after Q2 margin miss – Business Today",
+     "url": "https://www.businesstoday.in/markets/stocks/story/eicher-motors-shares-nomura-maintains-neutral-stance-cuts-target-after-q2-margin-miss-567764-2026-11-17"
+    }
+   ],
+   "reviewed": "2027-01-02"
   }
  }
 }
